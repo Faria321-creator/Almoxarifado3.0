@@ -3,148 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Histórico de Notebooks - Almoxarifado 2.0</title>
-  
+  <title>Histórico de Notebooks - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Ícones Lucide -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <!-- Biblioteca SheetJS para ler Excel -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- Controle de Sessão e Permissões -->
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Sincronização em Nuvem Supabase -->
   <script src="js/supabase_sync.js"></script>
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <style>
     :root {
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --secondary: #1e293b;
-      --bg-main: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #334155;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --warning-bg: #fef3c7;
-      --warning-text: #d97706;
-      --success-bg: #dcfce7;
-      --success-text: #15803d;
-      --danger: #ef4444;
-      --danger-light: #fee2e2;
+      --primary: #10b981; --primary-dark: #059669; --secondary: #1e293b;
+      --bg-main: #f1f5f9; --card-bg: #ffffff; --text-main: #334155;
+      --text-muted: #64748b; --border: #e2e8f0;
+      --warning-bg: #fef3c7; --warning-text: #b45309;
+      --success-bg: #dcfce7; --success-text: #15803d;
+      --danger: #ef4444; --danger-light: #fee2e2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background-color: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+    .main-content { flex: 1; padding: 24px 28px; overflow-y: auto; height: 100vh; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Menu Lateral */
-    aside.sidebar { width: 260px; background-color: var(--secondary); color: white; display: flex; flex-direction: column; padding: 20px; flex-shrink: 0; }
-    .sidebar-brand { font-size: 1.1rem; font-weight: 700; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; color: var(--primary); }
-    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .sidebar-menu li a { color: #94a3b8; text-decoration: none; padding: 12px 15px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 0.9rem; transition: all 0.2s; }
-    .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.05); color: white; }
-    .sidebar-menu li a.active { background-color: #334155; color: white; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-header h1 { font-size: 1.45rem; color: var(--secondary); font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .page-header p { color: var(--text-muted); font-size: 0.86rem; margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    /* Conteúdo Principal */
-    .main-content { flex: 1; padding: 30px; overflow-y: auto; height: 100vh; display: flex; flex-direction: column; }
-    .page-header { margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
-    .page-header h1 { font-size: 1.5rem; color: var(--secondary); font-weight: 700; }
-    .page-header p { color: var(--text-muted); font-size: 0.875rem; margin-top: 4px; }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
-
-    /* Botões */
-    .btn-primary { background: var(--primary); color: white; border: none; padding: 9px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.2s; }
+    .btn-primary { background: var(--primary); color: white; border: none; padding: 9px 15px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-back { background: white; color: var(--secondary); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .info-badge { font-size: 0.82rem; padding: 6px 12px; border-radius: 8px; background: #e2e8f0; color: #475569; font-weight: 600; }
+    .info-badge.success { background: #dcfce7; color: #15803d; }
 
-    .btn-back { background: white; color: var(--secondary); border: 1px solid var(--border); padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s; }
-    .btn-back:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.45rem; font-weight: 800; color: var(--secondary); }
 
-    /* Tabela Estilo Card */
-    .table-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; flex: 1; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
+    .table-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; flex: 1; display: flex; flex-direction: column; overflow: hidden; min-height: 350px; }
     .table-container { overflow: auto; flex: 1; }
-    
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: #f8fafc; color: var(--secondary); font-weight: 600; padding: 12px 14px; font-size: 0.85rem; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid var(--border); white-space: nowrap; }
-    td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
-    tr:hover { background-color: #f8fafc; }
+    th { background: #f8fafc; color: var(--secondary); font-weight: 700; padding: 11px 12px; font-size: 0.8rem; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.83rem; vertical-align: middle; }
 
-    /* Botões de Ação na Tabela */
-    .action-buttons { display: flex; gap: 8px; align-items: center; }
-    .btn-action { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; color: var(--text-muted); transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+    .action-buttons { display: flex; gap: 6px; align-items: center; justify-content: center; }
+    .btn-action { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; color: var(--text-muted); display: inline-flex; align-items: center; }
     .btn-action.edit:hover { background: #e0f2fe; color: #0284c7; }
     .btn-action.delete:hover { background: var(--danger-light); color: var(--danger); }
 
-    /* Select Interativo de Status */
-    select.status-badge {
-      border: none; outline: none; cursor: pointer; font-family: inherit; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s;
-    }
+    select.status-badge { border: none; outline: none; cursor: pointer; font-family: inherit; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.73rem; text-transform: uppercase; }
     select.status-badge.devolvido { background-color: var(--success-bg); color: var(--success-text); }
     select.status-badge.pendente { background-color: var(--warning-bg); color: var(--warning-text); }
 
-    /* Badge de Info do topo */
-    .info-badge { font-size: 0.85rem; padding: 6px 12px; border-radius: 6px; background: #e2e8f0; color: #475569; font-weight: 600; }
-    .info-badge.success { background: #dcfce7; color: #15803d; }
-    .info-badge.error { background: #fee2e2; color: #b91c1c; }
-
-    /* Estrutura do Modal */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; z-index: 1000; }
     .modal-overlay.active { display: flex; }
-    .modal-card { background: white; border-radius: 16px; width: 100%; max-width: 650px; padding: 28px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .modal-header h2 { font-size: 1.25rem; color: var(--secondary); font-weight: 700; }
+    .modal-card { background: white; border-radius: 16px; width: 100%; max-width: 650px; padding: 26px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header h2 { font-size: 1.2rem; color: var(--secondary); font-weight: 700; }
     .modal-close { background: transparent; border: none; font-size: 1.2rem; color: var(--text-muted); cursor: pointer; }
-
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full-width { grid-column: span 2; }
     .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--secondary); }
-    .form-group input, .form-group select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem; outline: none; transition: border 0.2s; }
-    .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
-
-    .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 20px; transition: background 0.2s; }
-    .btn-submit:hover { background: var(--primary-dark); }
+    .form-group input, .form-group select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem; outline: none; }
+    .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 18px; }
   </style>
 </head>
 <body>
+  <aside class="sidebar"></aside>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    <ul class="sidebar-menu">
-      <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <li><a href="agenda.html"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html" class="active"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-  </aside>
-
-  <!-- Conteúdo Principal -->
   <main class="main-content">
-    
     <div class="page-header">
       <div>
-        <h1>Histórico de Notebooks</h1>
-        <p>Controle de saída, devolução e histórico de notebooks Dell por colaborador</p>
+        <h1><i data-lucide="monitor" style="color: var(--primary);"></i> Lançamentos de Notebooks</h1>
+        <p>Controle de empréstimos e devoluções de notebooks Dell por colaborador e número de série</p>
       </div>
       <div class="header-actions">
         <button class="btn-primary" onclick="openModalNovo()"><i data-lucide="plus"></i> Novo Lançamento</button>
+        <button class="btn-back" onclick="exportarPDFNotebooks()"><i data-lucide="file-text"></i> Baixar PDF</button>
+        <button class="btn-back" onclick="exportarExcelNotebooks()"><i data-lucide="file-spreadsheet"></i> Excel</button>
         <input type="file" id="fileInputExcel" accept=".xlsx,.xls" style="display:none" onchange="carregarExcelDoArquivo(this)">
         <button id="btnCarregarArquivo" class="btn-back" style="display:none" onclick="document.getElementById('fileInputExcel').click()"><i data-lucide="upload"></i> Carregar Planilha</button>
-        <div id="statusInfo" class="info-badge">Carregando planilha...</div>
-        <a href="index.html" class="btn-back"><i data-lucide="arrow-left"></i> Voltar</a>
+        <div id="statusInfo" class="info-badge">Carregando...</div>
       </div>
     </div>
 
-    <!-- Tabela -->
+    <div class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-label">Total Empréstimos</span><span class="kpi-value" id="kpiTotalNb">0</span></div>
+      <div class="kpi-card" style="border-left:4px solid #f59e0b;"><span class="kpi-label">⚠️ Em Uso / Pendentes</span><span class="kpi-value" id="kpiPendNb" style="color:#b45309;">0</span></div>
+      <div class="kpi-card" style="border-left:4px solid #10b981;"><span class="kpi-label">✅ Devolvidos</span><span class="kpi-value" id="kpiDevNb" style="color:#15803d;">0</span></div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <div class="filter-tabs" style="display:flex;gap:6px;background:#e2e8f0;padding:4px;border-radius:8px;">
+        <button id="nbFiltroTodos" onclick="setFiltroNb('todos')" style="padding:7px 14px;border-radius:6px;border:none;font-size:0.82rem;font-weight:600;cursor:pointer;background:white;color:#1e293b;">Todos</button>
+        <button id="nbFiltroPend" onclick="setFiltroNb('pendentes')" style="padding:7px 14px;border-radius:6px;border:none;font-size:0.82rem;font-weight:600;cursor:pointer;background:transparent;color:#64748b;">⚠️ Pendentes</button>
+        <button id="nbFiltroDev" onclick="setFiltroNb('devolvidos')" style="padding:7px 14px;border-radius:6px;border:none;font-size:0.82rem;font-weight:600;cursor:pointer;background:transparent;color:#64748b;">✅ Devolvidos</button>
+      </div>
+      <input type="text" id="buscaNotebooks" placeholder="Buscar colaborador, notebook, S/N, local, OS..." oninput="renderizarTabela(dadosPlanilha)" style="padding:8px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;outline:none;width:300px;">
+      <span id="contadorNb" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-left:auto;"></span>
+    </div>
+
     <div class="table-card">
       <div class="table-container">
         <table>
@@ -153,402 +130,302 @@
         </table>
       </div>
     </div>
-
   </main>
 
-  <!-- MODAL FLUTUANTE (NOVO / EDITAR) -->
   <div id="modalLancamento" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="modalTitulo">Lançamentos de Notebooks</h2>
         <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
       </div>
-
       <form onsubmit="salvarLancamento(event)">
-        <!-- Guarda o índice da linha quando estiver editando -->
         <input type="hidden" id="editIndex" value="-1">
-
         <div class="form-grid-2">
-          <div class="form-group">
-            <label>Colaborador</label>
-            <input type="text" id="inpColaborador" placeholder="Ex: Lucas / Eduardo" required>
-          </div>
-          <div class="form-group">
-            <label>Local</label>
-            <input type="text" id="inpLocal" placeholder="Ex: Estúdio / Sala Técnica" required>
-          </div>
-          
-          <div class="form-group">
-            <label>Material</label>
-            <input type="text" id="inpMaterial" placeholder="Ex: Notebook Dell Latitude" required>
-          </div>
-          <div class="form-group">
-            <label>N° Serie</label>
-            <input type="text" id="inpNumSerie" placeholder="Ex: 7X8Y9Z2" required>
-          </div>
-
-          <div class="form-group">
-            <label>Data Saída</label>
-            <input type="date" id="inpDataSaida" required>
-          </div>
-          <div class="form-group">
-            <label>Data Entrega</label>
-            <input type="date" id="inpDataEntrega">
-          </div>
-
-          <div class="form-group">
-            <label>Status de entrega</label>
-            <select id="inpStatusEntrega">
-              <option value="Pendente">Pendente</option>
-              <option value="Devolvido">Devolvido</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>N° Ordem de Serviço</label>
-            <input type="text" id="inpOS" placeholder="Ex: OS-2026/001">
-          </div>
-
-          <div class="form-group full-width">
-            <label>Observação</label>
-            <input type="text" id="inpObservacao" placeholder="Ex: Carregador + mouse incluídos">
-          </div>
+          <div class="form-group"><label>Colaborador</label><input type="text" id="inpColaborador" required></div>
+          <div class="form-group"><label>Material / Modelo</label><input type="text" id="inpMaterial" required></div>
+          <div class="form-group"><label>Nº Série (Tag)</label><input type="text" id="inpNumSerie" required></div>
+          <div class="form-group"><label>Local</label><input type="text" id="inpLocal" required></div>
+          <div class="form-group"><label>Data Saída</label><input type="date" id="inpDataSaida" required></div>
+          <div class="form-group"><label>Data Entrega</label><input type="date" id="inpDataEntrega"></div>
+          <div class="form-group"><label>Status de Entrega</label><select id="inpStatusEntrega"><option value="Pendente">Pendente</option><option value="Devolvido">Devolvido</option></select></div>
+          <div class="form-group"><label>Nº Ordem de Serviço</label><input type="text" id="inpOS"></div>
+          <div class="form-group full-width"><label>Observação</label><input type="text" id="inpObservacao"></div>
         </div>
-
         <button type="submit" id="btnSubmitModal" class="btn-submit">Cadastrar</button>
       </form>
     </div>
   </div>
 
   <script>
-    const NOME_ARQUIVO = 'historico_notebooks.xlsx'; 
+    const NOME_ARQUIVO = 'historico_notebooks.xlsx';
     const STORAGE_KEY = 'db_historico_notebooks';
     let dadosPlanilha = [];
+    let filtroNb = 'todos';
 
-    // --- FUNÇÕES AUXILIARES DE TRATAMENTO DE DATAS E COLUNAS ---
     function formatarDataExcel(valorData) {
       if (!valorData) return '';
       if (typeof valorData === 'number') {
-        const dataObj = XLSX.SSF.parse_date_code(valorData);
-        if (dataObj) {
-          const dia = String(dataObj.d).padStart(2, '0');
-          const mes = String(dataObj.m).padStart(2, '0');
-          return `${dia}/${mes}/${dataObj.y}`;
-        }
+        const d = XLSX.SSF.parse_date_code(valorData);
+        if (d) return `${String(d.d).padStart(2, '0')}/${String(d.m).padStart(2, '0')}/${d.y}`;
       }
-      return valorData;
+      return String(valorData);
     }
 
     function formatarDataParaInput(dataBr) {
       if (!dataBr) return '';
-      const partes = String(dataBr).split('/');
-      if (partes.length === 3) {
-        return `${partes[2]}-${partes[1]}-${partes[0]}`;
-      }
-      return '';
+      const p = String(dataBr).split('/');
+      return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : '';
     }
 
     function formatarDataParaTabela(dataInput) {
       if (!dataInput) return '';
-      const partes = String(dataInput).split('-');
-      if (partes.length === 3) {
-        return `${partes[2]}/${partes[1]}/${partes[0]}`;
-      }
-      return dataInput;
+      const p = String(dataInput).split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dataInput;
     }
 
     function getColIdx(cabecalhos, termos, defaultIdx) {
       if (!cabecalhos || cabecalhos.length === 0) return defaultIdx;
       for (let i = 0; i < cabecalhos.length; i++) {
         const col = String(cabecalhos[i] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        if (termos.some(t => col.includes(t))) {
-          return i;
-        }
+        if (termos.some(t => col.includes(t))) return i;
       }
       return defaultIdx;
     }
 
     function salvarStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosPlanilha));
-      } catch (e) {
-        console.error("Erro ao salvar no localStorage:", e);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosPlanilha));
     }
 
     async function carregarExcel() {
       const statusElement = document.getElementById('statusInfo');
-      
-      // 1. Tenta carregar do Auto-Save (localStorage)
       const salvo = localStorage.getItem(STORAGE_KEY);
       if (salvo) {
         try {
           const parsed = JSON.parse(salvo);
-          if (Array.isArray(parsed) && parsed.length >= 2 && Array.isArray(parsed[0]) && 
-              (String(parsed[0][0]).toLowerCase().includes('colaborador') || String(parsed[0][0]).toLowerCase().includes('operador') || String(parsed[0][0]).toLowerCase().includes('material'))) {
+          if (Array.isArray(parsed) && parsed.length >= 1) {
             dadosPlanilha = parsed;
             renderizarTabela(dadosPlanilha);
-            statusElement.className = "info-badge success";
-            statusElement.innerText = `💾 Auto-Save (${dadosPlanilha.length - 1} registros)`;
+            statusElement.className = 'info-badge success';
+            statusElement.innerText = `💾 Nuvem / Auto-Save (${Math.max(0, dadosPlanilha.length - 1)} registros)`;
             return;
-          } else {
-            console.warn("Cache local de notebooks corrompido ou incompleto. Recarregando planilha original...");
-            localStorage.removeItem(STORAGE_KEY);
           }
-        } catch (err) {
-          console.warn("Falha ao ler cache local de notebooks...", err);
-          localStorage.removeItem(STORAGE_KEY);
-        }
+        } catch (e) {}
       }
-
-      // 2. Tenta carregar via fetch (funciona em servidor local ou Chrome com --allow-file-access)
       try {
         const response = await fetch(NOME_ARQUIVO);
-        if (!response.ok) throw new Error("Arquivo não encontrado.");
-        
-        const arrayBuffer = await response.arrayBuffer();
-        processarArrayBuffer(arrayBuffer);
-        
+        if (!response.ok) throw new Error('Arquivo não encontrado');
+        const wb = XLSX.read(await response.arrayBuffer(), { type: 'array' });
+        dadosPlanilha = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+        salvarStorage();
+        renderizarTabela(dadosPlanilha);
+        statusElement.className = 'info-badge success';
+        statusElement.innerText = `✅ Carregado (${dadosPlanilha.length - 1} registros)`;
       } catch (error) {
-        // 3. Fetch bloqueado por CORS (file://) — pede ao usuário para selecionar o arquivo
-        console.warn("Fetch bloqueado (CORS). Usando seleção manual de arquivo.", error);
-        statusElement.className = "info-badge error";
-        statusElement.innerText = "⚠️ Clique em 'Carregar Planilha'";
         document.getElementById('btnCarregarArquivo').style.display = 'inline-flex';
       }
     }
 
     function carregarExcelDoArquivo(input) {
-      const statusElement = document.getElementById('statusInfo');
       const file = input.files[0];
       if (!file) return;
-
-      statusElement.className = "info-badge";
-      statusElement.innerText = "Carregando...";
-
       const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const arrayBuffer = e.target.result;
-          processarArrayBuffer(arrayBuffer);
-          document.getElementById('btnCarregarArquivo').style.display = 'none';
-        } catch(err) {
-          statusElement.className = "info-badge error";
-          statusElement.innerText = "Erro ao processar planilha";
-          console.error(err);
-        }
+      reader.onload = (e) => {
+        const wb = XLSX.read(e.target.result, { type: 'array' });
+        dadosPlanilha = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+        salvarStorage();
+        renderizarTabela(dadosPlanilha);
+        document.getElementById('btnCarregarArquivo').style.display = 'none';
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function processarArrayBuffer(arrayBuffer) {
-      const statusElement = document.getElementById('statusInfo');
-      const workbook = XLSX.read(arrayBuffer, { type: 'array' });
-      const primeiraAba = workbook.Sheets[workbook.SheetNames[0]];
-      dadosPlanilha = XLSX.utils.sheet_to_json(primeiraAba, { header: 1 });
-      
-      if (dadosPlanilha.length === 0) {
-        statusElement.className = "info-badge error";
-        statusElement.innerText = "Planilha vazia";
-        return;
-      }
-
-      salvarStorage();
+    function setFiltroNb(tipo) {
+      filtroNb = tipo;
+      const map = { todos: 'nbFiltroTodos', pendentes: 'nbFiltroPend', devolvidos: 'nbFiltroDev' };
+      Object.entries(map).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.style.background = k === tipo ? (k === 'pendentes' ? '#fef3c7' : k === 'devolvidos' ? '#dcfce7' : 'white') : 'transparent';
+        b.style.color = k === tipo ? (k === 'pendentes' ? '#92400e' : k === 'devolvidos' ? '#15803d' : '#1e293b') : '#64748b';
+      });
       renderizarTabela(dadosPlanilha);
-      statusElement.className = "info-badge success";
-      statusElement.innerText = `✅ Carregado (${dadosPlanilha.length - 1} registros)`;
+    }
+
+    function getLinhasFiltradasNb() {
+      if (!dadosPlanilha || dadosPlanilha.length < 2) return [];
+      const heads = dadosPlanilha[0];
+      const idxStat = getColIdx(heads, ['status', 'situacao'], 6);
+      const q = (document.getElementById('buscaNotebooks')?.value || '').toLowerCase().trim();
+      const res = [];
+      for (let i = 1; i < dadosPlanilha.length; i++) {
+        const row = dadosPlanilha[i];
+        if (!row || row.length === 0) continue;
+        const st = String(row[idxStat] || '').toLowerCase();
+        const isDev = st.includes('devolvido') || st.includes('conclu');
+        if (filtroNb === 'pendentes' && isDev) continue;
+        if (filtroNb === 'devolvidos' && !isDev) continue;
+        if (q && !row.map(c => formatarDataExcel(c)).join(' ').toLowerCase().includes(q)) continue;
+        res.push({ row, originalIndex: i, isDev });
+      }
+      return res;
     }
 
     function renderizarTabela(dados) {
       const thead = document.getElementById('tableHead');
       const tbody = document.getElementById('tableBody');
-
-      thead.innerHTML = '';
-      tbody.innerHTML = '';
-
       if (!dados || dados.length === 0) return;
 
       const cabecalhos = dados[0];
+      const idxStat = getColIdx(cabecalhos, ['status', 'situacao'], 6);
 
-      // Renderiza Cabeçalho + Coluna de Ações
-      let trHead = '<tr>';
-      cabecalhos.forEach(coluna => {
-        trHead += `<th>${coluna || ''}</th>`;
-      });
-      trHead += '<th style="text-align: center;">Ações</th></tr>';
-      thead.innerHTML = trHead;
-
-      // Renderiza Linhas
+      let total = 0, pend = 0, dev = 0;
       for (let i = 1; i < dados.length; i++) {
-        const linha = dados[i];
-        if (!linha || linha.length === 0) continue;
+        if (!dados[i] || dados[i].length === 0) continue;
+        total++;
+        const st = String(dados[i][idxStat] || '').toLowerCase();
+        if (st.includes('devolvido') || st.includes('conclu')) dev++; else pend++;
+      }
+      document.getElementById('kpiTotalNb').textContent = total;
+      document.getElementById('kpiPendNb').textContent = pend;
+      document.getElementById('kpiDevNb').textContent = dev;
 
-        let trBody = '<tr>';
+      thead.innerHTML = `<tr>${cabecalhos.map(c => `<th>${c || ''}</th>`).join('')}<th style="text-align:center;">Ações</th></tr>`;
+
+      const filtrados = getLinhasFiltradasNb();
+      document.getElementById('contadorNb').textContent = filtrados.length === total ? `${total} registros` : `${filtrados.length} de ${total} registros`;
+
+      tbody.innerHTML = filtrados.map(({ row, originalIndex, isDev }) => {
+        let cells = '';
         for (let j = 0; j < cabecalhos.length; j++) {
-          let valor = linha[j] !== undefined ? linha[j] : '';
-          const nomeColuna = String(cabecalhos[j] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-          if (nomeColuna.includes('data')) {
-            valor = formatarDataExcel(valor);
-          }
-
-          if (nomeColuna.includes('status')) {
-            const statusTexto = String(valor).trim().toLowerCase();
-            const classeBadge = statusTexto === 'devolvido' ? 'devolvido' : 'pendente';
-
-            trBody += `
-              <td>
-                <select class="status-badge ${classeBadge}" onchange="alterarStatusDirect(this, ${i}, ${j})">
-                  <option value="Pendente" ${statusTexto === 'pendente' ? 'selected' : ''}>Pendente</option>
-                  <option value="Devolvido" ${statusTexto === 'devolvido' ? 'selected' : ''}>Devolvido</option>
-                </select>
-              </td>
-            `;
+          let val = row[j] !== undefined ? row[j] : '';
+          const col = String(cabecalhos[j] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (col.includes('data')) val = formatarDataExcel(val);
+          if (col.includes('status')) {
+            cells += `<td><select class="status-badge ${isDev ? 'devolvido' : 'pendente'}" onchange="alterarStatusDirect(this, ${originalIndex}, ${j})">
+              <option value="Pendente" ${!isDev ? 'selected' : ''}>Pendente</option>
+              <option value="Devolvido" ${isDev ? 'selected' : ''}>Devolvido</option>
+            </select></td>`;
           } else {
-            trBody += `<td>${valor}</td>`;
+            cells += `<td>${j === 0 ? `<b>${val}</b>` : val}</td>`;
           }
         }
+        cells += `<td style="text-align:center;"><div class="action-buttons">
+          <button class="btn-action edit" onclick="openModalEditar(${originalIndex})" title="Editar"><i data-lucide="pencil" style="width:15px;"></i></button>
+          <button class="btn-action delete" onclick="excluirLancamento(${originalIndex})" title="Excluir"><i data-lucide="trash-2" style="width:15px;"></i></button>
+        </div></td>`;
+        return `<tr>${cells}</tr>`;
+      }).join('');
 
-        // Coluna com Botões Editar e Excluir
-        trBody += `
-          <td style="text-align: center;">
-            <div class="action-buttons">
-              <button class="btn-action edit" onclick="openModalEditar(${i})" title="Editar Lançamento">
-                <i data-lucide="pencil" style="width: 16px; height: 16px;"></i>
-              </button>
-              <button class="btn-action delete" onclick="excluirLancamento(${i})" title="Excluir Lançamento">
-                <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
-              </button>
-            </div>
-          </td>
-        `;
-
-        trBody += '</tr>';
-        tbody.innerHTML += trBody;
-      }
-
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
-    function alterarStatusDirect(selectElement, indexLinha, indexColuna) {
-      const valor = selectElement.value;
-      selectElement.classList.remove('devolvido', 'pendente');
-      selectElement.classList.add(valor.toLowerCase() === 'devolvido' ? 'devolvido' : 'pendente');
-      
-      // Atualiza na memória e persiste
-      dadosPlanilha[indexLinha][indexColuna] = valor;
+    function alterarStatusDirect(sel, idxLinha, idxCol) {
+      dadosPlanilha[idxLinha][idxCol] = sel.value;
       salvarStorage();
+      renderizarTabela(dadosPlanilha);
+      if (window.V3) V3.toast(`Status atualizado para "${sel.value}"`, 'success');
     }
 
-    /* Modais e Ações */
     function openModalNovo() {
-      document.getElementById('editIndex').value = "-1";
-      document.getElementById('modalTitulo').innerText = "Lançamentos de Notebooks";
-      document.getElementById('btnSubmitModal').innerText = "Cadastrar";
-      
-      // Limpa formulário
-      const form = document.querySelector('#modalLancamento form');
-      form.reset();
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('modalTitulo').innerText = 'Novo Empréstimo de Notebook';
+      document.getElementById('btnSubmitModal').innerText = 'Cadastrar';
+      document.querySelector('#modalLancamento form').reset();
       document.getElementById('inpDataSaida').valueAsDate = new Date();
-
       document.getElementById('modalLancamento').classList.add('active');
     }
 
     function openModalEditar(index) {
       const linha = dadosPlanilha[index];
       if (!linha) return;
-
       const cabecalhos = dadosPlanilha[0] || [];
-
-      const idxColab = getColIdx(cabecalhos, ['colaborador', 'operador', 'nome'], 0);
-      const idxMat = getColIdx(cabecalhos, ['material', 'equipamento', 'modelo', 'materal'], 1);
-      const idxSer = getColIdx(cabecalhos, ['serie', 'patrimonio', 'n° serie', 'nº serie', 'tag'], 2);
-      const idxLoc = getColIdx(cabecalhos, ['local', 'setor', 'destino'], 3);
-      const idxDtSai = getColIdx(cabecalhos, ['saida', 'data saida'], 4);
-      const idxDtEnt = getColIdx(cabecalhos, ['entrega', 'devolucao', 'data entrega'], 5);
-      const idxStat = getColIdx(cabecalhos, ['status', 'situacao'], 6);
-      const idxObs = getColIdx(cabecalhos, ['observacao', 'obs'], 7);
-      const idxOs = getColIdx(cabecalhos, ['ordem', 'servico', 'os'], 8);
-
       document.getElementById('editIndex').value = index;
-      document.getElementById('modalTitulo').innerText = "Editar Lançamento";
-      document.getElementById('btnSubmitModal').innerText = "Salvar Alterações";
-
-      document.getElementById('inpColaborador').value = linha[idxColab] || '';
-      document.getElementById('inpMaterial').value = linha[idxMat] || '';
-      document.getElementById('inpNumSerie').value = linha[idxSer] || '';
-      document.getElementById('inpLocal').value = linha[idxLoc] || '';
-      document.getElementById('inpDataSaida').value = formatarDataParaInput(formatarDataExcel(linha[idxDtSai]));
-      document.getElementById('inpDataEntrega').value = formatarDataParaInput(formatarDataExcel(linha[idxDtEnt]));
-      document.getElementById('inpStatusEntrega').value = linha[idxStat] || 'Pendente';
-      document.getElementById('inpObservacao').value = linha[idxObs] || '';
-      document.getElementById('inpOS').value = linha[idxOs] || '';
-
+      document.getElementById('modalTitulo').innerText = 'Editar Lançamento';
+      document.getElementById('btnSubmitModal').innerText = 'Salvar Alterações';
+      document.getElementById('inpColaborador').value = linha[getColIdx(cabecalhos, ['colaborador', 'operador', 'nome'], 0)] || '';
+      document.getElementById('inpMaterial').value = linha[getColIdx(cabecalhos, ['material', 'modelo'], 1)] || '';
+      document.getElementById('inpNumSerie').value = linha[getColIdx(cabecalhos, ['serie'], 2)] || '';
+      document.getElementById('inpLocal').value = linha[getColIdx(cabecalhos, ['local', 'loal'], 3)] || '';
+      document.getElementById('inpDataSaida').value = formatarDataParaInput(formatarDataExcel(linha[getColIdx(cabecalhos, ['saida'], 4)]));
+      document.getElementById('inpDataEntrega').value = formatarDataParaInput(formatarDataExcel(linha[getColIdx(cabecalhos, ['entrega'], 5)]));
+      document.getElementById('inpStatusEntrega').value = linha[getColIdx(cabecalhos, ['status'], 6)] || 'Pendente';
+      document.getElementById('inpObservacao').value = linha[getColIdx(cabecalhos, ['observacao', 'obs'], 7)] || '';
+      document.getElementById('inpOS').value = linha[getColIdx(cabecalhos, ['ordem', 'os'], 8)] || '';
       document.getElementById('modalLancamento').classList.add('active');
     }
 
-    function closeModal() {
-      document.getElementById('modalLancamento').classList.remove('active');
-    }
+    function closeModal() { document.getElementById('modalLancamento').classList.remove('active'); }
 
     function salvarLancamento(e) {
       e.preventDefault();
       const index = parseInt(document.getElementById('editIndex').value);
-      const cabecalhos = dadosPlanilha[0] || [
-        'Colaborador', 'Material', 'N° Serie', 'Local', 'Data Saida', 'Data Entrega', 'Status de entrega', 'Observação', 'N° Ordem de Serviço'
-      ];
+      const cabecalhos = dadosPlanilha[0] || ['Colaborador', 'Material', 'N° Serie', 'Local', 'Data Saida', 'Data Entrega', 'Status de entrega', 'Observação', 'N° Ordem de Serviço'];
+      const linhaDados = index === -1 ? new Array(cabecalhos.length).fill('') : [...dadosPlanilha[index]];
+      linhaDados[getColIdx(cabecalhos, ['colaborador', 'operador', 'nome'], 0)] = document.getElementById('inpColaborador').value;
+      linhaDados[getColIdx(cabecalhos, ['material', 'modelo'], 1)] = document.getElementById('inpMaterial').value;
+      linhaDados[getColIdx(cabecalhos, ['serie'], 2)] = document.getElementById('inpNumSerie').value;
+      linhaDados[getColIdx(cabecalhos, ['local', 'loal'], 3)] = document.getElementById('inpLocal').value;
+      linhaDados[getColIdx(cabecalhos, ['saida'], 4)] = formatarDataParaTabela(document.getElementById('inpDataSaida').value);
+      linhaDados[getColIdx(cabecalhos, ['entrega'], 5)] = formatarDataParaTabela(document.getElementById('inpDataEntrega').value);
+      linhaDados[getColIdx(cabecalhos, ['status'], 6)] = document.getElementById('inpStatusEntrega').value;
+      linhaDados[getColIdx(cabecalhos, ['observacao', 'obs'], 7)] = document.getElementById('inpObservacao').value;
+      linhaDados[getColIdx(cabecalhos, ['ordem', 'os'], 8)] = document.getElementById('inpOS').value;
 
-      const idxColab = getColIdx(cabecalhos, ['colaborador', 'operador', 'nome'], 0);
-      const idxMat = getColIdx(cabecalhos, ['material', 'equipamento', 'modelo', 'materal'], 1);
-      const idxSer = getColIdx(cabecalhos, ['serie', 'patrimonio', 'n° serie', 'nº serie', 'tag'], 2);
-      const idxLoc = getColIdx(cabecalhos, ['local', 'setor', 'destino'], 3);
-      const idxDtSai = getColIdx(cabecalhos, ['saida', 'data saida'], 4);
-      const idxDtEnt = getColIdx(cabecalhos, ['entrega', 'devolucao', 'data entrega'], 5);
-      const idxStat = getColIdx(cabecalhos, ['status', 'situacao'], 6);
-      const idxObs = getColIdx(cabecalhos, ['observacao', 'obs'], 7);
-      const idxOs = getColIdx(cabecalhos, ['ordem', 'servico', 'os'], 8);
-
-      let linhaDados = index === -1 ? new Array(cabecalhos.length).fill('') : [...dadosPlanilha[index]];
-
-      linhaDados[idxColab] = document.getElementById('inpColaborador').value;
-      linhaDados[idxMat] = document.getElementById('inpMaterial').value;
-      linhaDados[idxSer] = document.getElementById('inpNumSerie').value;
-      linhaDados[idxLoc] = document.getElementById('inpLocal').value;
-      linhaDados[idxDtSai] = formatarDataParaTabela(document.getElementById('inpDataSaida').value);
-      linhaDados[idxDtEnt] = formatarDataParaTabela(document.getElementById('inpDataEntrega').value);
-      linhaDados[idxStat] = document.getElementById('inpStatusEntrega').value;
-      linhaDados[idxObs] = document.getElementById('inpObservacao').value;
-      linhaDados[idxOs] = document.getElementById('inpOS').value;
-
-      if (index === -1) {
-        // Novo Registro (insere no topo do histórico)
-        dadosPlanilha.splice(1, 0, linhaDados);
-      } else {
-        // Edição de Registro Existente
-        dadosPlanilha[index] = linhaDados;
-      }
-
+      if (index === -1) dadosPlanilha.splice(1, 0, linhaDados); else dadosPlanilha[index] = linhaDados;
       salvarStorage();
       renderizarTabela(dadosPlanilha);
-      atualizarContador();
       closeModal();
+      if (window.V3) V3.toast('Lançamento salvo!', 'success');
     }
 
     function excluirLancamento(index) {
-      if (confirm("Tem certeza que deseja excluir este registro do histórico?")) {
+      if (confirm('Tem certeza que deseja excluir este registro?')) {
         dadosPlanilha.splice(index, 1);
         salvarStorage();
         renderizarTabela(dadosPlanilha);
-        atualizarContador();
+        if (window.V3) V3.toast('Registro excluído.', 'info');
       }
     }
 
-    function atualizarContador() {
-      const statusElement = document.getElementById('statusInfo');
-      statusElement.innerText = `💾 Salvo Auto (${dadosPlanilha.length - 1} registros)`;
+    function exportarPDFNotebooks() {
+      const filtrados = getLinhasFiltradasNb();
+      if (!filtrados.length) return V3.toast('Sem registros para exportar.', 'warning');
+      const heads = dadosPlanilha[0] || [];
+      const columns = [
+        { header: 'Colaborador', dataKey: 'col' }, { header: 'Material', dataKey: 'mat' },
+        { header: 'Nº Série', dataKey: 'ser' }, { header: 'Local', dataKey: 'loc' },
+        { header: 'Saída', dataKey: 'sai' }, { header: 'Entrega', dataKey: 'ent' },
+        { header: 'Status', dataKey: 'st' }, { header: 'Observação', dataKey: 'obs' },
+        { header: 'Nº OS', dataKey: 'os' }
+      ];
+      const rows = filtrados.map(({ row }) => ({
+        col: String(row[0] || '-'), mat: String(row[1] || '-'), ser: String(row[2] || '-'),
+        loc: String(row[3] || '-'), sai: formatarDataExcel(row[4]) || '-', ent: formatarDataExcel(row[5]) || '-',
+        st: String(row[6] || 'Pendente'), obs: String(row[7] || '-'), os: String(row[8] || '-')
+      }));
+      V3.exportarPDF({
+        title: 'Lançamentos de Notebooks',
+        subtitle: 'Controle de empréstimos e devoluções de notebooks',
+        metaRight: `Filtro: ${filtroNb.toUpperCase()}`,
+        filename: `Notebooks_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        columns, rows, statusColKey: 'st',
+        columnStyles: {
+          col: { cellWidth: 32, fontStyle: 'bold' }, mat: { cellWidth: 36 }, ser: { cellWidth: 26, font: 'courier', fontSize: 6.8 },
+          loc: { cellWidth: 34 }, sai: { cellWidth: 20 }, ent: { cellWidth: 22 }, st: { cellWidth: 22 }, obs: { cellWidth: 63 }, os: { cellWidth: 26 }
+        }
+      });
+    }
+
+    function exportarExcelNotebooks() {
+      const filtrados = getLinhasFiltradasNb();
+      if (!filtrados.length) return V3.toast('Sem registros para exportar.', 'warning');
+      V3.exportarExcel('Historico_Notebooks.xlsx', 'Notebooks', [dadosPlanilha[0], ...filtrados.map(x => x.row)]);
     }
 
     window.carregarExcel = carregarExcel;
+    window.renderizarTabela = renderizarTabela;
     carregarExcel();
   </script>
 </body>
 </html>
+

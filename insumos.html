@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Controle de Insumos - Almoxarifado 2.0</title>
+  <title>Controle de Insumos - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +22,15 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <!-- Biblioteca Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Controle de Sessão e Permissões -->
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/supabase_sync.js"></script>
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
   <link rel="stylesheet" href="css/responsive.css">
 
   <style>
@@ -282,35 +296,7 @@
 </head>
 <body>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    
-    <ul class="sidebar-menu">
-      <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <div class="sidebar-section-title">Módulos de Áudio & Vídeo</div>
-      <li><a href="index183.html"><i data-lucide="layers"></i> Inventário A&V (183)</a></li>
-      <li><a href="analytics.html"><i data-lucide="bar-chart-3"></i> Sysman Analytics</a></li>
-      <div class="sidebar-section-title">Controles Operacionais</div>
-      <li><a href="agenda.html"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html" class="active"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-
-    <div style="margin-top: auto; padding-top: 15px; padding-bottom: 25px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; padding-left: 10px; padding-right: 10px;">
-      <span id="responsavelNome" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">Administrador</span>
-      <button id="btnSair" onclick="fazerLogout()" title="Sair do Sistema" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 6px 14px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; transition: all 0.2s;">
-        <i data-lucide="log-out" style="width: 15px; height: 15px;"></i> Sair
-      </button>
-    </div>
-  </aside>
+  <aside class="sidebar"></aside>
 
   <!-- Conteúdo Principal -->
   <main class="main-content">
@@ -380,6 +366,8 @@
         <button class="btn-primary" onclick="openRequest()"><i data-lucide="arrow-down-left"></i> Nova Solicitação / Entrada</button>
         <button class="btn-outline" onclick="openExit()"><i data-lucide="arrow-up-right"></i> Registrar Saída</button>
         <button class="btn-info" onclick="goHistory()"><i data-lucide="history"></i> Histórico</button>
+        <button class="btn-outline" onclick="exportarPDFInsumos()"><i data-lucide="file-text"></i> PDF Estoque</button>
+        <button class="btn-outline" onclick="exportarExcelInsumos()"><i data-lucide="file-spreadsheet"></i> Excel</button>
       </div>
     </div>
 
@@ -1168,6 +1156,51 @@
       render();
       if (window.lucide) lucide.createIcons();
     });
+  </script>
+
+  <script>
+    function exportarPDFInsumos() {
+      const prods = (typeof db !== 'undefined' && db.products) ? db.products : [];
+      if (!prods.length) return V3.toast('Sem insumos cadastrados.', 'warning');
+      V3.exportarPDF({
+        title: 'Controle de Insumos (Estoque Atual)',
+        subtitle: 'Materiais de consumo — Manutenção e Operação',
+        filename: `Insumos_Estoque_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        orientation: 'portrait',
+        columns: [
+          { header: 'Código', dataKey: 'code' },
+          { header: 'Nome do Insumo', dataKey: 'name' },
+          { header: 'Estoque Atual', dataKey: 'stock' },
+          { header: 'Mínimo', dataKey: 'min' },
+          { header: 'Situação', dataKey: 'sit' }
+        ],
+        rows: prods.map(p => {
+          let sit = 'Normal';
+          if (p.stock < p.min) sit = 'Urgente (Repor)';
+          else if (p.min > 0 && p.stock <= p.min * 1.5) sit = 'Fazer Solicitação';
+          return { code: p.code || '-', name: p.name, stock: String(p.stock), min: String(p.min), sit };
+        }),
+        statusColKey: 'sit',
+        columnStyles: {
+          code: { cellWidth: 24 }, name: { cellWidth: 88, fontStyle: 'bold' },
+          stock: { cellWidth: 24, halign: 'right' }, min: { cellWidth: 20, halign: 'right' },
+          sit: { cellWidth: 38 }
+        }
+      });
+    }
+
+    function exportarExcelInsumos() {
+      const prods = (typeof db !== 'undefined' && db.products) ? db.products : [];
+      if (!prods.length) return V3.toast('Sem insumos cadastrados.', 'warning');
+      const header = ['Código', 'Item', 'Estoque Atual', 'Estoque Mínimo', 'Situação'];
+      const rows = prods.map(p => {
+        let sit = 'Normal';
+        if (p.stock < p.min) sit = 'Urgente';
+        else if (p.min > 0 && p.stock <= p.min * 1.5) sit = 'Fazer Solicitação';
+        return [p.code || '-', p.name, p.stock, p.min, sit];
+      });
+      V3.exportarExcel('Controle_Insumos.xlsx', 'Insumos', [header, ...rows]);
+    }
   </script>
 </body>
 </html>

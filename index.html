@@ -3,30 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Geral - Almoxarifado 2.0</title>
-  
-  <!-- Fonte Inter -->
+  <title>Dashboard Geral - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Ícones Lucide -->
+
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <!-- Biblioteca SheetJS para ler planilhas Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- Biblioteca Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Controle de Sessão e Permissões -->
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Sincronização em Nuvem Supabase -->
   <script src="js/supabase_sync.js"></script>
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <style>
     :root {
       --primary: #10b981;
       --primary-dark: #059669;
       --secondary: #1e293b;
-      --bg-main: #f8fafc;
+      --bg-main: #f1f5f9;
       --card-bg: #ffffff;
       --text-main: #334155;
       --text-muted: #64748b;
@@ -48,346 +57,115 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background-color: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
-    /* Menu Lateral */
-    aside.sidebar { 
-      width: 260px; 
-      background-color: var(--secondary); 
-      color: white; 
-      display: flex; 
-      flex-direction: column; 
-      padding: 20px; 
-      flex-shrink: 0; 
-    }
+    .main-content { flex: 1; padding: 24px 28px; overflow-y: auto; height: 100vh; display: flex; flex-direction: column; gap: 20px; }
 
-    .sidebar-brand { 
-      font-size: 1.15rem; 
-      font-weight: 700; 
-      margin-bottom: 30px; 
-      display: flex; 
-      align-items: center; 
-      gap: 10px; 
-      color: var(--primary); 
-    }
-
-    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .sidebar-menu li a { 
-      color: #94a3b8; 
-      text-decoration: none; 
-      padding: 11px 14px; 
-      border-radius: 8px; 
-      display: flex; 
-      align-items: center; 
-      gap: 12px; 
-      font-weight: 500; 
-      font-size: 0.88rem;
-      transition: all 0.2s; 
-    }
-
-    .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.06); color: white; }
-    .sidebar-menu li a.active { background-color: #334155; color: white; font-weight: 600; }
-    .sidebar-section-title { font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.5px; margin: 12px 0 4px 14px; }
-
-    /* Área Principal */
-    .main-content { flex: 1; padding: 25px 30px; overflow-y: auto; height: 100vh; display: flex; flex-direction: column; gap: 24px; }
-    
-    .page-header { display: flex; justify-content: space-between; align-items: center; }
-    .page-header h1 { font-size: 1.55rem; color: var(--secondary); font-weight: 800; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-header h1 { font-size: 1.55rem; color: var(--secondary); font-weight: 800; display: flex; align-items: center; gap: 10px; }
     .page-header p { color: var(--text-muted); font-size: 0.875rem; margin-top: 3px; }
-    .header-badge { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; padding: 8px 14px; background: white; border: 1px solid var(--border); border-radius: 8px; font-weight: 600; color: var(--secondary); box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    /* Grid de Métricas Principais (KPIs) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
+    .header-badge { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 8px 13px; background: white; border: 1px solid var(--border); border-radius: 9px; font-weight: 600; color: var(--secondary); }
+    .btn-back { background: white; color: var(--secondary); border: 1px solid var(--border); padding: 8px 13px; border-radius: 9px; text-decoration: none; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s; }
+    .btn-back:hover { background: #e2e8f0; }
 
-    .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s, box-shadow 0.2s; }
     .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -4px rgba(0,0,0,0.06); }
-
     .kpi-card.danger { border-left: 5px solid var(--danger); }
     .kpi-card.warning { border-left: 5px solid var(--warning); }
     .kpi-card.info { border-left: 5px solid var(--info); }
     .kpi-card.success { border-left: 5px solid var(--success); }
 
-    .kpi-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .kpi-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
     .kpi-card.danger .kpi-icon { background: var(--danger-bg); color: var(--danger); }
     .kpi-card.warning .kpi-icon { background: var(--warning-bg); color: var(--warning-text); }
     .kpi-card.info .kpi-icon { background: var(--info-bg); color: var(--info); }
-    .kpi-card.success .kpi-icon { background: var(--success-bg); color: var(--success-dark); }
-
+    .kpi-card.success .kpi-icon { background: var(--success-bg); color: var(--success-text); }
     .kpi-value { font-size: 1.85rem; font-weight: 800; color: var(--secondary); line-height: 1; }
-    .kpi-footer { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .kpi-footer { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
 
-    /* Seção de Alertas Críticos */
-    .alerts-container {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .alert-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 4px solid var(--danger);
-      border-radius: 10px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      animation: pulseAlert 2.5s infinite;
-    }
-    @keyframes pulseAlert {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2); }
-      70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
+    /* Gráficos 3.0 */
+    .v3-charts-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .chart-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .chart-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+    .chart-wrap { position: relative; height: 210px; width: 100%; }
+
+    /* Alertas */
+    .alerts-container { display: flex; flex-direction: column; gap: 10px; }
+    .alert-banner { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .alert-banner-content { display: flex; align-items: center; gap: 12px; }
     .alert-banner-icon { color: var(--danger); flex-shrink: 0; }
     .alert-banner-text h4 { font-size: 0.92rem; color: var(--danger-text); font-weight: 700; }
     .alert-banner-text p { font-size: 0.8rem; color: #b91c1c; margin-top: 2px; }
-    .alert-banner-btn { background: var(--danger); color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
-    .alert-banner-btn:hover { background: #dc2626; }
+    .alert-banner-btn { background: var(--danger); color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
 
-    /* Grid de Módulos (Cards de Acesso Rápido) */
-    .section-title { font-size: 1.15rem; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
-    
-    .cards-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
-      gap: 16px; 
-    }
+    /* Cards de Acesso */
+    .section-title { font-size: 1.1rem; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .dashboard-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; display: flex; flex-direction: column; justify-content: space-between; min-height: 175px; }
+    .dashboard-card:hover { transform: translateY(-3px); box-shadow: 0 10px 18px -4px rgba(0,0,0,0.08); border-color: var(--primary); }
+    .dashboard-card .icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(16,185,129,0.12); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .dashboard-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--secondary); margin-bottom: 6px; }
+    .dashboard-card p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; flex: 1; }
+    .dashboard-card .metric { font-weight: 700; color: var(--secondary); font-size: 0.8rem; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
 
-    .dashboard-card { 
-      background: var(--card-bg); 
-      border: 1px solid var(--border); 
-      border-radius: 12px; 
-      padding: 18px 20px; 
-      cursor: pointer; 
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; 
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 190px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    }
-
-    .dashboard-card:hover { 
-      transform: translateY(-3px); 
-      box-shadow: 0 10px 18px -4px rgba(0,0,0,0.07); 
-      border-color: var(--primary);
-    }
-
-    .dashboard-card .icon { 
-      color: var(--primary); 
-      margin-bottom: 10px; 
-    }
-
-    .dashboard-card h3 { 
-      font-size: 0.98rem; 
-      font-weight: 700;
-      color: var(--secondary); 
-      margin-bottom: 6px; 
-    }
-
-    .dashboard-card p { 
-      color: var(--text-muted); 
-      font-size: 0.8rem; 
-      line-height: 1.4; 
-      flex: 1;
-    }
-
-    .dashboard-card .metric { 
-      font-weight: 700; 
-      color: var(--secondary); 
-      font-size: 0.82rem; 
-      border-top: 1px solid #f1f5f9; 
-      padding-top: 10px; 
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Tabela Unificada de Pendências e Alertas */
-    .unified-table-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-    }
-
-    .table-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 8px;
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .filter-btn:hover { color: var(--secondary); }
+    /* Tabela Unificada */
+    .unified-table-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .table-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .filter-tabs { display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px; flex-wrap: wrap; }
+    .filter-btn { background: transparent; border: none; padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .filter-btn.active { background: white; color: var(--secondary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .filter-btn.active.danger-active { color: var(--danger); }
     .filter-btn.active.warning-active { color: var(--warning-text); }
 
-    .search-input {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      outline: none;
-      width: 240px;
-      transition: border-color 0.2s;
-    }
-    .search-input:focus { border-color: var(--primary); }
+    .search-input, .module-select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; outline: none; background: white; }
+    .search-input { width: 230px; }
 
-    .table-container { overflow-x: auto; max-height: 420px; }
+    .table-container { overflow-x: auto; max-height: 400px; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: #f8fafc; color: var(--secondary); font-weight: 600; padding: 12px 14px; font-size: 0.82rem; position: sticky; top: 0; z-index: 5; border-bottom: 2px solid var(--border); white-space: nowrap; }
-    td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.84rem; vertical-align: middle; }
-    tr:hover { background-color: #f8fafc; }
+    th { background: #f8fafc; color: var(--secondary); font-weight: 600; padding: 11px 12px; font-size: 0.8rem; position: sticky; top: 0; z-index: 5; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); font-size: 0.83rem; vertical-align: middle; }
 
-    /* Badges de Status e Módulo */
-    .badge-module {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    .badge-module { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; text-transform: uppercase; }
     .badge-module.operacao { background: #e0e7ff; color: #3730a3; }
     .badge-module.notebooks { background: #ede9fe; color: #5b21b6; }
     .badge-module.tvs { background: #cffafe; color: #155e75; }
     .badge-module.agenda { background: #fef3c7; color: #92400e; }
 
-    .badge-urgency {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
+    .badge-urgency { font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .badge-urgency.atrasado { background: var(--danger-bg); color: var(--danger-text); }
     .badge-urgency.hoje { background: var(--warning-bg); color: var(--warning-text); }
     .badge-urgency.pendente { background: #f1f5f9; color: #475569; }
     .badge-urgency.ok { background: var(--success-bg); color: var(--success-text); }
 
-    .btn-table-action {
-      background: white;
-      border: 1px solid var(--border);
-      color: var(--secondary);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .btn-table-action:hover { background: var(--secondary); color: white; border-color: var(--secondary); }
+    .btn-table-action { background: white; border: 1px solid var(--border); color: var(--secondary); padding: 6px 11px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-table-action:hover { background: var(--secondary); color: white; }
   </style>
 </head>
 <body>
+  <aside class="sidebar"></aside>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    
-    <ul class="sidebar-menu">
-      <li><a href="index.html" class="active"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <div class="sidebar-section-title">Módulos de Áudio & Vídeo</div>
-      <li><a href="index183.html"><i data-lucide="layers"></i> Inventário A&V (183)</a></li>
-      <li><a href="analytics.html"><i data-lucide="bar-chart-3"></i> Sysman Analytics</a></li>
-      <div class="sidebar-section-title">Controles Operacionais</div>
-      <li><a href="agenda.html"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-
-    <div style="margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; padding-left: 10px; padding-right: 10px;">
-      <span id="responsavelNome" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">Administrador</span>
-      <button id="btnSair" onclick="fazerLogout()" title="Sair" style="background: none; border: none; color: #f87171; cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700;">
-        <i data-lucide="log-out" style="width: 14px; height: 14px;"></i> Sair
-      </button>
-    </div>
-  </aside>
-
-  <!-- Conteúdo Principal -->
   <main class="main-content">
-    
-    <!-- Topo / Boas-vindas -->
     <div class="page-header">
       <div>
-        <h1>Dashboard Integrado do Almoxarifado</h1>
-        <p>Monitoramento central de pendências, prazos estourados, saídas e equipamentos</p>
+        <h1>Dashboard Integrado • Almoxarifado 3.0</h1>
+        <p>Visão geral de pendências 2027, prazos, inventário em nuvem e controles operacionais</p>
       </div>
-      <div class="header-badge" id="dataHojeBadge">
-        <i data-lucide="calendar"></i> <span id="dataAtualTxt">Carregando data...</span>
+      <div class="header-actions">
+        <button class="btn-back" onclick="V3.openQuickSearch()"><i data-lucide="search" style="width:15px;"></i> Busca Global (Ctrl+K)</button>
+        <button class="btn-back" onclick="V3.exportarBackupJSON()"><i data-lucide="download" style="width:15px;"></i> Backup JSON</button>
+        <div class="header-badge" id="dataHojeBadge">
+          <i data-lucide="calendar" style="width:15px;"></i> <span id="dataAtualTxt">Carregando...</span>
+        </div>
       </div>
     </div>
 
-    <!-- BANNER DE ALERTA DINÂMICO -->
     <div class="alerts-container" id="alertsContainer"></div>
 
-    <!-- CARDS DE METRICAS PRINCIPAIS (KPIS) -->
+    <!-- KPIs -->
     <div class="kpi-grid">
-      
-      <!-- KPI 1: Prazos Estourados -->
       <div class="kpi-card danger">
         <div class="kpi-header">
           <span>Prazo Estourado</span>
@@ -397,171 +175,137 @@
         <div class="kpi-footer">Pendências que passaram da data prevista</div>
       </div>
 
-      <!-- KPI 2: Total de Pendências -->
       <div class="kpi-card warning">
         <div class="kpi-header">
           <span>Pendências Ativas</span>
           <div class="kpi-icon"><i data-lucide="clock"></i></div>
         </div>
         <div class="kpi-value" id="kpiPendentes">0</div>
-        <div class="kpi-footer">Materiais e itens em uso sem devolução</div>
+        <div class="kpi-footer">Materiais e demandas sem baixa (2027)</div>
       </div>
 
-      <!-- KPI 3: Vencendo Hoje / Próximos -->
       <div class="kpi-card info">
         <div class="kpi-header">
           <span>Vencendo Hoje / Breve</span>
           <div class="kpi-icon"><i data-lucide="calendar-clock"></i></div>
         </div>
         <div class="kpi-value" id="kpiVencendo">0</div>
-        <div class="kpi-footer">Previsões de entrega para hoje ou próximos 3 dias</div>
+        <div class="kpi-footer">Entregas previstas para hoje ou próximos 3 dias</div>
       </div>
 
-      <!-- KPI 4: Manutenção Externa -->
       <div class="kpi-card success">
         <div class="kpi-header">
           <span>Manutenção Externa</span>
           <div class="kpi-icon"><i data-lucide="wrench"></i></div>
         </div>
         <div class="kpi-value" id="kpiManutencao">--</div>
-        <div class="kpi-footer" id="kpiManutencaoFooter">Carregando dados...</div>
+        <div class="kpi-footer" id="kpiManutencaoFooter">Carregando...</div>
       </div>
-
     </div>
 
-    <!-- MÓDULOS DE ACESSO RÁPIDO -->
+    <!-- Gráficos Resumo 3.0 -->
+    <div class="v3-charts-grid">
+      <div class="chart-card">
+        <h3><i data-lucide="bar-chart-2" style="width:17px;color:var(--primary);"></i> Distribuição de Registros por Módulo</h3>
+        <div class="chart-wrap"><canvas id="chartModulos"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3><i data-lucide="pie-chart" style="width:17px;color:#3b82f6;"></i> Situação Geral dos Prazos</h3>
+        <div class="chart-wrap"><canvas id="chartPrazos"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Módulos do Sistema -->
     <div>
-      <div class="section-title" style="margin-bottom: 14px;">
-        <i data-lucide="grid"></i> Módulos do Sistema
+      <div class="section-title" style="margin-bottom: 12px;">
+        <i data-lucide="grid"></i> Módulos do Sistema 3.0
       </div>
       <div class="cards-grid">
-
-        <!-- Card 1: Inventário Áudio & Vídeo (Local 183) -->
         <div class="dashboard-card" onclick="window.location.href='index183.html'">
           <div class="icon" style="background:#e0f2fe; color:#0369a1;"><i data-lucide="layers"></i></div>
           <h3>Inventário A&V (183)</h3>
-          <p>Controle de estoque de áudio, vídeo, foto, transferências e emissão de PDF.</p>
-          <div class="metric">
-            <span>Estoque A&V</span>
-            <span id="cardInventarioMetric" style="color: var(--primary); font-weight: 700;">Nuvem</span>
-          </div>
+          <p>Controle de estoque de áudio, vídeo, foto, transferências e PDF vetorial.</p>
+          <div class="metric"><span>Estoque A&V</span><span id="cardInventarioMetric" style="color: var(--primary);">Nuvem</span></div>
         </div>
 
-        <!-- Card 2: Sysman Analytics (Santuário) -->
         <div class="dashboard-card" onclick="window.location.href='analytics.html'">
           <div class="icon" style="background:#ede9fe; color:#6d28d9;"><i data-lucide="bar-chart-3"></i></div>
           <h3>Sysman Analytics</h3>
           <p>Mapeamento de equipamentos por setor e projeto em todo o Santuário Nacional.</p>
-          <div class="metric">
-            <span>Equipamentos</span>
-            <span id="cardAnalyticsMetric" style="color: var(--primary); font-weight: 700;">Analytics</span>
-          </div>
+          <div class="metric"><span>Equipamentos</span><span id="cardAnalyticsMetric" style="color: var(--primary);">Analytics</span></div>
         </div>
 
-        <!-- Card 3: Agenda de Eventos -->
+        <div class="dashboard-card" onclick="window.location.href='historico operacao.html'">
+          <div class="icon"><i data-lucide="send"></i></div>
+          <h3>Operação de Áudio 2027</h3>
+          <p>Saídas de 2027 zeradas + Pasta Arquivo 2026 disponível para consulta.</p>
+          <div class="metric"><span>2027 / Arquivo 2026</span><span id="cardOperacaoMetric" style="color: var(--primary);">0 (2027)</span></div>
+        </div>
+
+        <div class="dashboard-card" onclick="window.location.href='historico notebooks.html'">
+          <div class="icon"><i data-lucide="monitor"></i></div>
+          <h3>Lançamentos Notebooks</h3>
+          <p>Controle de empréstimo e devolução de notebooks Dell por colaborador e S/N.</p>
+          <div class="metric"><span>Notebooks</span><span id="cardNotebooksMetric" style="color: var(--primary);">Histórico</span></div>
+        </div>
+
         <div class="dashboard-card" onclick="window.location.href='agenda.html'">
           <div class="icon"><i data-lucide="calendar"></i></div>
           <h3>Agenda de Eventos</h3>
-          <p>Controle de demandas de montagens, prazos críticos e comunicação de gargalos operacionais.</p>
-          <div class="metric">
-            <span>Demandas</span>
-            <span id="cardAgendaMetric" style="color: var(--primary); font-weight: 700;">Carregando...</span>
-          </div>
+          <p>Demandas de montagens, prazos críticos e comunicação de gargalos.</p>
+          <div class="metric"><span>Demandas</span><span id="cardAgendaMetric" style="color: var(--primary);">Carregando...</span></div>
         </div>
 
-        <!-- Card 4: Manutenção Externa -->
         <div class="dashboard-card" onclick="window.location.href='manutencao.html'">
           <div class="icon"><i data-lucide="wrench"></i></div>
           <h3>Manutenção Externa</h3>
           <p>Itens em assistência externa técnica (Analisea, Shyurixpro e Fly Audio).</p>
-          <div class="metric">
-            <span>Assistências</span>
-            <span style="color: var(--primary); font-weight: 700;">R$ 190.256,32</span>
-          </div>
+          <div class="metric"><span>Assistências</span><span id="cardManutMetric" style="color: var(--primary);">--</span></div>
         </div>
 
-        <!-- Card 5: Materiais de Estudos -->
         <div class="dashboard-card" onclick="window.location.href='material de estudo.html'">
           <div class="icon"><i data-lucide="clipboard-list"></i></div>
-          <h3>Materiais de Estudos</h3>
-          <p>Listas e kits de materiais utilizados em grandes eventos e celebrações.</p>
-          <div class="metric">
-            <span>Listas</span>
-            <span style="color: var(--primary); font-weight: 700;">Consulte aqui</span>
-          </div>
+          <h3>Listas de Estudos</h3>
+          <p>Kits e listas de materiais utilizados em grandes eventos e celebrações.</p>
+          <div class="metric"><span>Listas</span><span id="cardEstudoMetric" style="color: var(--primary);">Consulte aqui</span></div>
         </div>
 
-        <!-- Card 6: Controle de TVs -->
         <div class="dashboard-card" onclick="window.location.href='TVs em circulacao.html'">
           <div class="icon"><i data-lucide="tv"></i></div>
           <h3>Controle de TVs</h3>
-          <p>Gestão completa de televisores: TVs em circulação, estoque, novas e instaladas.</p>
-          <div class="metric">
-            <span>TVs</span>
-            <span id="cardTvsMetric" style="color: var(--primary); font-weight: 700;">4 Módulos</span>
-          </div>
+          <p>Gestão completa de televisores: circulação, estoque, novas e instaladas.</p>
+          <div class="metric"><span>TVs</span><span id="cardTvsMetric" style="color: var(--primary);">4 Módulos</span></div>
         </div>
 
-        <!-- Card 7: Lançamentos Operação -->
-        <div class="dashboard-card" onclick="window.location.href='historico operacao.html'">
-          <div class="icon"><i data-lucide="send"></i></div>
-          <h3>Lançamentos Operação</h3>
-          <p>Saída e entrega de materiais por operador, local, aprovação e controle de OS.</p>
-          <div class="metric">
-            <span>Operação</span>
-            <span id="cardOperacaoMetric" style="color: var(--primary); font-weight: 700;">Histórico</span>
-          </div>
-        </div>
-
-        <!-- Card 8: Lançamentos de Notebooks -->
-        <div class="dashboard-card" onclick="window.location.href='historico notebooks.html'">
-          <div class="icon"><i data-lucide="monitor"></i></div>
-          <h3>Lançamentos de Notebooks</h3>
-          <p>Controle de empréstimo e devolução de notebooks Dell por colaborador e número de série.</p>
-          <div class="metric">
-            <span>Notebooks</span>
-            <span id="cardNotebooksMetric" style="color: var(--primary); font-weight: 700;">Histórico</span>
-          </div>
-        </div>
-
-        <!-- Card 9: Controle de Insumos -->
         <div class="dashboard-card" onclick="window.location.href='insumos.html'">
           <div class="icon" style="background:#fce7f3; color:#db2777;"><i data-lucide="package-search"></i></div>
           <h3>Controle de Insumos</h3>
-          <p>Controle de entradas, saídas, estoque mínimo e histórico dos materiais usados pela Manutenção e Operação.</p>
-          <div class="metric">
-            <span>Itens cadastrados</span>
-            <span id="cardInsumosMetric" style="color: var(--primary); font-weight: 700;">Carregando...</span>
-          </div>
+          <p>Entradas, saídas, estoque mínimo e histórico de insumos de Manutenção e Operação.</p>
+          <div class="metric"><span>Itens cadastrados</span><span id="cardInsumosMetric" style="color: var(--primary);">Carregando...</span></div>
         </div>
-
       </div>
     </div>
 
-    <!-- TABELA INTEGRADA DE PENDÊNCIAS & ALERTAS -->
+    <!-- TABELA UNIFICADA DE PENDÊNCIAS -->
     <div class="unified-table-section">
       <div class="table-controls">
-        <div class="section-title">
-          <i data-lucide="bell-ring"></i> Central Unificada de Pendências & Prazos
-        </div>
-
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <input type="text" id="inpBuscaTabela" class="search-input" placeholder="Buscar por material, operador, local..." oninput="filtrarTabelaGeral()">
-          
+        <div class="section-title"><i data-lucide="bell-ring"></i> Central Unificada de Pendências & Prazos</div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <input type="text" id="inpBuscaTabela" class="search-input" placeholder="Buscar material, operador, local..." oninput="filtrarTabelaGeral()">
+          <select id="selModuloFiltro" class="module-select" onchange="filtrarTabelaGeral()">
+            <option value="">Todos Módulos</option>
+            <option value="Operação">Operação (2027)</option>
+            <option value="Notebooks">Notebooks</option>
+            <option value="Agenda">Agenda</option>
+            <option value="TVs">TVs</option>
+          </select>
           <div class="filter-tabs">
-            <button class="filter-btn active danger-active" id="btnFiltroAtrasados" onclick="definirFiltro('atrasados')">
-              <i data-lucide="alert-circle" style="width: 14px;"></i> Atrasados (<span id="countAtrasadosTab">0</span>)
-            </button>
-            <button class="filter-btn" id="btnFiltroPendentes" onclick="definirFiltro('pendentes')">
-              <i data-lucide="clock" style="width: 14px;"></i> Pendentes (<span id="countPendentesTab">0</span>)
-            </button>
-            <button class="filter-btn" id="btnFiltroVencendo" onclick="definirFiltro('vencendo')">
-              <i data-lucide="calendar" style="width: 14px;"></i> Hoje / Breve (<span id="countVencendoTab">0</span>)
-            </button>
-            <button class="filter-btn" id="btnFiltroTodos" onclick="definirFiltro('todos')">
-              Todos (<span id="countTodosTab">0</span>)
-            </button>
+            <button class="filter-btn active danger-active" id="btnFiltroAtrasados" onclick="definirFiltro('atrasados')"><i data-lucide="alert-circle" style="width:14px;"></i> Atrasados (<span id="countAtrasadosTab">0</span>)</button>
+            <button class="filter-btn" id="btnFiltroPendentes" onclick="definirFiltro('pendentes')"><i data-lucide="clock" style="width:14px;"></i> Pendentes (<span id="countPendentesTab">0</span>)</button>
+            <button class="filter-btn" id="btnFiltroVencendo" onclick="definirFiltro('vencendo')"><i data-lucide="calendar" style="width:14px;"></i> Hoje/Breve (<span id="countVencendoTab">0</span>)</button>
+            <button class="filter-btn" id="btnFiltroTodos" onclick="definirFiltro('todos')">Todos (<span id="countTodosTab">0</span>)</button>
           </div>
+          <button class="btn-back" onclick="exportarPDFDashboard()" title="Baixar PDF das pendências filtradas"><i data-lucide="file-text" style="width:14px;"></i> PDF</button>
         </div>
       </div>
 
@@ -580,34 +324,27 @@
             </tr>
           </thead>
           <tbody id="tabelaGeralBody">
-            <tr>
-              <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">Carregando dados unificados do almoxarifado...</td>
-            </tr>
+            <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">Carregando dados unificados...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-
   </main>
 
   <script>
     let todosRegistros = [];
-    let filtroAtual = 'atrasados'; // padrão: focar nas urgências estouradas
+    let listaFiltradaAtual = [];
+    let filtroAtual = 'atrasados';
+    let chartModulos = null;
+    let chartPrazos = null;
 
-    // Exibe a data de hoje formatada no topo
-    const agora = new Date();
-    const opcoesData = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('dataAtualTxt').innerText = agora.toLocaleDateString('pt-BR', opcoesData);
+    document.getElementById('dataAtualTxt').innerText = new Date().toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
     function formatarDataExcel(valorData) {
       if (!valorData) return '';
       if (typeof valorData === 'number') {
         const dataObj = XLSX.SSF.parse_date_code(valorData);
-        if (dataObj) {
-          const dia = String(dataObj.d).padStart(2, '0');
-          const mes = String(dataObj.m).padStart(2, '0');
-          return `${dia}/${mes}/${dataObj.y}`;
-        }
+        if (dataObj) return `${String(dataObj.d).padStart(2, '0')}/${String(dataObj.m).padStart(2, '0')}/${dataObj.y}`;
       }
       return String(valorData);
     }
@@ -632,524 +369,359 @@
 
     function diferencaEmDias(dataObj) {
       if (!dataObj) return null;
-      const hoje = new Date();
-      hoje.setHours(0, 0, 0, 0);
-      const target = new Date(dataObj);
-      target.setHours(0, 0, 0, 0);
-      const diffTime = target.getTime() - hoje.getTime();
-      return Math.round(diffTime / (1000 * 60 * 60 * 24));
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const target = new Date(dataObj); target.setHours(0, 0, 0, 0);
+      return Math.round((target.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
     }
 
     function getColIdx(cabecalhos, terms, defaultIdx) {
       if (!cabecalhos || cabecalhos.length === 0) return defaultIdx;
       for (let i = 0; i < cabecalhos.length; i++) {
         const col = String(cabecalhos[i] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        for (const term of terms) {
-          const t = term.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          if (col.includes(t)) return i;
-        }
+        if (terms.some(t => col.includes(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) return i;
       }
       return defaultIdx;
     }
 
-    // Carregador Unificado
     async function carregarTodosDados() {
       todosRegistros = [];
 
-      // 1. Histórico Operação (Auto-Save ou Excel)
+      // 1. Operação 2027 (Ativo - Zerado!) + Contagem do Arquivo 2026
       try {
-        let rows = null;
-        const salvoOp = localStorage.getItem('db_historico_operacao');
-        if (salvoOp) {
-          try { rows = JSON.parse(salvoOp); } catch (e) {}
-        }
-        
-        if (!rows || rows.length === 0) {
-          const resOp = await fetch('historico_operacao.xlsx');
-          if (resOp.ok) {
-            const buf = await resOp.arrayBuffer();
-            const wb = XLSX.read(buf, { type: 'array' });
-            rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
-          }
-        }
+        const rows27 = JSON.parse(localStorage.getItem('db_historico_operacao_2027') || '[]');
+        const rows26 = JSON.parse(localStorage.getItem('db_historico_operacao_2026') || '[]');
+        const qtd27 = Math.max(0, rows27.length - 1);
+        const qtd26 = Math.max(0, rows26.length - 1);
+        document.getElementById('cardOperacaoMetric').innerText = `${qtd27} (2027) • ${qtd26} Arq. 2026`;
 
-        if (rows && rows.length > 1) {
-          const heads = rows[0];
-          // Estrutura fixa: [0]Operadores, [1]Material, [2]Data Saída, [3]Aprovação, [4]Local, [5]Data Entrega, [6]Status, [7]Obs, [8]OS
-          const iOp   = getColIdx(heads, ['operador', 'colaborador'], 0);
-          const iMat  = getColIdx(heads, ['material', 'equipamento'], 1);
-          const iSai  = getColIdx(heads, ['saida'], 2);
-          const iLoc  = getColIdx(heads, ['local'], 4);
-          // Busca coluna de data de entrega excluindo colunas que contenham "status"
-          let iEnt = 5;
-          if (heads && heads.length > 0) {
-            for (let ci = 0; ci < heads.length; ci++) {
-              const col = String(heads[ci] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              if (col.includes('data') && col.includes('entrega')) { iEnt = ci; break; }
-            }
-          }
-          const iStat = getColIdx(heads, ['status'], 6);
-          const iOs   = getColIdx(heads, ['os', 'ordem'], 8);
-
-          for (let r = 1; r < rows.length; r++) {
-            const row = rows[r];
+        if (rows27.length > 1) {
+          for (let r = 1; r < rows27.length; r++) {
+            const row = rows27[r];
             if (!row || row.length === 0) continue;
-            const dtEntObj = converterParaDataObj(row[iEnt]);
-            const statusTxt = String(row[iStat] || 'Pendente').trim();
-
+            const dtEntObj = converterParaDataObj(row[5]);
+            const statusTxt = String(row[6] || 'Pendente').trim();
             todosRegistros.push({
-              modulo: 'Operação',
-              moduloClass: 'operacao',
-              icone: 'send',
-              link: 'historico operacao.html',
-              material: row[iMat] || 'Material de Operação',
-              responsavel: row[iOp] || 'Operador',
-              local: row[iLoc] || 'Local de Operação',
-              dataSaida: formatarDataExcel(row[iSai]),
-              dataEntrega: formatarDataExcel(row[iEnt]),
-              dataObj: dtEntObj,
-              diasDiff: diferencaEmDias(dtEntObj),
-              status: statusTxt,
+              modulo: 'Operação', moduloClass: 'operacao', icone: 'send', link: 'historico operacao.html',
+              material: row[1] || 'Material', responsavel: row[0] || 'Operador', local: row[4] || 'Local',
+              dataSaida: formatarDataExcel(row[2]), dataEntrega: formatarDataExcel(row[5]),
+              dataObj: dtEntObj, diasDiff: diferencaEmDias(dtEntObj), status: statusTxt,
               isDevolvido: statusTxt.toLowerCase().includes('devolvido') || statusTxt.toLowerCase().includes('conclu'),
-              os: row[iOs] || ''
+              os: row[8] || ''
             });
           }
-          document.getElementById('cardOperacaoMetric').innerText = `${rows.length - 1} Registros`;
         }
-      } catch (e) { console.warn('Erro ao carregar historico_operacao:', e); }
+      } catch (e) {}
 
-      // 2. Histórico Notebooks (Auto-Save ou Excel)
+      // 2. Notebooks
       try {
-        let rows = null;
-        const salvoNb = localStorage.getItem('db_historico_notebooks');
-        if (salvoNb) {
-          try { rows = JSON.parse(salvoNb); } catch (e) {}
-        }
-
+        let rows = JSON.parse(localStorage.getItem('db_historico_notebooks') || 'null');
         if (!rows || rows.length === 0) {
           const resNb = await fetch('historico_notebooks.xlsx');
           if (resNb.ok) {
-            const buf = await resNb.arrayBuffer();
-            const wb = XLSX.read(buf, { type: 'array' });
+            const wb = XLSX.read(await resNb.arrayBuffer(), { type: 'array' });
             rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
           }
         }
-
         if (rows && rows.length > 1) {
           const heads = rows[0];
-          const iCol  = getColIdx(heads, ['colaborador', 'operador', 'nome'], 0);
-          const iMat  = getColIdx(heads, ['material', 'modelo'], 1);
-          const iSer  = getColIdx(heads, ['serie', 'n° serie'], 2);
-          const iLoc  = getColIdx(heads, ['local'], 3);
-          const iSai  = getColIdx(heads, ['saida'], 4);
-          // Busca "Data Entrega" especificamente para não confundir com "Status de entrega"
+          const iCol = getColIdx(heads, ['colaborador', 'operador', 'nome'], 0);
+          const iMat = getColIdx(heads, ['material', 'modelo'], 1);
+          const iSer = getColIdx(heads, ['serie'], 2);
+          const iLoc = getColIdx(heads, ['local', 'loal'], 3);
+          const iSai = getColIdx(heads, ['saida'], 4);
           let iEnt = 5;
-          if (heads && heads.length > 0) {
-            for (let ci = 0; ci < heads.length; ci++) {
-              const col = String(heads[ci] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              if (col.includes('data') && col.includes('entrega')) { iEnt = ci; break; }
-            }
+          for (let ci = 0; ci < heads.length; ci++) {
+            const col = String(heads[ci] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (col.includes('data') && col.includes('entrega')) { iEnt = ci; break; }
           }
           const iStat = getColIdx(heads, ['status'], 6);
-          const iOs   = getColIdx(heads, ['os', 'ordem'], 8);
+          const iOs = getColIdx(heads, ['os', 'ordem'], 8);
 
           for (let r = 1; r < rows.length; r++) {
             const row = rows[r];
             if (!row || row.length === 0) continue;
             const dtEntObj = converterParaDataObj(row[iEnt]);
             const statusTxt = String(row[iStat] || 'Pendente').trim();
-
             todosRegistros.push({
-              modulo: 'Notebooks',
-              moduloClass: 'notebooks',
-              icone: 'laptop',
-              link: 'historico notebooks.html',
-              material: `${row[iMat] || 'Notebook'} (S/N: ${row[iSer] || '-'})`,
-              responsavel: row[iCol] || 'Colaborador',
-              local: row[iLoc] || 'Setor',
-              dataSaida: formatarDataExcel(row[iSai]),
-              dataEntrega: formatarDataExcel(row[iEnt]),
-              dataObj: dtEntObj,
-              diasDiff: diferencaEmDias(dtEntObj),
-              status: statusTxt,
+              modulo: 'Notebooks', moduloClass: 'notebooks', icone: 'laptop', link: 'historico notebooks.html',
+              material: `${row[iMat] || 'Notebook'} (S/N: ${row[iSer] || '-'})`, responsavel: row[iCol] || 'Colaborador',
+              local: row[iLoc] || 'Setor', dataSaida: formatarDataExcel(row[iSai]), dataEntrega: formatarDataExcel(row[iEnt]),
+              dataObj: dtEntObj, diasDiff: diferencaEmDias(dtEntObj), status: statusTxt,
               isDevolvido: statusTxt.toLowerCase().includes('devolvido') || statusTxt.toLowerCase().includes('conclu'),
               os: row[iOs] || ''
             });
           }
           document.getElementById('cardNotebooksMetric').innerText = `${rows.length - 1} Registros`;
         }
-      } catch (e) { console.warn('Erro ao carregar historico_notebooks:', e); }
+      } catch (e) {}
 
-      // 3. Controle de TVs (Circulação - Auto-Save ou Excel)
+      // 3. TVs Circulação
       try {
-        let rows = null;
-        const salvoTv = localStorage.getItem('db_tvs_circulacao');
-        if (salvoTv) {
-          try { rows = JSON.parse(salvoTv); } catch (e) {}
-        }
-
-        if (!rows || rows.length === 0) {
-          const arquivosTv = ['tvs_em_circulação.xlsx', 'tvs_em_circulacao.xlsx', encodeURIComponent('tvs_em_circulação.xlsx')];
-          for (const arq of arquivosTv) {
-            try {
-              const resTv = await fetch(arq);
-              if (resTv.ok) {
-                const buf = await resTv.arrayBuffer();
-                const wb = XLSX.read(buf, { type: 'array' });
-                rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
-                break;
-              }
-            } catch (e) {}
-          }
-        }
-
+        let rows = JSON.parse(localStorage.getItem('db_tvs_circulacao') || 'null');
         if (rows && rows.length > 1) {
           const heads = rows[0];
-          const iCod = getColIdx(heads, ['codigo', 'cod'], 0);
-          const iMarca = getColIdx(heads, ['marca', 'fabricante'], 1);
+          const iMarca = getColIdx(heads, ['marca'], 1);
           const iMod = getColIdx(heads, ['modelo'], 2);
-          const iSer = getColIdx(heads, ['sn', 'serie', 'n° serie', 'nº serie', 'patrimonio'], 3);
-          const iEstoque = getColIdx(heads, ['estoque', 'unidade', 'un'], 4);
-          const iLoc = getColIdx(heads, ['retirada', 'armazenada', 'local', 'instalacao'], 5);
-          const iObs = getColIdx(heads, ['obs', 'observac'], 6);
-          const iPol = getColIdx(heads, ['polegada', 'pol'], 7);
+          const iSer = getColIdx(heads, ['sn', 'serie'], 3);
+          const iLoc = getColIdx(heads, ['retirada', 'armazenada', 'local'], 5);
+          const iObs = getColIdx(heads, ['obs'], 6);
+          const iPol = getColIdx(heads, ['polegada'], 7);
           const iStat = getColIdx(heads, ['situac', 'status'], 8);
+          let countTv = 0;
 
           for (let r = 1; r < rows.length; r++) {
             const row = rows[r];
-            if (!row || row.length === 0 || row.every(c => c === undefined || c === null || String(c).trim() === '')) continue;
-
+            if (!row || row.every(c => !c)) continue;
+            countTv++;
             const statusTxt = String(row[iStat] || 'Em Circulação').trim();
-            const marca = String(row[iMarca] || '').trim();
-            const modelo = String(row[iMod] || '').trim();
-            const pol = String(row[iPol] || '').trim();
-            const sn = String(row[iSer] || '').trim();
-
-            let nomeMaterial = `${marca} ${modelo}`.trim() || 'Smart TV';
-            if (pol) nomeMaterial += ` (${pol})`;
-            if (sn && sn !== 'XX') nomeMaterial += ` [SN: ${sn}]`;
-
-            const localTxt = String(row[iLoc] || 'Almoxarifado').trim();
-            const obsTxt = String(row[iObs] || '').trim();
-
+            let nomeMat = `${row[iMarca] || ''} ${row[iMod] || ''}`.trim() || 'Smart TV';
+            if (row[iPol]) nomeMat += ` (${row[iPol]})`;
+            if (row[iSer] && row[iSer] !== 'XX') nomeMat += ` [SN: ${row[iSer]}]`;
             todosRegistros.push({
-              modulo: 'TVs',
-              moduloClass: 'tvs',
-              icone: 'tv',
-              link: 'TVs em circulacao.html',
-              material: nomeMaterial,
-              responsavel: obsTxt && obsTxt !== '-' ? obsTxt : 'Equipe / Almoxarifado',
-              local: localTxt,
-              dataSaida: '-',
-              dataEntrega: '-',
-              dataObj: null,
-              diasDiff: null,
-              status: statusTxt,
+              modulo: 'TVs', moduloClass: 'tvs', icone: 'tv', link: 'TVs em circulacao.html',
+              material: nomeMat, responsavel: row[iObs] && row[iObs] !== '-' ? row[iObs] : 'Almoxarifado',
+              local: String(row[iLoc] || 'Almoxarifado'), dataSaida: '-', dataEntrega: '-',
+              dataObj: null, diasDiff: null, status: statusTxt,
               isDevolvido: statusTxt.toLowerCase().includes('ok') || statusTxt.toLowerCase().includes('instalad') || statusTxt.toLowerCase().includes('devolvido'),
               os: '-'
             });
           }
-          const totalTvs = rows.slice(1).filter(r => r && r.some(c => c !== undefined && c !== null && String(c).trim() !== '')).length;
-          document.getElementById('cardTvsMetric').innerText = `${totalTvs} Registros`;
+          document.getElementById('cardTvsMetric').innerText = `${countTv} Circulação`;
         }
-      } catch (e) { console.warn('Erro ao carregar TVs:', e); }
+      } catch (e) {}
 
-      // 4. Demandas da Agenda de Eventos (Auto-Save ou Padrão)
-      const demandasSalvas = localStorage.getItem('db_agenda');
-      const demandasAgenda = demandasSalvas ? JSON.parse(demandasSalvas) : [];
-
-      const demandasAtivas = demandasAgenda.filter(d => {
-        const s = String(d.status || '').toLowerCase();
-        return !s.includes('concl');
-      });
-      document.getElementById('cardAgendaMetric').innerText = `${demandasAtivas.length} Ativas`;
-
-      demandasAgenda.forEach(d => {
-        const dtObj = converterParaDataObj(d.data);
-        const sLower = String(d.status || '').toLowerCase();
-        const isConcluido = sLower.includes('concl');
-        todosRegistros.push({
-          modulo: 'Agenda',
-          moduloClass: 'agenda',
-          icone: 'calendar',
-          link: 'agenda.html',
-          material: d.nome,
-          responsavel: d.cat || 'Demanda',
-          local: d.local || 'Geral',
-          dataSaida: '-',
-          dataEntrega: formatarDataExcel(d.data),
-          dataObj: dtObj,
-          diasDiff: diferencaEmDias(dtObj),
-          status: d.status,
-          isDevolvido: isConcluido,
-          os: '-'
+      // 4. Agenda
+      try {
+        const demandasAgenda = JSON.parse(localStorage.getItem('db_agenda') || '[]');
+        const ativas = demandasAgenda.filter(d => !String(d.status || '').toLowerCase().includes('concl')).length;
+        document.getElementById('cardAgendaMetric').innerText = `${ativas} Ativas`;
+        demandasAgenda.forEach(d => {
+          const dtObj = converterParaDataObj(d.data);
+          const isConcluido = String(d.status || '').toLowerCase().includes('concl');
+          todosRegistros.push({
+            modulo: 'Agenda', moduloClass: 'agenda', icone: 'calendar', link: 'agenda.html',
+            material: d.nome, responsavel: d.cat || 'Demanda', local: d.local || 'Geral',
+            dataSaida: '-', dataEntrega: formatarDataExcel(d.data),
+            dataObj: dtObj, diasDiff: diferencaEmDias(dtObj), status: d.status, isDevolvido: isConcluido, os: '-'
+          });
         });
-      });
+      } catch (e) {}
 
-      // 5. Manutenção Externa (Auto-Save)
-      const manutSalva = localStorage.getItem('manutencao_db');
-      if (manutSalva) {
-        try {
-          const itensManut = JSON.parse(manutSalva);
-          let totalValor = 0;
-          itensManut.forEach(i => totalValor += ((i.valor || 0) * (i.qtd || 1)));
-          document.getElementById('kpiManutencao').innerText = `${itensManut.length} itens`;
-          const footerManut = document.getElementById('kpiManutencaoFooter');
-          if (footerManut) footerManut.innerText = `Total em assistência: ${totalValor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
-        } catch (e) {}
-      }
+      // 5. Manutenção Externa
+      try {
+        const itensManut = JSON.parse(localStorage.getItem('manutencao_db') || '[]');
+        let totalValor = 0;
+        itensManut.forEach(i => totalValor += ((i.valor || 0) * (i.qtd || 1)));
+        document.getElementById('kpiManutencao').innerText = `${itensManut.length} itens`;
+        document.getElementById('cardManutMetric').innerText = totalValor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        document.getElementById('kpiManutencaoFooter').innerText = `Total em assistência: ${totalValor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+      } catch (e) {}
 
-      // 6. Inventário A&V (183) e Sysman Analytics (Supabase)
+      // 6. Listas de Estudos
+      try {
+        const est = JSON.parse(localStorage.getItem('db_material_estudo') || '{}');
+        document.getElementById('cardEstudoMetric').innerText = `${Object.keys(est).length} Listas`;
+      } catch (e) {}
+
+      // 7. Insumos
+      try {
+        const ins = JSON.parse(localStorage.getItem('almoxarifado_insumos_v1') || '{}');
+        if (ins.products) document.getElementById('cardInsumosMetric').innerText = `${ins.products.length} Itens`;
+      } catch (e) {}
+
+      // 8. Supabase Counts (Inventário 183 + Sysman Analytics)
       try {
         if (window.supabase) {
           const sbClient = window.supabase.createClient(
             'https://tocmqlsicxuxfkiptgaj.supabase.co',
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvY21xbHNpY3h1eGZraXB0Z2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwNTIyODEsImV4cCI6MjA5OTYyODI4MX0.B-UKh4qMQG02guuJhIlI-ZB0d4OjlByFyfOoGISiqMY'
           );
-
           const { count: countInv } = await sbClient.from('inventario').select('*', { count: 'exact', head: true });
-          if (countInv !== null && countInv !== undefined) {
-            const el = document.getElementById('cardInventarioMetric');
-            if (el) el.innerText = `${countInv} Itens`;
-          }
-
+          if (countInv !== null) document.getElementById('cardInventarioMetric').innerText = `${countInv} Itens`;
           const { count: countEq } = await sbClient.from('equipamentos').select('*', { count: 'exact', head: true });
-          if (countEq !== null && countEq !== undefined) {
-            const el = document.getElementById('cardAnalyticsMetric');
-            if (el) el.innerText = `${countEq} Equipamentos`;
-          }
+          if (countEq !== null) document.getElementById('cardAnalyticsMetric').innerText = `${countEq} Equipamentos`;
         }
-      } catch (e) {
-        console.warn('Erro ao carregar Supabase em index.html:', e);
-      }
-
-      // 7. Controle de Insumos (Auto-Save / localStorage)
-      try {
-        const insumosSalvos = localStorage.getItem('almoxarifado_insumos_v1');
-        let dbInsumos = insumosSalvos ? JSON.parse(insumosSalvos) : null;
-        if (!dbInsumos || !dbInsumos.products) {
-          dbInsumos = {
-            products: [
-              { id: 'p1', name: 'Pano Micro fibra', code: '66131', min: 2, stock: 10 },
-              { id: 'p2', name: 'Alcool Isopropilico 100ml', code: '2930', min: 2, stock: 8 },
-              { id: 'p3', name: 'Fita Crep 25mm x 50mt', code: '2930', min: 5, stock: 20 },
-              { id: 'p4', name: 'Fita Crep 48mm x 50mt', code: '53916', min: 5, stock: 20 },
-              { id: 'p5', name: 'Oleo Anticorrosivo Desingripante 300ml Tekbold', code: '1994', min: 1, stock: 6 },
-              { id: 'p6', name: 'Limpa Contato 30ml', code: '27066', min: 1, stock: 6 },
-              { id: 'p7', name: 'Pilha Duracell AA', code: '1055', min: 100, stock: 570 },
-              { id: 'p8', name: 'Bateria 9V Duracell', code: '1042', min: 12, stock: 17 }
-            ]
-          };
-        }
-        const totalInsumos = dbInsumos.products.length;
-        const elInsumos = document.getElementById('cardInsumosMetric');
-        if (elInsumos) elInsumos.innerText = `${totalInsumos}`;
-      } catch (e) {
-        console.warn('Erro ao carregar dados de insumos:', e);
-      }
+      } catch (e) {}
 
       processarMetricasEAlertas();
+      renderCharts();
       filtrarTabelaGeral();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function processarMetricasEAlertas() {
-      let qtdAtrasados = 0;
-      let qtdPendentes = 0;
-      let qtdVencendoHojeOuBreve = 0;
-      let itensCriticosAtrasados = [];
+      let qtdAtrasados = 0, qtdPendentes = 0, qtdVencendo = 0;
+      const itensCriticos = [];
 
       todosRegistros.forEach(item => {
         if (!item.isDevolvido) {
-          // Só conta como "pendência" itens que tenham data de entrega definida
-          // ou que sejam dos módulos operacionais (excluindo TVs sem prazo)
           const temData = item.diasDiff !== null;
-          const isModuloOperacional = item.modulo === 'Operação' || item.modulo === 'Notebooks' || item.modulo === 'Agenda';
-
-          if (temData || isModuloOperacional) {
+          const isModOp = item.modulo === 'Operação' || item.modulo === 'Notebooks' || item.modulo === 'Agenda';
+          if (temData || isModOp) {
             qtdPendentes++;
-
             if (temData) {
-              if (item.diasDiff < 0) {
-                qtdAtrasados++;
-                itensCriticosAtrasados.push(item);
-              } else if (item.diasDiff === 0 || item.diasDiff <= 3) {
-                qtdVencendoHojeOuBreve++;
-              }
+              if (item.diasDiff < 0) { qtdAtrasados++; itensCriticos.push(item); }
+              else if (item.diasDiff <= 3) qtdVencendo++;
             }
           }
         }
       });
 
-      // Atualiza KPIs
       document.getElementById('kpiAtrasados').innerText = qtdAtrasados;
       document.getElementById('kpiPendentes').innerText = qtdPendentes;
-      document.getElementById('kpiVencendo').innerText = qtdVencendoHojeOuBreve;
-
-      // Atualiza Abas do Filtro
+      document.getElementById('kpiVencendo').innerText = qtdVencendo;
       document.getElementById('countAtrasadosTab').innerText = qtdAtrasados;
       document.getElementById('countPendentesTab').innerText = qtdPendentes;
-      document.getElementById('countVencendoTab').innerText = qtdVencendoHojeOuBreve;
+      document.getElementById('countVencendoTab').innerText = qtdVencendo;
       document.getElementById('countTodosTab').innerText = todosRegistros.length;
 
-      // Renderiza Banner de Alerta se houver atrasos ou reposição de insumos
       const alertContainer = document.getElementById('alertsContainer');
       alertContainer.innerHTML = '';
 
       if (qtdAtrasados > 0) {
-        const primeiroAtrasado = itensCriticosAtrasados[0];
-        const diasAbs = Math.abs(primeiroAtrasado.diasDiff);
-        
+        const p = itensCriticos[0];
         alertContainer.innerHTML = `
           <div class="alert-banner">
             <div class="alert-banner-content">
-              <div class="alert-banner-icon"><i data-lucide="alert-triangle" style="width: 28px; height: 28px;"></i></div>
+              <div class="alert-banner-icon"><i data-lucide="alert-triangle" style="width: 26px; height: 26px;"></i></div>
               <div class="alert-banner-text">
-                <h4>ATENÇÃO: Existem ${qtdAtrasados} pendências com prazo de entrega estourado!</h4>
-                <p>Urgente: <b>"${primeiroAtrasado.material}"</b> (${primeiroAtrasado.responsavel} - ${primeiroAtrasado.local}) está atrasado há <b>${diasAbs} dia(s)</b> (Previsto: ${primeiroAtrasado.dataEntrega}).</p>
+                <h4>ATENÇÃO: ${qtdAtrasados} pendência(s) com prazo de entrega estourado!</h4>
+                <p>Urgente: <b>"${p.material}"</b> (${p.responsavel} - ${p.local}) atrasado há <b>${Math.abs(p.diasDiff)} dia(s)</b> (Previsto: ${p.dataEntrega}).</p>
               </div>
             </div>
-            <a href="${primeiroAtrasado.link}" class="alert-banner-btn"><i data-lucide="arrow-right" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> Resolver no Módulo</a>
+            <a href="${p.link}" class="alert-banner-btn">Resolver no Módulo →</a>
           </div>
         `;
-      } else {
-        // Alerta de reposição de insumos (quando não há pendências atrasadas)
-        try {
-          const insumosSalvos = localStorage.getItem('almoxarifado_insumos_v1');
-          let dbInsumos = insumosSalvos ? JSON.parse(insumosSalvos) : null;
-          if (!dbInsumos || !dbInsumos.products) {
-            dbInsumos = {
-              products: [
-                { id: 'p1', name: 'Pano Micro fibra', code: '66131', min: 2, stock: 10 },
-                { id: 'p2', name: 'Alcool Isopropilico 100ml', code: '2930', min: 2, stock: 8 },
-                { id: 'p3', name: 'Fita Crep 25mm x 50mt', code: '2930', min: 5, stock: 20 },
-                { id: 'p4', name: 'Fita Crep 48mm x 50mt', code: '53916', min: 5, stock: 20 },
-                { id: 'p5', name: 'Oleo Anticorrosivo Desingripante 300ml Tekbold', code: '1994', min: 1, stock: 6 },
-                { id: 'p6', name: 'Limpa Contato 30ml', code: '27066', min: 1, stock: 6 },
-                { id: 'p7', name: 'Pilha Duracell AA', code: '1055', min: 100, stock: 570 },
-                { id: 'p8', name: 'Bateria 9V Duracell', code: '1042', min: 12, stock: 17 }
-              ]
-            };
-          }
-          let qtdCrit = 0;
-          let qtdWarn = 0;
-          dbInsumos.products.forEach(p => {
-            if (p.stock < p.min) qtdCrit++;
-            else if (p.min > 0 && p.stock <= p.min * 1.5) qtdWarn++;
-          });
-          const totalRepor = qtdCrit + qtdWarn;
-          if (totalRepor > 0) {
-            alertContainer.innerHTML = `
-              <div class="alert-banner">
-                <div class="alert-banner-content">
-                  <div class="alert-banner-icon"><i data-lucide="alert-triangle" style="width: 28px; height: 28px;"></i></div>
-                  <div class="alert-banner-text">
-                    <h4>ATENÇÃO: Existem ${totalRepor} insumo(s) precisando de reposição!</h4>
-                    <p>${qtdCrit ? `${qtdCrit} item(ns) em situação urgente. ` : ''}${qtdWarn ? `${qtdWarn} item(ns) próximos do estoque mínimo.` : ''}</p>
-                  </div>
-                </div>
-                <a href="insumos.html" class="alert-banner-btn"><i data-lucide="arrow-right" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> Resolver no Módulo</a>
-              </div>
-            `;
-          }
-        } catch (e) {}
       }
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const modCounts = { 'Operação': 0, 'Notebooks': 0, 'Agenda': 0, 'TVs': 0 };
+      let atrasado = 0, noPrazo = 0, devolvido = 0;
+
+      todosRegistros.forEach(r => {
+        if (modCounts[r.modulo] !== undefined) modCounts[r.modulo]++;
+        if (r.isDevolvido) devolvido++;
+        else if (r.diasDiff !== null && r.diasDiff < 0) atrasado++;
+        else noPrazo++;
+      });
+
+      if (chartModulos) chartModulos.destroy();
+      chartModulos = new Chart(document.getElementById('chartModulos').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Operação 2027', 'Notebooks', 'Agenda', 'TVs Circulação'],
+          datasets: [{ label: 'Registros', data: Object.values(modCounts), backgroundColor: ['#10b981', '#8b5cf6', '#f59e0b', '#0ea5e9'], borderRadius: 8 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      if (chartPrazos) chartPrazos.destroy();
+      chartPrazos = new Chart(document.getElementById('chartPrazos').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Devolvido / Concluído', 'Pendente (No Prazo)', 'Atrasado'],
+          datasets: [{ data: [devolvido, noPrazo, atrasado], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
+      });
     }
 
     function definirFiltro(tipo) {
       filtroAtual = tipo;
-      
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active', 'danger-active', 'warning-active'));
-      
-      if (tipo === 'atrasados') {
-        document.getElementById('btnFiltroAtrasados').classList.add('active', 'danger-active');
-      } else if (tipo === 'pendentes') {
-        document.getElementById('btnFiltroPendentes').classList.add('active', 'warning-active');
-      } else if (tipo === 'vencendo') {
-        document.getElementById('btnFiltroVencendo').classList.add('active');
-      } else {
-        document.getElementById('btnFiltroTodos').classList.add('active');
-      }
-
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'danger-active', 'warning-active'));
+      if (tipo === 'atrasados') document.getElementById('btnFiltroAtrasados').classList.add('active', 'danger-active');
+      else if (tipo === 'pendentes') document.getElementById('btnFiltroPendentes').classList.add('active', 'warning-active');
+      else if (tipo === 'vencendo') document.getElementById('btnFiltroVencendo').classList.add('active');
+      else document.getElementById('btnFiltroTodos').classList.add('active');
       filtrarTabelaGeral();
     }
 
     function filtrarTabelaGeral() {
       const termoBusca = (document.getElementById('inpBuscaTabela').value || '').toLowerCase().trim();
+      const modSel = document.getElementById('selModuloFiltro')?.value || '';
       const tbody = document.getElementById('tabelaGeralBody');
-      tbody.innerHTML = '';
 
-      let listaFiltrada = todosRegistros.filter(item => {
-        // Filtro por categoria
-        if (filtroAtual === 'atrasados') {
-          if (item.isDevolvido || item.diasDiff === null || item.diasDiff >= 0) return false;
-        } else if (filtroAtual === 'pendentes') {
-          if (item.isDevolvido) return false;
-        } else if (filtroAtual === 'vencendo') {
-          if (item.isDevolvido || item.diasDiff === null || item.diasDiff < 0 || item.diasDiff > 3) return false;
-        }
-
-        // Filtro por busca textual
-        if (termoBusca) {
-          const textoCompleto = `${item.modulo} ${item.material} ${item.responsavel} ${item.local} ${item.status} ${item.os}`.toLowerCase();
-          if (!textoCompleto.includes(termoBusca)) return false;
-        }
-
+      listaFiltradaAtual = todosRegistros.filter(item => {
+        if (modSel && item.modulo !== modSel) return false;
+        if (filtroAtual === 'atrasados' && (item.isDevolvido || item.diasDiff === null || item.diasDiff >= 0)) return false;
+        if (filtroAtual === 'pendentes' && item.isDevolvido) return false;
+        if (filtroAtual === 'vencendo' && (item.isDevolvido || item.diasDiff === null || item.diasDiff < 0 || item.diasDiff > 3)) return false;
+        if (termoBusca && !`${item.modulo} ${item.material} ${item.responsavel} ${item.local} ${item.status} ${item.os}`.toLowerCase().includes(termoBusca)) return false;
         return true;
       });
 
-      if (listaFiltrada.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 25px;">
-              <i data-lucide="check-circle" style="color: var(--success); width: 24px; height: 24px; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
-              Nenhuma pendência encontrada para este filtro.
-            </td>
-          </tr>
-        `;
-        lucide.createIcons();
+      if (listaFiltradaAtual.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:25px;">✅ Nenhuma pendência encontrada para este filtro.</td></tr>`;
         return;
       }
 
-      listaFiltrada.forEach(item => {
-        let badgeUrgencia = '';
-        if (item.isDevolvido) {
-          badgeUrgencia = `<span class="badge-urgency ok"><i data-lucide="check" style="width: 12px;"></i> Devolvido / OK</span>`;
-        } else if (item.diasDiff !== null && item.diasDiff < 0) {
-          const dias = Math.abs(item.diasDiff);
-          badgeUrgencia = `<span class="badge-urgency atrasado"><i data-lucide="alert-octagon" style="width: 12px;"></i> Atrasado (${dias}d)</span>`;
-        } else if (item.diasDiff === 0) {
-          badgeUrgencia = `<span class="badge-urgency hoje"><i data-lucide="clock" style="width: 12px;"></i> Vence Hoje!</span>`;
-        } else if (item.diasDiff !== null && item.diasDiff <= 3) {
-          badgeUrgencia = `<span class="badge-urgency hoje"><i data-lucide="calendar" style="width: 12px;"></i> Vence em ${item.diasDiff}d</span>`;
-        } else {
-          badgeUrgencia = `<span class="badge-urgency pendente"><i data-lucide="hourglass" style="width: 12px;"></i> ${item.status}</span>`;
-        }
+      tbody.innerHTML = listaFiltradaAtual.map(item => {
+        let badge = '';
+        if (item.isDevolvido) badge = `<span class="badge-urgency ok">Devolvido / OK</span>`;
+        else if (item.diasDiff !== null && item.diasDiff < 0) badge = `<span class="badge-urgency atrasado">Atrasado (${Math.abs(item.diasDiff)}d)</span>`;
+        else if (item.diasDiff === 0) badge = `<span class="badge-urgency hoje">Vence Hoje!</span>`;
+        else if (item.diasDiff !== null && item.diasDiff <= 3) badge = `<span class="badge-urgency hoje">Vence em ${item.diasDiff}d</span>`;
+        else badge = `<span class="badge-urgency pendente">${item.status}</span>`;
 
-        tbody.innerHTML += `
-          <tr>
-            <td><span class="badge-module ${item.moduloClass}"><i data-lucide="${item.icone}" style="width: 11px;"></i> ${item.modulo}</span></td>
-            <td><b>${item.material}</b></td>
-            <td>${item.responsavel}</td>
-            <td>${item.local}</td>
-            <td style="color: var(--text-muted);">${item.dataSaida || '-'}</td>
-            <td><b>${item.dataEntrega || '-'}</b></td>
-            <td>${badgeUrgencia}</td>
-            <td style="text-align: center;">
-              <a href="${item.link}" class="btn-table-action" title="Abrir módulo">
-                Ver <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
-              </a>
-            </td>
-          </tr>
-        `;
-      });
-
-      lucide.createIcons();
+        return `<tr>
+          <td><span class="badge-module ${item.moduloClass}">${item.modulo}</span></td>
+          <td><b>${item.material}</b></td>
+          <td>${item.responsavel}</td>
+          <td>${item.local}</td>
+          <td>${item.dataSaida || '-'}</td>
+          <td><b>${item.dataEntrega || '-'}</b></td>
+          <td>${badge}</td>
+          <td style="text-align:center;"><a href="${item.link}" class="btn-table-action">Abrir</a></td>
+        </tr>`;
+      }).join('');
     }
 
-    // Inicialização
+    function exportarPDFDashboard() {
+      if (!listaFiltradaAtual.length) {
+        V3.toast('Nenhum registro na tabela para exportar.', 'warning');
+        return;
+      }
+      V3.exportarPDF({
+        title: 'Central Unificada de Pendências & Prazos',
+        subtitle: 'Resumo operacional integrado (Operação 2027, Notebooks, Agenda e TVs)',
+        metaRight: `Filtro: ${filtroAtual.toUpperCase()}`,
+        filename: `Pendencias_Almoxarifado_3.0_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        columns: [
+          { header: 'Módulo', dataKey: 'modulo' },
+          { header: 'Material / Demanda', dataKey: 'material' },
+          { header: 'Responsável', dataKey: 'responsavel' },
+          { header: 'Local', dataKey: 'local' },
+          { header: 'Saída', dataKey: 'saida' },
+          { header: 'Entrega / Previsão', dataKey: 'entrega' },
+          { header: 'Situação', dataKey: 'situacao' }
+        ],
+        rows: listaFiltradaAtual.map(i => ({
+          modulo: i.modulo,
+          material: i.material,
+          responsavel: i.responsavel,
+          local: i.local,
+          saida: i.dataSaida || '-',
+          entrega: i.dataEntrega || '-',
+          situacao: i.isDevolvido ? 'Devolvido / OK' : (i.diasDiff !== null && i.diasDiff < 0 ? `Atrasado (${Math.abs(i.diasDiff)}d)` : i.status)
+        })),
+        statusColKey: 'situacao',
+        columnStyles: {
+          modulo: { cellWidth: 26, fontStyle: 'bold' },
+          material: { cellWidth: 78 },
+          responsavel: { cellWidth: 42 },
+          local: { cellWidth: 45 },
+          saida: { cellWidth: 24 },
+          entrega: { cellWidth: 28 },
+          situacao: { cellWidth: 38 }
+        }
+      });
+    }
+
     window.carregarTodosDados = carregarTodosDados;
     carregarTodosDados();
   </script>
 </body>
 </html>
+

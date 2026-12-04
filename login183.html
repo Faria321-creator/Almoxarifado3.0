@@ -3,65 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acesso - Almoxarifado 2.0</title>
-  
-  <!-- Fonte Inter -->
+  <title>Acesso - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
       --primary: #10b981;
       --primary-dark: #059669;
-      --secondary: #1e293b;
-      --bg-main: #0f172a;
-      --card-bg: #1e293b;
-      --border: #334155;
-      --info: #3b82f6;
+      --bg-main: #090e1a;
+      --card-bg: #111827;
+      --border: #1f2937;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background-color: var(--bg-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #fff; padding: 20px; }
-    
-    .login-card { 
-      background-color: var(--card-bg); 
-      border: 1px solid var(--border); 
-      border-radius: 16px; 
-      padding: 36px 32px; 
-      width: 100%; 
-      max-width: 440px; 
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); 
+    body {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.12), transparent 45%),
+                  var(--bg-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+      padding: 20px;
     }
-    
-    .logo-area { text-align: center; margin-bottom: 24px; }
-    .logo-badge { 
-      display: inline-flex; 
-      align-items: center; 
-      justify-content: center; 
-      width: 52px; 
-      height: 52px; 
-      background: rgba(16, 185, 129, 0.15); 
-      border-radius: 12px; 
-      color: var(--primary); 
-      margin-bottom: 12px; 
+
+    .login-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px 34px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
     }
-    .logo-area h1 { font-size: 1.5rem; color: #fff; font-weight: 800; letter-spacing: -0.5px; }
-    .logo-area p { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
-    
+
+    .logo-area { text-align: center; margin-bottom: 26px; }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .version-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .logo-area h1 { font-size: 1.55rem; color: #fff; font-weight: 800; letter-spacing: -0.5px; }
+    .logo-area p { color: #94a3b8; font-size: 0.85rem; margin-top: 5px; }
+
     .profile-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 22px;
-      background: #0f172a;
-      padding: 4px;
-      border-radius: 10px;
+      background: #090e1a;
+      padding: 5px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
     .tab-btn {
@@ -71,7 +95,7 @@
       padding: 10px 12px;
       font-size: 0.82rem;
       font-weight: 700;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -79,97 +103,131 @@
       gap: 6px;
       transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; position: relative; }
     .form-group label { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
-    .form-group input { 
-      width: 100%; 
-      padding: 11px 14px; 
-      border: 1px solid var(--border); 
-      border-radius: 8px; 
-      background-color: #0f172a; 
-      color: #fff; 
-      font-size: 0.92rem; 
-      outline: none; 
-      transition: border-color 0.2s; 
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background-color: #090e1a;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
     .form-group input:focus { border-color: var(--primary); }
-    
-    .btn-entrar { 
-      width: 100%; 
-      padding: 12px; 
-      background-color: var(--primary); 
-      color: white; 
-      border: none; 
-      border-radius: 8px; 
-      font-size: 0.92rem; 
-      font-weight: 700; 
-      cursor: pointer; 
-      transition: background 0.2s; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      gap: 8px; 
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 34px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
     }
-    .btn-entrar:hover { background-color: var(--primary-dark); }
-    
-    .btn-visitante { 
-      width: 100%; 
-      padding: 12px; 
-      background: rgba(59, 130, 246, 0.15); 
-      color: #60a5fa; 
-      border: 1px solid rgba(59, 130, 246, 0.3); 
-      border-radius: 8px; 
-      font-size: 0.92rem; 
-      font-weight: 700; 
-      cursor: pointer; 
-      transition: all 0.2s; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      gap: 8px; 
-      text-decoration: none; 
+    .toggle-pass:hover { color: #cbd5e1; }
+
+    .btn-entrar {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-entrar:hover { opacity: 0.95; transform: translateY(-1px); }
+
+    .btn-visitante {
+      width: 100%;
+      padding: 12px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-visitante:hover { background: rgba(59, 130, 246, 0.25); border-color: #60a5fa; }
-    
+
     .info-box-leitura {
       background: rgba(59, 130, 246, 0.08);
       border: 1px solid rgba(59, 130, 246, 0.2);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 12px;
       margin-bottom: 18px;
       font-size: 0.8rem;
       color: #93c5fd;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    .erro-msg { 
-      color: #f87171; 
-      background: rgba(239, 68, 68, 0.1); 
-      border: 1px solid rgba(239, 68, 68, 0.2); 
-      border-radius: 8px; 
-      padding: 10px; 
-      font-size: 0.82rem; 
-      margin-top: 15px; 
-      text-align: center; 
-      display: none; 
+    .erro-msg {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+    }
+
+    .pwa-login-wrap {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-pwa-install {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-pwa-install:hover {
+      background: rgba(16, 185, 129, 0.2);
+      color: #ffffff;
+      border-color: #10b981;
     }
   </style>
 </head>
 <body>
-
   <div class="login-card">
     <div class="logo-area">
       <div class="logo-badge"><i data-lucide="box" style="width: 28px; height: 28px;"></i></div>
-      <h1>Almoxarifado 2.0</h1>
-      <p>Controle Integrado de Áudio & Vídeo</p>
+      <h1>Almoxarifado <span class="version-pill">3.0</span></h1>
+      <p>Gestão Integrada de Áudio & Vídeo • Santuário Nacional</p>
     </div>
 
-    <!-- Abas de Perfil -->
     <div class="profile-tabs">
       <button class="tab-btn active" id="tabAdmin" onclick="trocarModoLogin('admin')">
         <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i> Administrador
@@ -179,7 +237,6 @@
       </button>
     </div>
 
-    <!-- FORMULÁRIO 1: ADM (EDITION ACCESS) -->
     <div id="areaLoginAdmin">
       <form id="formLoginAdmin" onsubmit="event.preventDefault(); fazerLoginAdmin();">
         <div class="form-group">
@@ -189,6 +246,9 @@
         <div class="form-group">
           <label for="senhaAdmin">Senha ADM</label>
           <input type="password" id="senhaAdmin" placeholder="Digite a senha ADM" required autofocus>
+          <button type="button" class="toggle-pass" onclick="togglePass('senhaAdmin', this)" title="Mostrar/ocultar senha">
+            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+          </button>
         </div>
         <button type="submit" class="btn-entrar" id="btnSubmitAdmin">
           <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i> Entrar como Administrador
@@ -196,12 +256,11 @@
       </form>
     </div>
 
-    <!-- FORMULÁRIO 2: VISITANTE (READ-ONLY ACCESS) -->
     <div id="areaLoginVisualizacao" style="display: none;">
       <form id="formLoginVisitante" onsubmit="event.preventDefault(); fazerLoginVisualizador();">
         <div class="info-box-leitura">
           <i data-lucide="shield-alert" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; color: #60a5fa;"></i>
-          <b>Modo Somente Leitura:</b> Você poderá consultar todo o estoque, agendas, TVs, relatórios e baixar PDFs. Alterações e exclusões ficam bloqueadas.
+          <b>Modo Somente Leitura:</b> Consulte estoque, arquivo 2026, agendas, TVs e baixe relatórios em PDF/Excel. Edições ficam bloqueadas.
         </div>
         <div class="form-group">
           <label for="usuarioVisitante">Usuário Visitante</label>
@@ -218,11 +277,28 @@
     </div>
 
     <div id="erroMsg" class="erro-msg">E-mail ou senha incorretos!</div>
+
+    <div class="pwa-login-wrap">
+      <button type="button" class="btn-pwa-install" data-pwa-install-btn onclick="window.PWA && window.PWA.install()">
+        <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+        <span data-pwa-install-label>Instalar App (PC / Celular)</span>
+      </button>
+    </div>
   </div>
 
   <script src="login.js"></script>
+  <script src="js/pwa.js" defer></script>
   <script>
+    function togglePass(id, btn) {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" style="width:16px;height:16px;"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
+

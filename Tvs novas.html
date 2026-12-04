@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TVs Novas - Almoxarifado 2.0</title>
+  <title>TVs Novas - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,11 +20,16 @@
   <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <!-- Biblioteca SheetJS para ler Excel -->
+
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- Controle de Sessão e Permissões -->
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Sincronização em Nuvem Supabase -->
   <script src="js/supabase_sync.js"></script>
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <style>
     :root {
@@ -177,23 +190,7 @@
 </head>
 <body>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    <ul class="sidebar-menu">
-      <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <li><a href="agenda.html"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html" class="active"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-  </aside>
+  <aside class="sidebar"></aside>
 
   <!-- Conteúdo Principal -->
   <main class="main-content">
@@ -205,6 +202,8 @@
       </div>
       <div class="header-actions">
         <button class="btn-primary" onclick="openModalNovo()"><i data-lucide="plus"></i> Novo Lançamento</button>
+        <button class="btn-back" onclick="exportarPDFTvSheet()"><i data-lucide="file-text"></i> Baixar PDF</button>
+        <button class="btn-back" onclick="exportarExcelTvSheet()"><i data-lucide="file-spreadsheet"></i> Excel</button>
         <button class="btn-back" onclick="recarregarOriginal()" title="Recarregar dados originais do arquivo Excel"><i data-lucide="refresh-cw"></i> Recarregar Original</button>
         <input type="file" id="fileInputExcel" accept=".xlsx,.xls" style="display:none" onchange="carregarExcelDoArquivo(this)">
         <button id="btnCarregarArquivo" class="btn-back" style="display:none" onclick="document.getElementById('fileInputExcel').click()"><i data-lucide="upload"></i> Carregar Planilha</button>
@@ -706,6 +705,48 @@
 
     window.carregarExcel = carregarExcel;
     carregarExcel();
+  </script>
+
+  <script>
+    function exportarPDFTvSheet() {
+      if (!dadosPlanilha || dadosPlanilha.length < 2) {
+        if (window.V3) V3.toast('Sem dados para exportar.', 'warning');
+        return;
+      }
+      const headers = dadosPlanilha[0].map((h, idx) => ({ header: String(h || 'Col ' + (idx+1)), dataKey: 'c' + idx }));
+      const tbodyTrs = [...document.querySelectorAll('#tableBody tr')].filter(tr => tr.style.display !== 'none');
+      const rows = [];
+      tbodyTrs.forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length >= headers.length) {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            const sel = tds[idx].querySelector('select');
+            obj['c' + idx] = sel ? sel.value : tds[idx].innerText.trim();
+          });
+          rows.push(obj);
+        }
+      });
+      if (!rows.length) {
+        if (window.V3) V3.toast('Nenhuma linha visível para exportar.', 'warning');
+        return;
+      }
+      const statusIdx = headers.findIndex(h => h.header.toLowerCase().includes('situa') || h.header.toLowerCase().includes('status'));
+      V3.exportarPDF({
+        title: 'TVs Novas',
+        subtitle: 'Controle de Televisores - Almoxarifado 3.0',
+        filename: `TVs_Novas_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        columns: headers,
+        rows,
+        statusColKey: statusIdx >= 0 ? 'c' + statusIdx : null
+      });
+    }
+
+    function exportarExcelTvSheet() {
+      if (!dadosPlanilha || dadosPlanilha.length < 2) return V3.toast('Sem dados para exportar.', 'warning');
+      const validRows = dadosPlanilha.filter((r, i) => i === 0 || (r && r.some(c => c !== undefined && c !== null && String(c).trim() !== '')));
+      V3.exportarExcel('TVs_Novas.xlsx', 'TVs_Novas', validRows);
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquivo 2026 - Saídas de Material Operação de Áudio</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; padding: 24px; background: #f8fafc; color: #1e293b; }
+    .header { background: #1e293b; color: white; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .header h1 { margin: 0; font-size: 1.35rem; }
+    .header p { margin: 4px 0 0; color: #94a3b8; font-size: 0.85rem; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; background: white; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    input { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; width: 320px; font-size: 0.9rem; }
+    button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; font-weight: 600; cursor: pointer; }
+    button.active { background: #10b981; color: white; border-color: #10b981; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: auto; max-height: 75vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    th { background: #f1f5f9; padding: 10px 12px; position: sticky; top: 0; border-bottom: 2px solid #cbd5e1; }
+    td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; }
+    tr:hover { background: #f8fafc; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .badge.devolvido { background: #dcfce7; color: #15803d; }
+    .badge.pendente { background: #fef3c7; color: #b45309; }
+    @media print { .toolbar { display: none; } .card { max-height: none; overflow: visible; border: none; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>📁 Arquivo Morto 2026 — Saídas de Material (Operação de Áudio)</h1>
+      <p>Santuário Nacional • Almoxarifado 3.0 • Backup permanente para consulta (235 registros arquivados em 03/12/2026)</p>
+    </div>
+    <button onclick="window.print()" style="background:#10b981;color:white;border:none;">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="Buscar operador, material, local, OS..." oninput="filtrar()">
+    <button class="active" onclick="setF('todos', this)">Todos (235)</button>
+    <button onclick="setF('pendente', this)">Pendentes</button>
+    <button onclick="setF('devolvido', this)">Devolvidos</button>
+    <span id="cnt" style="margin-left:auto;font-weight:600;color:#64748b;font-size:0.85rem;"></span>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Operadores</th><th>Material</th><th>Data Saída</th><th>Aprovação</th><th>Local</th><th>Data Entrega</th><th>Status</th><th>Observação</th><th>Nº OS</th></tr></thead>
+      <tbody id="tb"><tr data-status="pendente">
+      <td>1</td>
+      <td><b>João Vitor</b></td>
+      <td>JBL party box c/ Microfone</td>
+      <td>10/08/2026</td>
+      <td>Aprovado</td>
+      <td>Criação / Romulo </td>
+      <td>12/09/2026</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Ensaio para a inauguração fachada Oeste</td>
+      <td></td>
+    </tr><tr data-status="pendente">
+      <td>2</td>
+      <td><b>Jhonatan Alen</b></td>
+      <td>6-XLR, 1-RackUi24 c/ 3-ULXP4, 1-Sm58, 2-Cachimbo s/fio, 1-Cachimbo c/fio, 1-Ac 10m, 1-Emenda 5m, 1-Penta 10A, 1-Penta 20A, 2-Di, 2-P10, 1-Bose L1 pro, 3-Pedestai, 1-Fz 108A, 1-Ac Fz 3m </td>
+      <td>24/08/2026</td>
+      <td>Aprovado</td>
+      <td>Capela  HRB</td>
+      <td>26/08/2026</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Encontro de Reitores</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>3</td>
+      <td><b>Anderson</b></td>
+      <td>1-Pg81, 15-Sm81,1-Sm58, 3-Fz, 3-AcFz, 1-Sm57, 1-D112, 2-Beta56, 2-Di, 3-P10, 1-Clamp, 10-98Hc, 20-Pedestais,03-Multivias, 27-XLR, 1-Caboo de Rede, 1-Pedestal Bumbo, 2-Penta 10A, 3-Penta 20A, 2-Ac5m, 1-Ac10m, 1-Derivaçã 5m, 1-Derivação 10m </td>
+      <td>19/08/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>22/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Concerto PEMSA</td>
+      <td>1317249</td>
+    </tr><tr data-status="devolvido">
+      <td>4</td>
+      <td><b>Jhonatan Alen</b></td>
+      <td>1-JBL PARTY BOX, 2 JBL EON, 2 Tripé</td>
+      <td>17/08/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>22/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>SIPAT</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>5</td>
+      <td><b>Rhodney Simões</b></td>
+      <td>1-Bose L1, 9-xlr 3-P10, 3-Cachimbo c/fio, 1-Penta 10A, 1-Penta 20A, 1-SLXD, 2-Plugon, 1-Ac 5m, 1-Dericvção5m, 3-Pedestais, 1-Extensão M/F, 2-Cachimbo s/Fio. 2-Mic JBL c/ 1-Adaptador</td>
+      <td>14/08/2026</td>
+      <td>Aprovado</td>
+      <td>Marquise,Devotão, Noé Sotillo</td>
+      <td>17/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Bamda Marcial, Devotão e Apresentação</td>
+      <td>1314161 / 1314361 / </td>
+    </tr><tr data-status="devolvido">
+      <td>6</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Mic JBL 1-Adaptador Bluetooth</td>
+      <td>12/08/2026</td>
+      <td>Aprovado</td>
+      <td>Seg do Trabalho</td>
+      <td>14/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Visita aos setores</td>
+      <td>1313487</td>
+    </tr><tr data-status="devolvido">
+      <td>7</td>
+      <td><b>Tulio Yamanaka</b></td>
+      <td>2-XLR, 1-Sm58, 1-Behinger /XENYX802</td>
+      <td>11/08/2026</td>
+      <td>Aprovado</td>
+      <td>TuttiSant</td>
+      <td>11/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Teste da manutenção</td>
+      <td>1314103</td>
+    </tr><tr data-status="devolvido">
+      <td>8</td>
+      <td><b>João Carlos</b></td>
+      <td>Case ui24 c/ 3S/fio ULXD4, 2-Pedestal, 1-Cachimbo s/fio, 1-Fz108A, 1-AcFz, 1-Par de Bose L1, 10-XLR, 2-P10/p2, 2-Penta 10A, 2-Penta 20A, 2-Ac 5m, 2-Ac 10m, 1-Derivaçao 5m, 2-Derivação 10m, 1-Combo 15m</td>
+      <td>08/08/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>12/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Formatura casa do pequeno</td>
+      <td>1275090</td>
+    </tr><tr data-status="devolvido">
+      <td>9</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-Di, 1-P10, 1-Ac 5m, 1-PentaFinal 10A, 3-Sm58, 6-XLR, 4-Pedestais,  1-Cachimbo c/Fio, 3-Cachimbo s/Fio</td>
+      <td>07/08/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>08/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Diocese de campanha</td>
+      <td>xx</td>
+    </tr><tr data-status="devolvido">
+      <td>10</td>
+      <td><b>Casemiro</b></td>
+      <td>1-Par bose L1, 1-102A, 1-Tripé, 5-XLR, 2-Ac 5m, 2-Derivação, 2-Penta 10A, 2-Penta 20A</td>
+      <td>07/08/2026</td>
+      <td>Aprovado</td>
+      <td>Praça de Alimentação 01</td>
+      <td>10/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apresentação de Pagode</td>
+      <td>1306736</td>
+    </tr><tr data-status="devolvido">
+      <td>11</td>
+      <td><b>Casemiro</b></td>
+      <td>11-XLR, 1-Di, 1-P10, 2-Cachimbo c/fio, 8-SM81, 2-Sm58, 1-Bastão Tribuna Sul, 8-Pedestais, 1-Fz 108A, 1-AcFz</td>
+      <td>07/08/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna sul / Coral</td>
+      <td>08/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Araltos do Evangelho</td>
+      <td>1311460 / 1311461</td>
+    </tr><tr data-status="devolvido">
+      <td>12</td>
+      <td><b>Amadeus</b></td>
+      <td>1-Cabo HDMI 5m</td>
+      <td>07/08/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>10/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apresentação CDP</td>
+      <td>1306744</td>
+    </tr><tr data-status="pendente">
+      <td>13</td>
+      <td><b>Anderson</b></td>
+      <td>1-XLR/P2, 2-Penta Final 10A, 3-Penta Final 20A, 2-Ac 5m, 1-Ac 10m, 2-Derivação 10m, 1-Combo 15m, 1-Hedset</td>
+      <td>06/08/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>07/08/2026</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Capoterapia / Entregue parcial</td>
+      <td>1297571</td>
+    </tr><tr data-status="devolvido">
+      <td>14</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-Sistema FZ c/ Sub, 4-Cabos Combo, 6-XLR, 1-Di, 1-Penta Final, 2-Penta meio, 1-Ac 10m, 2-Emendas, 2-Ac Fz, 1-P10, 1-Cachimbo s/Fio </td>
+      <td>31/07/2026</td>
+      <td>Aprovado</td>
+      <td>Monumento Nossa Senhora do Perpetuo Socorro</td>
+      <td>01/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Reinauguração</td>
+      <td>1299824</td>
+    </tr><tr data-status="pendente">
+      <td>15</td>
+      <td><b>Robson</b></td>
+      <td>1-Rolo de Extenção Amarela</td>
+      <td>01/08/2026</td>
+      <td>Aprovado</td>
+      <td>HRB - Lobby</td>
+      <td>03/08/2026</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Beção HRA</td>
+      <td>1297574</td>
+    </tr><tr data-status="devolvido">
+      <td>16</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>3-Di, 2-Sm58, 1-Sm81, 1-Fz108A, 1-AcFz, 3-Pedestal, 6-XLR, 3-P10, 1-Penta final, 1-Ac 5m, 2-Cachimbo c/fio </td>
+      <td>31/07/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>01/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Nipo-Brasileiro</td>
+      <td>1297649</td>
+    </tr><tr data-status="devolvido">
+      <td>17</td>
+      <td><b>Anderson</b></td>
+      <td>2-XLR, 1-Di, 1-P10, 1-Cachim s/fio, 1-Sm58 c/chave</td>
+      <td>31/07/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>02/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Nipo-Brasileiro</td>
+      <td>1297650</td>
+    </tr><tr data-status="devolvido">
+      <td>18</td>
+      <td><b>Rhodney Simões</b></td>
+      <td>1-Penta Meio, 1-Ac Penta, 3-XLR, 1-Di, 1-P10, 1-Sm58, 1-Cachimbo c/fio, 1-Cachimbo s/fio, 1-Pedestal, 1-Cabo de rede</td>
+      <td>31/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>01/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria</td>
+      <td>1297642</td>
+    </tr><tr data-status="devolvido">
+      <td>19</td>
+      <td><b>Anderson</b></td>
+      <td>2-Sm58, 1-Di, 4-XLR, 2-Bodpack UR, 2-Bastão de Transmissão, 1-Ac5m, 1-Regua Passagem</td>
+      <td>24/07/2026</td>
+      <td>Aprovado</td>
+      <td>Morro do Cruzeiro</td>
+      <td>27/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria P. São João / Imaculada conceição</td>
+      <td>1283768 / 1283754</td>
+    </tr><tr data-status="devolvido">
+      <td>20</td>
+      <td><b>Diego Gregorio</b></td>
+      <td>3-FZ108A, 1-Pedestal Bumbo, 2-Penta Final, 4--Penta Passagem, 2-Ac5m, 4-Derivação 5m e 10m, 12-Cabo Combo, 3-Ac Fz, 8-Pack de Pilha, 1-Medusa 12vias</td>
+      <td>23/07/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>29/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Pascom 2026</td>
+      <td>1276337</td>
+    </tr><tr data-status="devolvido">
+      <td>21</td>
+      <td><b>Anderson</b></td>
+      <td>1-Bose L1, 1-Par de Mic JBL, 1Ac5m, 3-XLR, 1-Di, 1-Penta Final</td>
+      <td>17/07/2026</td>
+      <td>Aprovado</td>
+      <td>Capela da boa esperança HRB</td>
+      <td>18/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>será utilizado na missa</td>
+      <td>1269781</td>
+    </tr><tr data-status="devolvido">
+      <td>22</td>
+      <td><b>Casemiro</b></td>
+      <td>3-Pg81</td>
+      <td>14/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda dos devotos</td>
+      <td>14/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Camerata Pemsa</td>
+      <td>1275193</td>
+    </tr><tr data-status="devolvido">
+      <td>23</td>
+      <td><b>Casemiro</b></td>
+      <td>10-98h</td>
+      <td>13/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda ds devotos</td>
+      <td>13/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Camerata Pemsa</td>
+      <td>1275193</td>
+    </tr><tr data-status="pendente">
+      <td>24</td>
+      <td><b>Bruno Russi</b></td>
+      <td>1-ULXD4 c/ Bastão, 1-Ac Shure</td>
+      <td>10/07/2026</td>
+      <td>Aprovado</td>
+      <td>Basilica Historica</td>
+      <td>INDEFINIDA</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Troca de base e bastão para teste. </td>
+      <td>1275602</td>
+    </tr><tr data-status="devolvido">
+      <td>25</td>
+      <td><b>Anderson</b></td>
+      <td>1-Behinger 1204, 1-Bose L1, 2-Redset, 1-Di, 1-P10, 6-XLR, 1-Extensão Amarela, 1-Penta 10A, 1-Ac Penta, 1-Rack com 2-ULXP4 (BASE), 2-Bastão / 2-Bodpack ULX / 1-BLX (BASE), 1-Bastão</td>
+      <td>09/07/2026</td>
+      <td>Aprovado</td>
+      <td>Espaço Peregrino</td>
+      <td>10/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>este equipamento esta sendo utilizado no HRB porém irá fazer essa inauguração e retornará ao HRA no final deste evento</td>
+      <td>1268659</td>
+    </tr><tr data-status="devolvido">
+      <td>26</td>
+      <td><b>Anderson</b></td>
+      <td>1-Behinger 1204, 1-Bose L1, 2-Hedset, 1-Di, 1-P10, 6-XLR, 1-Penta 10A, 1-Ac Penta, 1-Rack com 2-ULXP4 (BASE), 2-Bastão / 2-Bodpack ULX / 1-BLX (BASE), 1-Bastão</td>
+      <td>09/07/2026</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>30/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>FESTIVAL DE INVERNO</td>
+      <td>1268711</td>
+    </tr><tr data-status="devolvido">
+      <td>27</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-Beta52, 3-Sm57, 1-Sm81, 2-SM58, 3-e604, 11-DI, 1-Par de L1Bose, 2-Antenas Shure, 2Cabos 5m RF </td>
+      <td>07/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda dos devotos</td>
+      <td>19/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Imputs Áudio e acompanhamento</td>
+      <td>1275193</td>
+    </tr><tr data-status="devolvido">
+      <td>28</td>
+      <td><b>Anderson</b></td>
+      <td>1-Sistma FZ c/ SUB, 4-Ac FZ, 2-skate P/ Sub FZ, 2-Cabo Combo 50m e 30m, 2-FZ 102A, 4-Penta 20A, 2-Penta 10A, 2-Ac intermediario 10m, 3-Ac Penta, 1- Rolo de Fita Larga, 2-XLR 15m e 20m, 1-Rolo de Lona Preta, 5-XLR, 2-Tripé p/ CX, 1-PG81, 2-Beta56</td>
+      <td>08/07/2026</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>03/08/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Festa Julina </td>
+      <td>1275078</td>
+    </tr><tr data-status="devolvido">
+      <td>29</td>
+      <td><b>João Vitor</b></td>
+      <td>1. Final N/S: 359Y (Estande da Academia Marial), 2. Final N/S: 360P, 3. Final N/S: 005D, 4. Final N/S: 435R, 5. Final N/S: 905E</td>
+      <td>07/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda dos devotos</td>
+      <td>19/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Estandes da tenda A12, Radio, Tv Aparecida, Academia Marial</td>
+      <td>1274839</td>
+    </tr><tr data-status="devolvido">
+      <td>30</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Totem para TV, 1-Tv 58", 1 Cabo HDMI 5m</td>
+      <td>07/07/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda dos Devotos</td>
+      <td>19/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Estande Academia Marial</td>
+      <td>1269815</td>
+    </tr><tr data-status="devolvido">
+      <td>31</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Parybox JBL c/ Mic</td>
+      <td>03/07/2026</td>
+      <td>Pendente</td>
+      <td>Familia dos devotos</td>
+      <td>08/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Será utilizada no Jardim Norte</td>
+      <td>1269718</td>
+    </tr><tr data-status="devolvido">
+      <td>32</td>
+      <td><b>João Carlos</b></td>
+      <td>1-YamahaMG, 1-Penta 10A, 1-Penta 20A,  1-Ac 5m, 1-Ac meio 5m, 4-XLR, 1-FZ 108A, 1-P10;p2. 1-Rack de Mic ULXP4 C/2 base, 1 Pedestal p/Cx, 1-Ac FZ 10m, 1-108A c/ Ac</td>
+      <td>06/07/2026</td>
+      <td>Aprovado</td>
+      <td>CRUN</td>
+      <td>27/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Show Circense</td>
+      <td>1268636</td>
+    </tr><tr data-status="devolvido">
+      <td>33</td>
+      <td><b>Robson</b></td>
+      <td>1-MG2036, 4-XLR/P10, 3-P10, 16-XLR, 3-Di, 3- Ac 5m, 3-Penta Final 10A, 2-Derivação 10m, 2-Penta Derivação 20A, 1-112,2-e604, 1-SM81, 2-SM58, 2-Cachimbo c/fio, 1-Cachimbo s/fio, </td>
+      <td>25/06/2026</td>
+      <td>Aprovado</td>
+      <td>Lar nossa senhora</td>
+      <td>28/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Festa Junina </td>
+      <td>1252497</td>
+    </tr><tr data-status="devolvido">
+      <td>34</td>
+      <td><b>Rafael</b></td>
+      <td>1-98h</td>
+      <td>25/06/2026</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>28/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apresentação na cidade do romeiro com Sax</td>
+      <td>1204362</td>
+    </tr><tr data-status="devolvido">
+      <td>35</td>
+      <td><b>Amadeus</b></td>
+      <td>1 - Ac 5m, 1-Penta Final, 1-Di, 1-P10, 1-XLR</td>
+      <td>25/06/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno / Ginasio</td>
+      <td>27/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Som mecânico</td>
+      <td>121002</td>
+    </tr><tr data-status="devolvido">
+      <td>36</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>Material de palco usado na Corrida da mãe e 4-Monitores 108A, 1- Console QL1 Yamaha, 4- Bose L1 </td>
+      <td>18/06/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Norte</td>
+      <td>26/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Festa Junina Convento</td>
+      <td>1249761</td>
+    </tr><tr data-status="devolvido">
+      <td>37</td>
+      <td><b>Amadeus</b></td>
+      <td>1-BLX Completo, 1-ULXP4 Completo, 1-Mg Yamaha, 1-108 c/ Ac, 1Penta 20A, 1-Sm58, 1-Cachimbo c/fio, 1-Pedestal Cx, 1-Di, 1-P10, 4-XLR, 1-Ac 5m, </td>
+      <td>18/09/2026</td>
+      <td>Aprovado</td>
+      <td>Capela boa esperança / HRB</td>
+      <td>22/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Encontro grupo mãe amavel</td>
+      <td>1257637</td>
+    </tr><tr data-status="devolvido">
+      <td>38</td>
+      <td><b>Casemiro</b></td>
+      <td>2-Mic Bastão ULXD, 5-XLR C.E, 3-Sm58</td>
+      <td>19/06/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>20/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria arquidiocesana Uberaba</td>
+      <td>1261407</td>
+    </tr><tr data-status="devolvido">
+      <td>39</td>
+      <td><b>Hiago Lima</b></td>
+      <td>1-Rack Azul C.E/Mic, 4-XLR C.E, 4-Pedestais C.E, 4-SM81</td>
+      <td>19/06/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>20/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria da OAB</td>
+      <td>1261406</td>
+    </tr><tr data-status="devolvido">
+      <td>40</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Console Yamaha QL1, 1-StageBox DANTE, 4-Pranchas de Grave</td>
+      <td>15/06/2026</td>
+      <td>Aprovado</td>
+      <td>Centro de eventos</td>
+      <td>22/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Material retirado do C.E para corrida da mãe</td>
+      <td>1259181</td>
+    </tr><tr data-status="devolvido">
+      <td>41</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>KIT P.A COMPLETO</td>
+      <td>16/06/2026</td>
+      <td>Pendente</td>
+      <td>Tribuna Sul </td>
+      <td>22/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Corrida da Mãe Aparecida</td>
+      <td>1259181</td>
+    </tr><tr data-status="devolvido">
+      <td>42</td>
+      <td><b>Rhodney Simões</b></td>
+      <td>3-Fz108, 2-AcFz, 3-AC5m, 4-Sm58, 2-Combo 15m, 6-XLR, 2-Derivação,1-Di</td>
+      <td>11/06/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>15/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apostolado da Oração</td>
+      <td>1251281</td>
+    </tr><tr data-status="devolvido">
+      <td>43</td>
+      <td><b>Hiago Lima</b></td>
+      <td>2-Bastão da Tribuna Sul</td>
+      <td>13/06/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>14/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apostolado da Oração</td>
+      <td>1256723</td>
+    </tr><tr data-status="devolvido">
+      <td>44</td>
+      <td><b>Anderson</b></td>
+      <td>1-98h</td>
+      <td>12/06/2026</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>13/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Especial Luzes de Inverno</td>
+      <td>977416</td>
+    </tr><tr data-status="devolvido">
+      <td>45</td>
+      <td><b>Claudio Santos</b></td>
+      <td>1-Base BLX, 1-Bastão Blx, 1-XLR, 1-Pedestal, 1-Cachimbo s/fio</td>
+      <td>10/06/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>11/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Semana da Família </td>
+      <td>1256581</td>
+    </tr><tr data-status="devolvido">
+      <td>46</td>
+      <td><b>Jhonatan Alen</b></td>
+      <td>1-Ac 10m, 1-Antena FM, 1-Cabo de Antena FM, 1-Transmissor FM, 1-Radio Motobras, 1-XLR, 1-Di, 1-P10</td>
+      <td>09/06/2026</td>
+      <td>Aprovado</td>
+      <td>Mirante / Morro do cruzeiro</td>
+      <td>22/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Transmissão de Radio FM </td>
+      <td>1256599</td>
+    </tr><tr data-status="devolvido">
+      <td>47</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>2-Bodpack UR1H, 2-Bastão de Transmissão, 3-XLR, 3-Sm58, 1-Di, 1-P10 </td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>Morro do Cruzeiro</td>
+      <td>06/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Legião de Maria</td>
+      <td>1255625</td>
+    </tr><tr data-status="devolvido">
+      <td>48</td>
+      <td><b>Anderson</b></td>
+      <td>RACK ( 3-ULXP4, 1-Ui 24 ), 6-XLR, 1-XLR 34m, 2-Di, 2-P10, 2-Sm58, 2-Pedestais, 2-Cachimbo c/ Fio, 2-Fz108, 2-Ac Fz, 1-Ac 10m, 1-Derivação 5m, 1-Penta 10A, 1-Penta 20A, 1-extenção (Rolo Amarelo), 2-Fz102, 2-AcFz, 2-Tripe, 1-XLR50m, 1-XLR48m, 2-Penta 20A, 1-Ac Derivação, 1-Ac Final, 3-Di, 1-P2, 1-Antena Pá, 10-XLR, 5-P10, 2-Cachimbo s/fio, 2-Clamp, 1-Cx Bateria 9V, 2-Base de madeira, 1-Par de Sistema FZ c/ Sub</td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>HRB / CRUM</td>
+      <td>06/07/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Festa Junina </td>
+      <td>1234455</td>
+    </tr><tr data-status="devolvido">
+      <td>49</td>
+      <td><b>Casemiro</b></td>
+      <td>2-Cabo FR 5m, 1-Bodpack UR1H, 1-mine XLR P/P10</td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>Basilica Hístorica</td>
+      <td>06/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Legião de Maria</td>
+      <td>1255624</td>
+    </tr><tr data-status="devolvido">
+      <td>50</td>
+      <td><b>Anderson</b></td>
+      <td>3-Resdset, 1-Bodpack ULXD1, 1-Rack SLX</td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>06/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Recreação Cia do Soneca</td>
+      <td>1250498</td>
+    </tr><tr data-status="devolvido">
+      <td>51</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>2-Sm58, 1-Di, 1-P10,1-Pedestal, 1-Cachimbo c/fio</td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>Confissões 2</td>
+      <td>06/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Legião de Maria</td>
+      <td>1255549</td>
+    </tr><tr data-status="devolvido">
+      <td>52</td>
+      <td><b>Jhonatan Alen</b></td>
+      <td>1-Rack / 1-Base dupla c/ 2 -Bastão UR, 2-Processadores. </td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>Devotinho</td>
+      <td>06/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Devotinho se encontra montado na OS 1224495 retirado o EAR para atender a Legião de Maria</td>
+      <td>1255626</td>
+    </tr><tr data-status="devolvido">
+      <td>53</td>
+      <td><b>Claudio Santos</b></td>
+      <td>2-SM58, 2Di, 2-P10, 1-Fz108, 1-AcFz, 2-Pedestais, 2-Cachimbo c/ fio, 1-Rack c/ 2 mic, 8-XLR</td>
+      <td>05/06/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>08/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Legião de Maria / Barra do piraí</td>
+      <td>1255628 / 1255627</td>
+    </tr><tr data-status="devolvido">
+      <td>54</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>3-Fz108, 2-AcFz, 3-AC5m, 4-Sm58, 1-Combo 15m, 6-XLR, 2-Derivação,1-Di</td>
+      <td>04/06/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>08/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Grande Familia do Sagrado Coração</td>
+      <td>1247249</td>
+    </tr><tr data-status="devolvido">
+      <td>55</td>
+      <td><b>João Gomes</b></td>
+      <td>2-line array J08A, 2-line array J08P, 1-Ac Fz 5m,1-Jump AcFz,  2- XLR, 4-Cinta Lajanja (G), 2-Speakon, 1-Inversor 3000, 1 Bateria estacionaria 24V, 1-Supote de Antenas, 1-Mesa MG Yamaha, 1-Antena Pá, 1-Cabo RF 5m, 1-Base EAR (PSM900r), 1-EAR Transmiter, 1-BodyPack UR</td>
+      <td>03/06/2026</td>
+      <td>Aprovado</td>
+      <td>Devotinho</td>
+      <td>08/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ficara montado ate á Seg-Feira</td>
+      <td>122495</td>
+    </tr><tr data-status="devolvido">
+      <td>56</td>
+      <td><b>Anderson</b></td>
+      <td>RACK ( 3-ULXP4, 1-Ui 24 ), 6-XLR, 1-XLR 34m, 2-Di, 2-P10, 2-Sm58, 2-Pedestais, 2-Cachimbom c/ Fio, 2-Fz108, 2-Ac Fz, 1-Ac 10m, 1-Derivação 5m, 1-Penta 10A, 1-Penta 20A, 1-extenção (Rolo Amarelo)</td>
+      <td>04/06/2026</td>
+      <td>Pendente</td>
+      <td>Basilica Historica</td>
+      <td>05/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Corpus chrstan</td>
+      <td>1252496</td>
+    </tr><tr data-status="devolvido">
+      <td>57</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>// 2-BoseL1, 1-QL1 (CEPVC), 10-XLR, 5-Pedestais., 4-Cachimbo c/Fio, 1-Antena Pá, 1-Cabo RF5m, 2-Bastão ULXD, 4-Sm58, 1-Bastão UR, 1-Cabo de Rede (g), 1-Di, 1-P10, 2-XLR(G) //  \\ Devotão - 1-Antena pá, 1-Plugon, 1Sm58, 1-BodPack UR, 2-Bastão ULXD, 1-FZ 102 //</td>
+      <td>03/06/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul/Devotão</td>
+      <td>04/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Corpus Christi</td>
+      <td>1252493</td>
+    </tr><tr data-status="devolvido">
+      <td>58</td>
+      <td><b>Rafael</b></td>
+      <td>1-Ui24, 2-Bastão ULXD4, 2-XLR, 1-Di, 1-P10, 1-kit boseL1, </td>
+      <td>01/06/2026</td>
+      <td>Aprovado</td>
+      <td>HRB D'Ágape</td>
+      <td>02/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Jantar Neocatecumenal</td>
+      <td>1250812</td>
+    </tr><tr data-status="devolvido">
+      <td>59</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>20-XLR (g), 12-XLR (p), 2-p10, 10-98H, 4-PG81, 1-e604, 4-Sm81, 3-Sm58, 1-D112, 2-Sm57, 2-Di, 3-banheiras 12Via, 1-Ac10m, 2-Ac Derivação 10m, 2-Penta 20A, 1-Penta 10A, 1- Kit DPA, 3-AcFz, 3-Fz108, 10-Cachimbo c/Fio</td>
+      <td>01/06/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>04/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ensaio PEMSA</td>
+      <td>1250815</td>
+    </tr><tr data-status="devolvido">
+      <td>60</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>1-Banheira, 1-Mult.Via, 6-Di, 4-Sm58, 2-Base c/ Mic SLXD, 1-Base Psm900 c/ Bodpack, 3-Fz 108 c/Ac, 5-Fz102 c/Ac, 1-Jump c/ tomada, 6-Penta 20A, 2-Penta 10A, 3- Derivação 5m, 2-Derivação 10m, 1-Ac 10m, 2-Ac 5m, 17- XLR, 2-Pedestais, 6-P10, 1Combo 15m, 2-Antenas MGA, 2- Cabo RF 5m</td>
+      <td>29/05/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>31/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Encontro das Familias</td>
+      <td>1235806</td>
+    </tr><tr data-status="devolvido">
+      <td>61</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Partybox JBL c/ mic, 1-Mic duplo JBL</td>
+      <td>26/05/2026</td>
+      <td>Aprovado</td>
+      <td>CIT Visita monitorada</td>
+      <td>30/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Emprestimo / Foi lançado como saida 183</td>
+      <td>1250506</td>
+    </tr><tr data-status="devolvido">
+      <td>62</td>
+      <td><b>Hiago Lima</b></td>
+      <td>3-Sm58, 3-Pedestais, 3-Cachimbo c/fio, 4-XLR, 1-Ac 5m, 1-Penta 10A, 1-Rack c/  1-UR,Duplo e 1-ULXP4</td>
+      <td>29/05/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>30/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria de Nova Friburgo</td>
+      <td>1250807</td>
+    </tr><tr data-status="devolvido">
+      <td>63</td>
+      <td><b>Claudio Santos</b></td>
+      <td>2-Sm58, 5-XLR, 2-p10, 2-Di, 2-Pedestais, 2-Cachimbo c/fio</td>
+      <td>29/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>30/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Rede Cabrine</td>
+      <td>1250808</td>
+    </tr><tr data-status="devolvido">
+      <td>64</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Totem, 1-Ac 5m, 1-TV 58', 1- JBL Partybox c/ mic</td>
+      <td>27/05/2026</td>
+      <td>Aprovado</td>
+      <td>UTC</td>
+      <td>28/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>TV SN:Y4RX3X5W102359Y</td>
+      <td>1250502</td>
+    </tr><tr data-status="devolvido">
+      <td>65</td>
+      <td><b>Diego Gregorio</b></td>
+      <td>2-FZ102 c/ Ac 3m, 2-Tripes, 6-XLR, 1-Ac+XLR 15m, 1-Rack c/ 2 ULXP4, 1-Ui24, 1-p10/p2, 1-Di, 1-Penta 10A, 1- Penta 20A, 1-Ac 5m, 1-Ac Derivação 10m</td>
+      <td>25/05/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>27/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Festa da Familia</td>
+      <td>1250281</td>
+    </tr><tr data-status="devolvido">
+      <td>66</td>
+      <td><b>Casemiro</b></td>
+      <td>4-XLR, 3-Sm58, 3-Cachimbo c/fio, 1-Cachimbo s/fio, 4 Pedestais, 1-DI, 1-P10, 1-Base c/ Mic Bastão (SN23190), 2-Antenas Rosa, 1-Fonte shure 15V 1-Ac5m 1-Penta10A</td>
+      <td>22/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>25/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Será utilizado em 2 Eventos</td>
+      <td>1248074 / 1248077</td>
+    </tr><tr data-status="devolvido">
+      <td>67</td>
+      <td><b>Diego Gregorio</b></td>
+      <td>2-XLR,1-P10, 1-P10/P2, 1-Di, 1-Ac 5m, 1-Penta Final, 1- Rack c/ 2ULXP4 e 1-Ui24r, 1-Bose L1</td>
+      <td>20/05/2026</td>
+      <td>Aprovado</td>
+      <td>Casa doPequeno</td>
+      <td>21/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Mesmo material do Neocatecumenal</td>
+      <td>1238159</td>
+    </tr><tr data-status="devolvido">
+      <td>68</td>
+      <td><b>Anderson</b></td>
+      <td>2-XLR,1-P10, 1-P10/P2, 1-Di, 1-Ac 5m, 1-Penta Final, 1- Rack c/ 2ULXP4 e 1-Ui24r, 1-Bose L1</td>
+      <td>18/05/2026</td>
+      <td>Aprovado</td>
+      <td>HRB /  D'Agape</td>
+      <td>19/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Neoatecumenal</td>
+      <td>1234325</td>
+    </tr><tr data-status="devolvido">
+      <td>69</td>
+      <td><b>Bruno Russi</b></td>
+      <td>Kit Jovens de maria / 1-JBL eon com bluetooth, 1-Mic JBL c/ receptor sem fio, 1-tripé</td>
+      <td>16/05/2026</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>18/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td>1234256</td>
+    </tr><tr data-status="devolvido">
+      <td>70</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-p10/p2, 1-RedSet, 1-Bodpack ULX (Branco)</td>
+      <td>15/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>18/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria Nacional Devotos Mirins</td>
+      <td>1235178</td>
+    </tr><tr data-status="devolvido">
+      <td>71</td>
+      <td><b>Rafael</b></td>
+      <td>6-Pedestais, 1-ULXD (21869) 1-Bastão ULXD4 (21869), 4-XLR, 3-Di, 3-P10, 2-Cachimbo s/Fio, 2-Cachimbo c/ Fio, 2-Ac Fz, 2- Fz 108A, 1Ac 5m, 1-Derivação 10m, 1-Penta 10A, 1-Penta20A, 3-XLR (30m,18m,15m), 1-XLR 1m</td>
+      <td>15/05/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>16/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Romaria das equipes de Nossa Senhora</td>
+      <td>1235585</td>
+    </tr><tr data-status="devolvido">
+      <td>72</td>
+      <td><b>João Vitor</b></td>
+      <td>2-line array J08A, 2-line array J08P, 2 Ac Fz 5m, 2- XLR, 4-Cinta Lajanja (G), 1-Cinta Laranja (P), 2-Speakon, 1-Inversor 3000, 1 Bateria estacionaria 24V, 2-Supote de Antenas, 1-Mesa MG Yamaha </td>
+      <td>14/05/2026</td>
+      <td>Aprovado</td>
+      <td>Devotinho TV Aparecida</td>
+      <td>18/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Rack de Mic são da TV Aparecida</td>
+      <td>1235224</td>
+    </tr><tr data-status="devolvido">
+      <td>73</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>10-XLR, 3-Ac 5m, 2-Penta 20A, 2-Penta final, 1-Derivação, 6-Sm81, 2-ULXD4 c/ Ac e Antena, 1-Goosneck Shure, 1-Combo 15m, 10-Pedestais,2-108A, 2-XLR (22m e 30m), 1-p10/p10, 1-p10/xlr M, Cabo HDMI 20m</td>
+      <td>14/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>15/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>1-Sm81 ñ esta funcionando</td>
+      <td>1235041</td>
+    </tr><tr data-status="devolvido">
+      <td>74</td>
+      <td><b>Anderson</b></td>
+      <td>1-Base c/ Ac ULXP4 (SN21869), 1-Bastão ULXP4 (SN21869)</td>
+      <td>14/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>15/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Acrescimo</td>
+      <td>1234797</td>
+    </tr><tr data-status="devolvido">
+      <td>75</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>1-Ac Penta 30cm, 1-Ac Penta 10m, 1-Ac Penta 5m, 2-Ac Fz, 1-Penta 10A, 3-Penta 20A, 2-Fz108</td>
+      <td>11/05/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>18/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Academia Marial</td>
+      <td>1231356</td>
+    </tr><tr data-status="devolvido">
+      <td>76</td>
+      <td><b>João Carlos</b></td>
+      <td>1-Ac 5m, 1-Penta final 10A</td>
+      <td>12/05/2026</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>13/05/2005</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td>1234094</td>
+    </tr><tr data-status="devolvido">
+      <td>77</td>
+      <td><b>Rafael</b></td>
+      <td>1-ULXD (SN23190), 1-Bastão ULXD (SN23190), 3-XLR, 1-P10/P2, 1-DI, 1-Bose L1, 1-Yamaha Mg, 1 Ac Penta Final c/ Cabo, 1 Rack UI C/ 2-ULXP4</td>
+      <td>11/05/2026</td>
+      <td>Aprovado</td>
+      <td>HRB - Restaurante</td>
+      <td>12/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Neocatecumenal (separado por Anderson)</td>
+      <td>1231357</td>
+    </tr><tr data-status="devolvido">
+      <td>78</td>
+      <td><b>Jhonatan Alen</b></td>
+      <td>1-SoundBar B400F</td>
+      <td>x</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>Indeterminada</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Retirado sem o Responsavel do Almoxarifado estar presente</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>79</td>
+      <td><b>Anderson</b></td>
+      <td>1-ULXD (SN23190), 1-Bastão ULXD (SN23190), 2-XLR, 1-P10/P2, 1-DI</td>
+      <td>08/05/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>11/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Trilhas do Viver</td>
+      <td>1227990</td>
+    </tr><tr data-status="devolvido">
+      <td>80</td>
+      <td><b>Mateus Miranda</b></td>
+      <td>5-Di, 1-Beta52, 1-Sm57, 1-Clamp, 5-P10,2-Sm81, 1-Multivia de 6, 11-XLR, 4-Sm58</td>
+      <td>01/05/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>03/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>RCC ( Juventude Latino Americano)</td>
+      <td>1231747</td>
+    </tr><tr data-status="devolvido">
+      <td>81</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-DPA,5Sm58, 4-Pg81, 4-e945, 10-98HC, 1-Cubo Baixo, 2-Penta 20A, 1-Penta 10A, 3-DI, 15-Pedestais, 1-Pedestal Bumbo, 1-Akg D112, 2-Rack EAR, 3-Antenas Pá, 3-CaboRF</td>
+      <td>01/05/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>05/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Posse, Ensaio e Gravação</td>
+      <td>1231853</td>
+    </tr><tr data-status="devolvido">
+      <td>82</td>
+      <td><b>Anderson</b></td>
+      <td>2-Fz102, 3-Sm58, 2-XLR 15m, 1-Di, 1-P10, 3-XLR, 1-Fz108A c/AC, 2-Tripé</td>
+      <td>03/05/2026</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>05/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Operador: Amadeus </td>
+      <td>1230855</td>
+    </tr><tr data-status="devolvido">
+      <td>83</td>
+      <td><b>João Carlos</b></td>
+      <td>1 BomBox JBL C/ Mic</td>
+      <td>07/05/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>08/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ensaio Trilha do Viver</td>
+      <td>1227990</td>
+    </tr><tr data-status="devolvido">
+      <td>84</td>
+      <td><b>Anderson</b></td>
+      <td>1-Mesa Behinger, 2-SM58, 4-XLR, 1-turbosund C.E, 1-Filtro de Linha</td>
+      <td>27/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB - Lobby</td>
+      <td>05/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td></td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>85</td>
+      <td><b>Anderson</b></td>
+      <td>1-Yamaha Mg, 3-XLR, 1-BoseL1, 1-Base ULXD c/Bastão, 2-Antenas Rosa, 1-Mesa Azul</td>
+      <td>29/04/2026</td>
+      <td>Aprovado</td>
+      <td>Convento</td>
+      <td>29/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Almoço de Despedida Dom Orlando</td>
+      <td>1224446</td>
+    </tr><tr data-status="devolvido">
+      <td>86</td>
+      <td><b>Anderson</b></td>
+      <td>1 Bose L1, 1-Rack de Mic, 5-XLR, 1-Behinger Analogica, 1-P10, 1-Di, 1-AC + Final, </td>
+      <td>26/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB-Capela Boa Esperança</td>
+      <td>27/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Material usado retirado do local e Guardado dentro da VAN do Áudio, Sr Anderson não voltou este material para o Almoxarifado.</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>87</td>
+      <td><b>Rhodney Simões</b></td>
+      <td>2-Sm58, 1-Di, 3-XLR, 2-Pedestal C.E, 1-P10, 1-Base c/ Bastão ULXP4</td>
+      <td>26/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB -Capela Boa Esperança</td>
+      <td>27/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Este Material complementa o Material acima que não foi entregue ao Almoxarifado e sim ficou na van.</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>88</td>
+      <td><b>Rhodney Simões</b></td>
+      <td>2-Bastão ULXD, 1-Sm58, 1-Di, 3-XLR, 1-Pedestal, 1-P10</td>
+      <td>24/04/2026</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>26/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td></td>
+      <td>1229202</td>
+    </tr><tr data-status="devolvido">
+      <td>89</td>
+      <td><b>Bruno Russi</b></td>
+      <td>1-JBL bombox, 1-HDMI</td>
+      <td>24/04/2026</td>
+      <td>Aprovado</td>
+      <td>CSA</td>
+      <td>25/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>90</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>4- Ck </td>
+      <td>22/04/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>05/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Vai ficar ate a gravação do Hino de 2026</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>91</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-Rack Rio / Rack Prata</td>
+      <td>22/04/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>03/06/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Esta de Baixo da Mesa de som do Coral</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>92</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>12-98H, 3-Sm81, 3-Sm58, 3-Sm57, 3-Pg81, 1-DPA, 1-Beta52, 15-XLR(G), 5-XLR(P), 3-Multivia 6 pontas, 2-Di, 2-P10, 1-Cubo d Baix, 3-Fz108 c/Ac, 2-Ac derivação 10m, 1-Ac derivação 5m, 1-Ac Inicio, 1-Penta Final 10A, 3-Penta Meio 20A, 15-Pedestais, 1-Banheira Violino</td>
+      <td>22/04/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>23/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Operador Mateus Miranda /Montado para a missa das 18Hs</td>
+      <td>1227602</td>
+    </tr><tr data-status="devolvido">
+      <td>93</td>
+      <td><b>Amadeus</b></td>
+      <td>2 Bastão ULXD</td>
+      <td>18/04/2026</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>18/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Procissão Mariana</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>94</td>
+      <td><b>Anderson</b></td>
+      <td>1-BoseL1, 2-Base c/ Bastão ULXP4, 2-Sm58, 2-Di, 2-P10, 1-Penta final 10A, 1-Penta derivação 20A, 7-XLR, 1-Yamaha MG</td>
+      <td>18/04/2026</td>
+      <td>Aprovado</td>
+      <td>Capela Reservada</td>
+      <td>19/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Não Foi Aberta O.S / Bodas</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>95</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>2-Base ULXP4 2-Bastão S/FIO ULXP4, 1-Gooseneck SHURE, 4-Sm58, 4-pedestais de mesa, 1 Multivia de 6,</td>
+      <td>18/04/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>19/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Material separado e montado por Mauro/ prestador do serviço Rhodney</td>
+      <td>1219992</td>
+    </tr><tr data-status="devolvido">
+      <td>96</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>12-98H, 3-Sm81, 3-Sm58, 3-Sm57, 3-Pg81, 1-DPA, 1-Beta52, 15-XLR(G), 5-XLR(P), 3-Multivia 6 pontas, 2-Di, 2-P10, 1-Cubo d Baix, 3-Fz108 c/Ac, 2-Ac derivação 10m, 1-Ac derivação 5m, 1-Ac Inicio, 1-Penta Final 10A, 3-Penta Meio 20A, 15-Pedestais, 1-Banheira Violino</td>
+      <td>16/04/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>17/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Material Separado mas não foi montado</td>
+      <td>1227602</td>
+    </tr><tr data-status="devolvido">
+      <td>97</td>
+      <td><b>João Vitor</b></td>
+      <td>1-Base com Bastão BLX, 1-JBL c/ bluetooth, 1-XLR, 1-Tripé, 1-mesa (p) </td>
+      <td>18/04/2026</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>19/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Jovens de Maria</td>
+      <td>1225486</td>
+    </tr><tr data-status="devolvido">
+      <td>98</td>
+      <td><b>Anderson</b></td>
+      <td>2- JBL Bombox com mic portatil</td>
+      <td>15/04/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC - Basilica</td>
+      <td>16/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Procissão da CNBB</td>
+      <td>1220939</td>
+    </tr><tr data-status="devolvido">
+      <td>99</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-plugon UR, 1-UlXD Bodpack, 1-Mine XLR, 2-Pg81, 2-Pedestais, 2-Cachibo C/Fio</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>Ao redor do Altar</td>
+      <td>05/05/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Pedido do Macedo /  até o final da CNBB</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>100</td>
+      <td><b>João Carlos</b></td>
+      <td>2-Base ULXP4 2-Bastão S/FIO ULXP4</td>
+      <td>15/04/2026</td>
+      <td>Aprovado</td>
+      <td>Auditorio Noé Sotillo</td>
+      <td>20/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Os 2 microfones ULXP4 vão ficar para a Reunião da CNBB no dia 19/04</td>
+      <td>1227298</td>
+    </tr><tr data-status="devolvido">
+      <td>101</td>
+      <td><b>Anderson</b></td>
+      <td>2-SM58, 6-XLR, 1-AC 5m Penta final, 1-Behinger 12x22,4-pedetais, 2-Mic (JBL), 2-Cachimbo c/fio, 2-Cachimbo S/Fio, 1-Turbosund C.E</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB - Lobby</td>
+      <td>26/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>ira ficar até o final da CNBB</td>
+      <td>1225059</td>
+    </tr><tr data-status="devolvido">
+      <td>102</td>
+      <td><b>João Vitor</b></td>
+      <td>4-ME36 SENNHEISER, 4-Cachimbos c/fio, 4XLR, 4-Pedestais de mesa, 1-Tv 58" Samsung c/ Totem</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC - PodCast</td>
+      <td>26/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>solicitação feita por E-mail ao Macedo / GUSTAVO CABRAL A12</td>
+      <td>21225855</td>
+    </tr><tr data-status="devolvido">
+      <td>103</td>
+      <td><b>Amadeus</b></td>
+      <td>1-XLR/P10, 1-Extensão 5m + Penta 20A, 1-Pedestal, 1-Cachimbo S/Fio</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>Zilda Ribeiro</td>
+      <td>15/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Juninho, ensaio com os padres da CNBB</td>
+      <td>1227172</td>
+    </tr><tr data-status="devolvido">
+      <td>104</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-Sm58, 1-Pedestal, 1-Di, 1-P10, 2-XLR</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>26/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ira ficar até o Final da CNBB</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>105</td>
+      <td><b>Robson</b></td>
+      <td>1-Behinger 22x22, 2-ULXP4, 1-Bose L1, 1-Di, 1-P10, 6-XlR, 2-Cachimbo C/Fio</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>Capela Reservada</td>
+      <td>14/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Montagem de Ultima Hora</td>
+      <td>1225809</td>
+    </tr><tr data-status="devolvido">
+      <td>106</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>2-SM58, 2- Pg81, 1-Sm81, 1-Fz 108A + AC</td>
+      <td>14/04/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>26/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Será Utilizado em Toda CNBB</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>107</td>
+      <td><b>Anderson</b></td>
+      <td>1 Bose L1, 1-Rack de Mic, 4-XLR, 1-Behinger Analogica, 1-P10, 1-Di, 1-AC + Final</td>
+      <td>13/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB -Capela Boa Esperança</td>
+      <td>14/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Retirado do D'AGAPE levado a capela Boa Esperança / Foi substituida a base da BOSE L1 por outra devido defeito de ruido apresentado dentro do Restautrante D'AGAPE</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>108</td>
+      <td><b>Anderson</b></td>
+      <td>1 Bose L1, 1-Rack de Mic, 4-XLR, 1-Behinger Analogica, 1-P10, 1-Di, 1-AC + Final</td>
+      <td>13/04/2026</td>
+      <td>Aprovado</td>
+      <td>HRB -D'Agape</td>
+      <td>13/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Almoço Dom Orlando</td>
+      <td>1224446</td>
+    </tr><tr data-status="devolvido">
+      <td>109</td>
+      <td><b>João Carlos</b></td>
+      <td>1 Bose L1, 1-Rack de Mic, 4-XLR, 1-Behinger Analogica, 1-P10, 1-Di, 1-AC + Final</td>
+      <td>10/04/2026</td>
+      <td>Aprovado</td>
+      <td>Capela Resevada</td>
+      <td>11/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td>224239</td>
+    </tr><tr data-status="devolvido">
+      <td>110</td>
+      <td><b>Casemiro</b></td>
+      <td>2-cabos, 2-Antenas RF, 2-Pedestais, -1-BodpacK ULXD, 1-Mine XLR/P10, 1-Trafo</td>
+      <td>10/04/2026</td>
+      <td>Aprovado</td>
+      <td>Basilica Historica</td>
+      <td>11/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Benção das Congadas</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>111</td>
+      <td><b>Anderson</b></td>
+      <td>1-Cx 102; 1-Ac Fz; 1-Suporte; 1-Extenção Combo; 1-Mg Yamaha C/ Ac; 1-ULXP4 C/ bastão; 4 XLR; 1-P10/P2; </td>
+      <td>08/04/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>09/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Evento de Pascoa</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>112</td>
+      <td><b>Diego Gregorio</b></td>
+      <td>1-Cx 102; 1-Ac Fz; 1-Suporte; 1-Extenção Combo; 1-Mg Yamaha C/ Ac; 1-ULXP4 C/ bastão; 4 XLR; 1-P10/P2; </td>
+      <td>06/04/2026</td>
+      <td>Aprovado</td>
+      <td>Casa do Pequeno</td>
+      <td>07/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Acrecimo</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>113</td>
+      <td><b>Mauro Sergio</b></td>
+      <td>1-P2 / XLR Macho; 1-Base ear psm300; 2-Bodpack psm300; 2-FZ102A / Ac e Tripe; 2-Cabo Combo 15m; 8-XLR</td>
+      <td>02/04/2026</td>
+      <td>Aprovado</td>
+      <td>Basilica</td>
+      <td>05/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Bença do fogo Santo</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>114</td>
+      <td><b>Mauro</b></td>
+      <td>2-ULXD; 2-Bodpack Sennheiser; 2-Sm58; 2Pedestal; 1-Di; 1-P10; 1-Base ULXP4 c/ mic; 1Bodpack c/ fita branca ULXP4; 1-Redset; 8-XLR</td>
+      <td>02/04/2026</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>04/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>115</td>
+      <td><b>Mauro</b></td>
+      <td>2-Di; 2-P10; 1-Trafo; 2-Sm58; 2-Pedestal;4-XLR; 1-Penta custica final</td>
+      <td>02/04/2026</td>
+      <td>Aprovado</td>
+      <td>Morro do cruzeiro</td>
+      <td>03/04/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>116</td>
+      <td><b>Anderson</b></td>
+      <td>3 Passadores de slide </td>
+      <td>25/03/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>30/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>117</td>
+      <td><b>Anderson</b></td>
+      <td>Cachimbo de microfonec/fio; 1-Multivia; 1-Banheira; 10-XLR 5m; 3-XLR 10m; 2-Cabos Combo; 6-Pg81; 4-Penta passagem+Cabo; 2-Penta Final+Cabo; 5-Di; 4Fz108A; 4-AcFZ; 5-Pedestais</td>
+      <td>20/03/2026</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>24/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Vicentinos /Separado por Anderson/</td>
+      <td>1218945</td>
+    </tr><tr data-status="devolvido">
+      <td>118</td>
+      <td><b>Matheus</b></td>
+      <td>4-DPA; 12-98H; 1-BT52; 2-Pg81; 4-Sm81; 4-SM58; 2-SM57; 3-FZ108A c/Ac; 21-XLR; 3-P10; 3-Di; 3-Penta passagem; 1-Penta Final; 4-Ac Penta; 11-pedestais; 7-Cachimbo; 2-Banheira 12via; 1-Multivia de 6</td>
+      <td>24/03/2026</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>24/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ensaio</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>119</td>
+      <td><b>Anderson</b></td>
+      <td>1-Base BLX c/ Mic;1-Base ULXD c/ Mic; 2-Pares de Antenas (Azul e Rosa); 2-XLR; 3-Fontes Shure (2-12V, 1-15V); 1-Case Azul c/ 2 mic e a Yamaha Mg.</td>
+      <td>19/03/2026</td>
+      <td>Aprovado</td>
+      <td>CRUM e Cadeal Mota (HRB)</td>
+      <td>20/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Separado pelo Almxarifado</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>120</td>
+      <td><b>Gregorio</b></td>
+      <td>1-Rack ear (Azul); 4-Fones (3sennheiser,1Shure); 4-Adptador de fone; 1-Rack UI24r c/ 2mic; 1-Kit Bateria (52,57,sm81,3-604,2-pg81,2-58) 5-Di; 5-P10; 20-XLR; 1-Multivia; 4-Ac Fz; 5-Penta passagem; 1-Penta Final; 3-Emendas AC; 2-Inicio AC</td>
+      <td>19/03/2026</td>
+      <td>Aprovado</td>
+      <td>Morro do Cruzeiro</td>
+      <td>21/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Banda Vicentinos /Separado por Mauro/</td>
+      <td>1221937</td>
+    </tr><tr data-status="pendente">
+      <td>121</td>
+      <td><b>Mauro</b></td>
+      <td>Bodpack ULXD1</td>
+      <td>18/03/2026</td>
+      <td>Aprovado</td>
+      <td>Sala Operação</td>
+      <td>Indeterminada</td>
+      <td><span class="badge pendente">Pendente</span></td>
+      <td>Ficara de reserva </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>122</td>
+      <td><b>Mauro</b></td>
+      <td>Bodpack UR</td>
+      <td>18/03/2026</td>
+      <td>Aprovado</td>
+      <td>Capela Santissimo</td>
+      <td>indeterminada</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Feito a trocado ULXD1 pelo UR</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>123</td>
+      <td><b>Manutenção</b></td>
+      <td>1 totem C/ Tv</td>
+      <td>07/03/2026</td>
+      <td>Aprovado</td>
+      <td>UTC</td>
+      <td>INDERTERMINADA</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Transferida da Tutti Para UTC</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>124</td>
+      <td><b>Rhodney</b></td>
+      <td>1-Transformador</td>
+      <td>09/03/2026</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>09/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>125</td>
+      <td><b>Gregorio</b></td>
+      <td>1-Tv c/ Totem; 1-redset;</td>
+      <td>06/03/2026</td>
+      <td>Aprovado</td>
+      <td>Tutti Santi</td>
+      <td>16/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>126</td>
+      <td><b>Claudio</b></td>
+      <td>2-Di; 2-P10; 2-Mic com fio; 5-cabos XLR; 2-pedestal com cachimbo com fio; 1-Base Blx c/ mic</td>
+      <td>10/03/2026</td>
+      <td>Aprovado</td>
+      <td>Cap Confissões 2</td>
+      <td>10/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>127</td>
+      <td><b>Mauro</b></td>
+      <td>1-Bodpack ULX c/ base; 1-Redset Shure; 1-XLR</td>
+      <td>05/03/2026</td>
+      <td>Aprovado</td>
+      <td>HRB-Crum</td>
+      <td>06/03/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>128</td>
+      <td><b>Mauro</b></td>
+      <td>2-Penta Custica 5m; 4-AC Fz; 1-Sm58;  4-XLR; 1-p10/p2; 1-Di; 1-Combo 15m; 2-Antenas pá c/ cabo; 1-Boze; 2-Sistema Fz c/Sub; 1-Rack Ui24 (Base dupla UR, 2-ULXD4, 3-Ear)</td>
+      <td>25/02/2026</td>
+      <td>Aprovado</td>
+      <td>Fazenda</td>
+      <td>26/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>129</td>
+      <td><b>Matheus</b></td>
+      <td>1-XLR; 1-Di; 2-Sm58; 2-Plugon; 1-p10</td>
+      <td>06/02/2026</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>06/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Procissão</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>130</td>
+      <td><b>Rhodney</b></td>
+      <td>2-SM58; 2-XLR; 2-Di; 2-P10</td>
+      <td>07/02/2026</td>
+      <td>Aprovado</td>
+      <td>Auditorio Nóe Sotillo</td>
+      <td>07/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Terço dos Homens</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>131</td>
+      <td><b>Anderson</b></td>
+      <td>1-Base BLX c/ Bastão; 1-Di; 1-XLR; 1-P10/P2; 2-102A c/ Tripe  2-AcFz; 2-XLR; 1-Ui24R; 1 TV 55" c/ totem.</td>
+      <td>05/02/2026</td>
+      <td>Aprovado</td>
+      <td>Tenda dos Homens</td>
+      <td>09/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Terço dos Homens</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>132</td>
+      <td><b>Claudio</b></td>
+      <td>2-P10; 4-XLR; 2-Di, 1-ui24; 2-Sm58; 2-Pedestal; 1-Ac5m</td>
+      <td>06/02/2026</td>
+      <td>Aprovado</td>
+      <td>Vigilia dos Homens</td>
+      <td>07/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Será usado na madrugada</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>133</td>
+      <td><b>Anderson</b></td>
+      <td>8-Cx 108, 6-Ac Fz, 3-Jump de AcFz, 2 -XLR Grande, 3-Combo 15m, 2-Banheiras de 12c</td>
+      <td>28/01/2026</td>
+      <td>Aprovado</td>
+      <td>C.E</td>
+      <td>02/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Catequista Brasil</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>134</td>
+      <td><b>Amadeus</b></td>
+      <td>1-Rack c/Ui24 e 2Mic, 1-Bose, 1-Penta 20A, 1 Ac 5m, 1-Di, 1-P10</td>
+      <td>15/01/2026</td>
+      <td>Aprovado</td>
+      <td>Capela HRB</td>
+      <td>17/01/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>135</td>
+      <td><b>Casemiro</b></td>
+      <td>Kit Morro do cruzeiro </td>
+      <td>15/01/2026</td>
+      <td>Aprovado</td>
+      <td>M. Cruzeiro</td>
+      <td>19/01/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>136</td>
+      <td><b>Anderson</b></td>
+      <td>1-Kit bose, 1-Rack Ui, 2-Redset</td>
+      <td>02/01/2026</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>02/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>137</td>
+      <td><b>Anderson</b></td>
+      <td>1-Base ULXP, 1-Bodpack ulx, 1-redset, 1-XLR, Rack Ui24</td>
+      <td>09/01/2026</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>02/02/2026</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>138</td>
+      <td><b>Manutenção</b></td>
+      <td>1-Bodpack UR; 1-Base dupla UR; 1-Sm58</td>
+      <td>23/12/2025</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>23/12/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>139</td>
+      <td><b>Almoxarifado</b></td>
+      <td>1-UlXP2, 1-BodPackULX, 1-Redset, 1-XLR</td>
+      <td>19/12/2025</td>
+      <td>Aprovado</td>
+      <td>HRB Crun</td>
+      <td>19/12/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Sem OS ate o momento</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>140</td>
+      <td><b>Matheus</b></td>
+      <td>4-Sm58; 1-Multivia de 6; Adptadores; Rack Ui24r; 1-Base SLXD c/ 1mic; 1-Base Ur c/ 2Mic; 2-Pedestais; 4-Cachimbo c/Fio; 4- Di; 10-XLR; 6-Cachimbo c/ fio; 2-Sm58</td>
+      <td>28/10/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>03/11/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>O mesmo equipamneto de Microfone será usado no evento da santa casa depois será usado no congresso mariologico</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>141</td>
+      <td><b>Matheus</b></td>
+      <td>2-Sm58; 3-Sm81;1-Di; 4-Pesdestais; 7-Xlr; 2-p10/p10; 1-Ac5m+Final; Rack Ui24r 2Mic/ </td>
+      <td>24/10/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>26/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Usado no Sab e Dom / Sabado: Matheus Domingo: Gregorio</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>142</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Kit Jovens de Maria</td>
+      <td>24/10/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>25/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>143</td>
+      <td><b>Matheus</b></td>
+      <td>2-Sm58;2-Di;2-Fz102 c/Ac; 4Fz108 c/Ac; 10-Xlr; 1-Bet52; 1-Multi 16 via; 2-Ac Final; 2-Ac/Sinal (15m); 4-Ac derivação c/Cabo (10m); Jump 4un</td>
+      <td>17/10/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>20/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>144</td>
+      <td><b>Anderson</b></td>
+      <td>2-Bodpack ULXD; 3-Redset; 2-Base ULD; 3-Xlr</td>
+      <td>18/10/2025</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>19/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Falta 1 Cabo p10-mine xlr</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>145</td>
+      <td><b>Gregorio</b></td>
+      <td>3-Di; 3-P10; 4-Sm81; 10-Xlr; 4-Pedestais c Cachimbo c/fio; 2-Penta 5m + final </td>
+      <td>18/10/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>19/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>146</td>
+      <td><b>Gaia</b></td>
+      <td>4-sm81; 1-Sm58; 5-Xlr; 5-Pedestais</td>
+      <td>18/10/2025</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>19/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>147</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Kit jovens de Maria</td>
+      <td>17/10/2025</td>
+      <td>Aprovado</td>
+      <td>Marquize</td>
+      <td>19/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>148</td>
+      <td><b>Anderson</b></td>
+      <td>2-Base ULD; 3-Hedset; 3-XLR Curto</td>
+      <td>18/10/2025</td>
+      <td>Aprovado</td>
+      <td>CDR</td>
+      <td>19/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>2 apresentação no mesmo dia</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>149</td>
+      <td><b>Almoxarifado</b></td>
+      <td>1-Toten, 1-Tv Samsung;  1-Controle</td>
+      <td>01/10/2025</td>
+      <td>Aprovado</td>
+      <td>Galeria</td>
+      <td>11/11/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Exposição na galeria norte, leste</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>150</td>
+      <td><b>Mauro</b></td>
+      <td>1-Par de Bose L1; 2-Ac 5m; 1-Di; 1-p10/p10; 5-Sm58; 2-xlr 15m; 7-Xlr grande; 2-Adaptador de luz; 1-Avolite; 1-ReguaAc de passagem; 2-reguaAc final; 5-Pedestal c/ cachimbo c/ fio</td>
+      <td>11/10/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>13/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>kit de iluminação esta junto ao material sendo 2 Adptadores do Mailon Tv</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>151</td>
+      <td><b>Almoxarifado</b></td>
+      <td>4-Lapela shure; 4-bodpack ULXD; 1-Bodpack UR</td>
+      <td>11/10/2025</td>
+      <td>Aprovado</td>
+      <td>Altar Central</td>
+      <td>13/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>1 Lapela é do case da Ui24</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>152</td>
+      <td><b>Mauro</b></td>
+      <td>1-Rack 01v; 2-Adptador p10/xlrM; 2-Sistema Fz novo; 1-Ac Fz 10m; 1-Ac Fz10m; 1-Ac+Audio 50m; 1Ac10m; 4-Xlr; 1-XLR 48m; 1-ReguaAc Final;</td>
+      <td>11/10/2025</td>
+      <td>Aprovado</td>
+      <td>Poto itaguaçu</td>
+      <td>13/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Procissão memoria</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>153</td>
+      <td><b>Matheus</b></td>
+      <td>2-Bodpack Sennheiser; 2-Sm58; 2-ulxd; 2-Di; 1-UR1H; 1-P3RA; 1-P9RA;</td>
+      <td>11/10/2025</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>13/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>2 Matelas c/ equipamentos</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>154</td>
+      <td><b>Manutenção</b></td>
+      <td>quebra de rotina</td>
+      <td>07/10/2025</td>
+      <td>Aprovado</td>
+      <td>Massima</td>
+      <td>08/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>155</td>
+      <td><b>Manutenção</b></td>
+      <td>7-PareLed; 1-Derivção 10m; 2 Penta Final; 3-PentaDerivção; 1-Rack ui24R</td>
+      <td>07/10/2025</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>08/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>156</td>
+      <td><b>Matheus</b></td>
+      <td>Rack 01v c/3 mic; 1-Xlr 48m; 1-Penta final</td>
+      <td>07/10/2025</td>
+      <td>Aprovado</td>
+      <td>Basilica Velha</td>
+      <td>08/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>157</td>
+      <td><b>Mauro</b></td>
+      <td>4-Xlr; 1-Di; 1-p10; 2-BodPack; 3-Sm58; 1-Penta Final; 1- Ac 5m; 1-Pedestal c/Fio; 2-Bastão de Tranmisão</td>
+      <td>07/10/2025</td>
+      <td>Aprovado</td>
+      <td>Morro Cruzeiro</td>
+      <td>08/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>158</td>
+      <td><b>Anderson</b></td>
+      <td>1-Bose; 1-Di; 1-Rack Ui24; 2-XLR; 1-Extensão c/ regua final; 1-p10/p2</td>
+      <td>06/10/2025</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>07/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Neocatecumenal</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>159</td>
+      <td><b>Matheus</b></td>
+      <td>3-Xlr; 1-p10/p2; 1-Di; 2-Mic Devotão; 1-Fita Crep</td>
+      <td>07/10/2025</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>08/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Carreata</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>160</td>
+      <td><b>Manutenção</b></td>
+      <td>Base Blx Nova c/mic novo (Kit Jovens de Maria)</td>
+      <td>05/10/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>06/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>161</td>
+      <td><b>Hiago</b></td>
+      <td>Rack 01v; 1-Mult via 12c; 3-Pg81; 3-Pedestais; 2-Xlr (1m); 1-Di; 1-p10/p10</td>
+      <td>04/10/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>04/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>x</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>162</td>
+      <td><b>Claudio</b></td>
+      <td>1-Sm57, 2-Pedestais; Rack Yamaha Anlogica; 1-Base Ulxp4; 1-Cabo AC+Xlr 50m; 4-Xlr; 1-Di; 1-p10/p10; 1 - Ac 5m / 1-final/ 1 Passagem/ 1 Derivação 5m</td>
+      <td>04/10/2025</td>
+      <td>Aprovado</td>
+      <td>Basilica Historica</td>
+      <td>04/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>163</td>
+      <td><b>Mauro</b></td>
+      <td>8-Pedestais; 10-XLR; 1-BodyPackUr; 6-SM81; Rack Ui</td>
+      <td>04/10/2025</td>
+      <td>Aprovado</td>
+      <td>Altar Central</td>
+      <td>04/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>1 Cachimbo s/fio</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>164</td>
+      <td><b>Matheus</b></td>
+      <td>2-mic S/Fio devotão; 4-Xlr; 2-Di; 1-p10/p2; 1-p10/p10</td>
+      <td>04/10/2025</td>
+      <td>Aprovado</td>
+      <td>Devotão</td>
+      <td>04/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Passeio Ciclistico</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>165</td>
+      <td><b>Manutenção</b></td>
+      <td>Está na guia "Lista de material DEVOTINHO"</td>
+      <td>08/10/2025</td>
+      <td>Aprovado</td>
+      <td>Devotinhos</td>
+      <td>13/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Procissão</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>166</td>
+      <td><b>Mauro</b></td>
+      <td>Esta na guia "LISTA DE MATERIAL PEMSA"</td>
+      <td>30/09/2025</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>Indeterminado</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Pemsa</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>167</td>
+      <td><b>Mauro</b></td>
+      <td>1-102a; 1-Tripe; 1-Rack yamanha 2 Mic Analogica; 1-p10/p2; 3-XLR; 1-Ac Fz</td>
+      <td>30/09/2025</td>
+      <td>Aprovado</td>
+      <td>Galeria Norte</td>
+      <td>03/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Camerata</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>168</td>
+      <td><b>Mauro</b></td>
+      <td>4-98hc; 1-bose; 1-caseUi24; 6-Xlr; 2-Ac5m; 1Ex10m; 1-Penta Passagem; 1-Penta Final</td>
+      <td>30/09/2025</td>
+      <td>Aprovado</td>
+      <td>Galeria Norte</td>
+      <td>03/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Camerata</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>169</td>
+      <td><b>Manutenção</b></td>
+      <td>kit jovens de maria</td>
+      <td>30/09/2025</td>
+      <td>Aprovado</td>
+      <td>Marquize</td>
+      <td>29/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>170</td>
+      <td><b>Gregorio</b></td>
+      <td>6 -SM58; 10-XLR; 3-P10; 1-extensão 5m com régua final; 3-DI; 6-pedestal de mic</td>
+      <td>26/09/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Soltillo</td>
+      <td>29/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>171</td>
+      <td><b>Rhodney</b></td>
+      <td>3-xlr; 1-p10; 1-base c/mic; 1-Di</td>
+      <td>26/09/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>27/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>172</td>
+      <td><b>Gregorio</b></td>
+      <td>Rack Ui24; 1-Bose; 1-p10/p2; 1-p10/P10;  4-XLR; 2-Di; 1-Pedestal; 1-Cachimbo s/Fio; 1-Ac 5m e Final</td>
+      <td>24/09/2025</td>
+      <td>Aprovado</td>
+      <td>Car Praça 01</td>
+      <td>25/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Pedido de Ultima Hora </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>173</td>
+      <td><b>Rafael</b></td>
+      <td>Rack Ui24; 1-Bose; 1-p10/p2; 1-p10/P10;  4-XLR; 2-Di; 1-Pedestal; 1-Cachimbo s/Fio; 1-Ac 5m e Final</td>
+      <td>22/09/2025</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>23/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Neocatecumenal</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>174</td>
+      <td><b>Gaia</b></td>
+      <td>2-Sm58; 2-Pedestal c/ Fio; 5-Xlr; 2-Di; 2-P10</td>
+      <td>20/09/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>20/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>175</td>
+      <td><b>Mauro</b></td>
+      <td>1-Base c/Mic SLX; 5-Xlr; 1-Fz 108A +AC; 1-Di; 1-P10; 1-Ac Pentacustica</td>
+      <td>20/09/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>20/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>176</td>
+      <td><b>Manutenção</b></td>
+      <td>kit jovens de maria</td>
+      <td>20/09/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>22/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>177</td>
+      <td><b>Mauro</b></td>
+      <td>Rack Ui24; 2-Tripes; 2-108A +AC; 5-XLR; 1-Di; 1-p10; 1-p10/p2; 1-Sm58; 2-Ac pentacustica; 1-Tripe c/Fio</td>
+      <td>20/09/2025</td>
+      <td>Aprovado</td>
+      <td>Cap Reservada</td>
+      <td>20/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>178</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Tv 46" com Totem; 1-Etensão M/F</td>
+      <td>17/09/2025</td>
+      <td>Aprovado</td>
+      <td>Subsolo</td>
+      <td>27/10/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>179</td>
+      <td><b>Gregorio</b></td>
+      <td>1-Bose; 1-Di; 1-P10; 3-XLR; 1-Extensão c/ regua final; 1-Pedestal; 1-p10/p2</td>
+      <td>15/09/2025</td>
+      <td>Aprovado</td>
+      <td>HRB</td>
+      <td>16/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Neocatecumenal</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>180</td>
+      <td><b>Matheus</b></td>
+      <td>1-bose;1-base c/ mic s/fio; 1-regua final; 1-Ac 5m</td>
+      <td>12/09/2025</td>
+      <td>Aprovado</td>
+      <td>Capela Reservada</td>
+      <td>12/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>181</td>
+      <td><b>Gaia</b></td>
+      <td>1-Base c/mic; 1-xlr 2m; 3-sm58; 3-Cachim c/fio; 3-Pedestais; 6-Xlr; 1-Ac 5m; 1-Ac FINAL; 1-Ac Derivação 10m; 1-Ac Cx meio; 1-Di; 1-p10/p10.</td>
+      <td>13/09/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>13/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Tera dois eventos no dia 1° - Marcelo Gaia; 7:00Hs / 2° - Bruno Silva 11:45Hs </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>182</td>
+      <td><b>Gaia</b></td>
+      <td>Rack ui24; 5-XLR; 1-Ac5m; 1-Penta Final; 1-p10/p10; 1-Di; 1-p10/p2</td>
+      <td>10/09/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>11/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>183</td>
+      <td><b>Claudio</b></td>
+      <td>passador de slide</td>
+      <td>10/09/2025</td>
+      <td>Aprovado</td>
+      <td>Zilda Ribeiro</td>
+      <td>10/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>184</td>
+      <td><b>Gregorio</b></td>
+      <td>02 sistemas BOSE; 02 FZ 108 c/ cabos de AC; Rack da UI24; 2 SM58; 8 SM81; 4 pares pilhas AA2 ;03 DI; 3 P10; 3 réguas PENTA com derivação; 3 réguas PENTA; 3 cabo de AC 10m; 3 cabo derivação AC 5m; Multivias 12 canais grande; 2 Cabos conjugado 15m; 10 pedestais de Mic; 22 cabos XLR</td>
+      <td>05/09/2025</td>
+      <td>Aprovado</td>
+      <td>Lobby HRB</td>
+      <td>06/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>185</td>
+      <td><b>Rhodney</b></td>
+      <td>4-XLR;2Di;2-P10;2-Cachimbo c/Fio</td>
+      <td>05/09/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pesccadores</td>
+      <td>05/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>186</td>
+      <td><b>Manutenção</b></td>
+      <td>Gbic</td>
+      <td>04/09/2025</td>
+      <td>Aprovado</td>
+      <td>Sala de Amplificação</td>
+      <td>Indeterminado</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Gbic estava no rio; Macedo informou que ira conseguir outros 2 </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>187</td>
+      <td><b>Rhodney</b></td>
+      <td>Passador de slide</td>
+      <td>04/09/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>04/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Retirado pelo Anderson</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>188</td>
+      <td><b>Manutenção</b></td>
+      <td>kit jovens de Maria</td>
+      <td>06/09/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>07/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>189</td>
+      <td><b>Matheus</b></td>
+      <td>TABLET; 2-Fz102 +Ac; 2-Cachimbo c/Fio; 2-Cachimbo s/Fio; Roteador; 1-Trafo; Rack de hear; Caixa de Pilha; Multivia 6 Via/Curto/; Sm81; Sm 57</td>
+      <td>05/09/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>08/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>190</td>
+      <td><b>Almoxarifado</b></td>
+      <td>NOTEBOOK 20;21;22;04</td>
+      <td>01/09/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>03/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>DHO </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>191</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Multimidia 01; 1 - Passador de slide</td>
+      <td>01/09/2025</td>
+      <td>Aprovado</td>
+      <td>Convento</td>
+      <td>02/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Reunião as 16:00hs</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>192</td>
+      <td><b>Gregorio</b></td>
+      <td>Sistema FZ novo; 5 XLR +10M; 3 Ac Fz; 1 Fz 108; rack Ui 24; Rack 01v, 1 Penta Final; 1 Penta Meio; 2 cabo Ac Penta 5M; 4 Sm81; 5 Pedestal; 1 Cachimbo S/fio, 1 Mult Via de 6</td>
+      <td>01/09/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Norte</td>
+      <td>02/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Operação Romeiro</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>193</td>
+      <td><b>Almoxarifado</b></td>
+      <td>NOTE-Multimidia01</td>
+      <td>01/09/2025</td>
+      <td>Aprovado</td>
+      <td>Sala de Operação</td>
+      <td>Indeterminado</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Este Notebook esta substituindo o antigo Not vermelho.</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>194</td>
+      <td><b>Anderson</b></td>
+      <td>3 Sm58; 3 Pedestal; 3 Cachimbo c/fio; 1 Base ULXP c/Mic; 2 XlR 10M; 12 XLR; 3 Di, 3 P10; 2 Multvia de 6; 2 Fz 102; 2 AcFz 3m; 1 Ac5m; 1 Derivação 5m, 1 Cx final Ac; 1 Cx passagem Ac; 2 pack de bateria, 1 pack de pilha</td>
+      <td>29/08/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul / Noé Sotillo</td>
+      <td>31/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Serão feitos 2 eventos com mesmo material sabado </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>195</td>
+      <td><b>Mauro</b></td>
+      <td>2 bastão de transmissão, 1 XLR 48M,4 XLR 10M, 2 P10, 2 Di, 2 XLR 2M, 2 Bodpack, 2 Pedestal, 2 Cachimbo c/Fio, 4 Sm58, 1 Ac 5m, 1 cx Final Ac, 2 pack de pilha</td>
+      <td>29/08/2025</td>
+      <td>Aprovado</td>
+      <td>Morro cruzeiro/ Tribuna Sul</td>
+      <td>31/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Serão feitos 2 eventos com mesmo material sabado e domingo</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>196</td>
+      <td><b>Rafael</b></td>
+      <td>Passador de slide</td>
+      <td>28/08/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>28/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>197</td>
+      <td><b>Almoxarifado</b></td>
+      <td>1 Redset</td>
+      <td>28/08/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC sala 6</td>
+      <td>01/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Academia Marial 26/08 a 01/09</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>198</td>
+      <td><b>Almoxarifado</b></td>
+      <td>NotSant22</td>
+      <td>26/08/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC sala 6</td>
+      <td>01/09/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Academia Marial 26/08 a 01/09 (Bruna)</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>199</td>
+      <td><b>Casemiro</b></td>
+      <td>1 XLR; 1 Di; 1 P10</td>
+      <td>25/08/2025</td>
+      <td>Aprovado</td>
+      <td>Sala 3 Pescadores</td>
+      <td>26/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ensaio do Junior Campos</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>200</td>
+      <td><b>Almoxarifado</b></td>
+      <td>1 Bose L1; 2 XLR; 1 P10; 1 Di; 1 Pedestal e Cachimbo C/ fio</td>
+      <td>25/08/2025</td>
+      <td>Aprovado</td>
+      <td>Infra</td>
+      <td>25/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>201</td>
+      <td><b>Casemiro</b></td>
+      <td>ULXD1</td>
+      <td>22/08/2025</td>
+      <td>Aprovado</td>
+      <td>Santuario</td>
+      <td>25/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Foi usado para o Casamento na mesma Data</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>202</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Notebook 004</td>
+      <td>20/08/2025</td>
+      <td>Aprovado</td>
+      <td>Infra</td>
+      <td>23/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ze Mario </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>203</td>
+      <td><b>Gregorio</b></td>
+      <td>2 bodypack UR1H, 2 Bastão de Tranmissão, 2 SM58, 2 XLR </td>
+      <td>23/082025</td>
+      <td>Aprovado</td>
+      <td>Morro Cruzeiro</td>
+      <td>24/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>204</td>
+      <td><b>Almoxarifado</b></td>
+      <td>JBL; MEGA FONE</td>
+      <td>22/08/2025</td>
+      <td>Aprovado</td>
+      <td>Pastoral</td>
+      <td>25/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>O Mega Fone tem que ser entregue na segunda antes da 08:00Hs no HRB</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>205</td>
+      <td><b>Claudio</b></td>
+      <td>Passador de Slide</td>
+      <td>22/08/2025</td>
+      <td>Aprovado</td>
+      <td>Zilda Ribeiro</td>
+      <td>23/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>206</td>
+      <td><b>Claudio</b></td>
+      <td>4 Sm58; 4 Pedestal; 2 Di; 2 P10; 8 XLR</td>
+      <td>23/08/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Soltillo</td>
+      <td>24/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Evento do dia 24/08/2025</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>207</td>
+      <td><b>Hiago</b></td>
+      <td>1 Base ulx com mic; 5 XLR; 1 Di; 1 P10; 2 Sm58; 2 Pedestal</td>
+      <td>23/08/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotitillo</td>
+      <td>23/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Evento do dia 23/08/2025</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>208</td>
+      <td><b>Gregorio</b></td>
+      <td>15 XLR; 4 P10; Multivias 16 canais; 3 extensão 5mts com régua; 2 prolongadores 10mts com régua; 3 DI; 4Fz 108A; 4 Ac Fz </td>
+      <td>22/08/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>24/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>209</td>
+      <td><b>Manutenção</b></td>
+      <td>Rack Ui 24, 2 Redset </td>
+      <td>20/08/2025</td>
+      <td>Aprovado</td>
+      <td>CRUN</td>
+      <td>22/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Os bastões estão no almoxarifado</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>210</td>
+      <td><b>Manutenção</b></td>
+      <td>ULXD Novo</td>
+      <td>20/08/2025</td>
+      <td>Aprovado</td>
+      <td>Basilica Historica</td>
+      <td>Indeterminado</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>211</td>
+      <td><b>Anderson</b></td>
+      <td>1-Bt52; 2-Bt56; 5-Sm81; 2-Bt57; 6-Sm58; 9-98H; 1-Kit DPA; 2P10; 30-XLR; 2-Multivia 6canais, 2-Banheira 10 Canais; 2-Di; 1-Fone; 3-Fz 108A; 3-Penta intermedia; 2- Penta Final; 1- Ac 10m; 2-Ac 5m; 3 Ac Fz; </td>
+      <td>19/08/2025</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>20/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Gravação Do Pensa</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>212</td>
+      <td><b>Anderson</b></td>
+      <td>3-Sm57; 2-Sm58; 10-Sm81; 6-Pg81; 1-Bt52; 2-Bt56; 2-Bt98; 3-Di; 3-Fz108; 3Acfz; 21Pedestal; 2-Clanp; 7-Caximbo S/Fio; 3-Ac Final; 3-AC Passagem; 4-Extensão 5m; 2-Derivação 5m; 2-Derivação10m; 32-Xlr; 2-P10; 1-P10/P2; 1-Fone Referência; 1-Trafo</td>
+      <td>13/08/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>17/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Apresentação PEMSA</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>213</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Not 01;21;22</td>
+      <td>13/08/2025</td>
+      <td>Aprovado</td>
+      <td>DHO</td>
+      <td>15/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>214</td>
+      <td><b>Casemiro</b></td>
+      <td>1 pedestal 1 caximbo S/ Fio</td>
+      <td>12/08/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>13/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>215</td>
+      <td><b>Anderson</b></td>
+      <td>2-DI; 2-xlr; 2-p10; 1-pentacustica; 1-cabo ac</td>
+      <td>11/08/2025</td>
+      <td>Aprovado</td>
+      <td>Coral</td>
+      <td>12/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>216</td>
+      <td><b>Manutenção</b></td>
+      <td>Kit Jovens de Maria</td>
+      <td>26/07/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>27/07/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>217</td>
+      <td><b>Mauro</b></td>
+      <td>Yamaha QL1, 3 stage Yamaha</td>
+      <td>28/07/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>Indeterminado</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>218</td>
+      <td><b>Claudio</b></td>
+      <td>2 bose l1, 4 XLR, 1 régua final, 1 conjugado, Rack ui c/ Tablet</td>
+      <td>26/07/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>28/07/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>219</td>
+      <td><b>Rafael</b></td>
+      <td>1 p10/p10,2 Cabo XLR,1 DI,1Pedestal s/ fio.</td>
+      <td>26/07/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>26/07/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>220</td>
+      <td><b>Manutenção</b></td>
+      <td>Kit Para Jovens de Maria</td>
+      <td>02/08/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>03/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>221</td>
+      <td><b>Rhodney</b></td>
+      <td>1-Base Ulx4 C/ 1Mic,1-Pedestal,2-Cabo Xlr, 1P10, 1 Di, 1-Fone P10, 1-Tablet,</td>
+      <td>02/08/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>02/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>222</td>
+      <td><b>Mauro</b></td>
+      <td>10-Xlr, 7-Sm58, 7-Pedestal, 2-Ac 5m, 1-Derivação 5m, 2-Fz108,2Ac 108</td>
+      <td>31/07/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>01/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Programação de Ultima Hora</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>223</td>
+      <td><b>Rafael</b></td>
+      <td>1SM57,3SM58,1SM81,1BETA52,3e604,1Clamp,5Pedestais,3Cachimbo S /fio, 2Caahimbo c/fio, 4Fz108, 4Di, 20Xlr, 4P10, 3Regua Final, 3Regua Passagem, 3Ac5m, 3Derivação5m, 1Derivação10m, AcFz 2-3m/ 2-5m, Rack Ui 24/2Mic, Roteador externo</td>
+      <td>01/08/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>03/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>224</td>
+      <td><b>Claudio</b></td>
+      <td>1Ac 5m, 1Ac 10m,5XLR,2P10,1Fz108,1Pedestal,2Di,1Sm58, 1AcFz 10m</td>
+      <td>01/07/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>02/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>225</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Notebooks 01,04,20,21,22 / 5Un Mause</td>
+      <td>30/07/2025</td>
+      <td>Aprovado</td>
+      <td>DHO</td>
+      <td>01/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Departamento (DHO) </td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>226</td>
+      <td><b>Rhodney</b></td>
+      <td>Caixa Bose; Mesa Ui24; Computador; 3 Mic com fio; 2 sem fio; 7 xlr; 2 DI; 3 p10; 3 pedestais; 1 extensão 5metros</td>
+      <td>09/08/2025</td>
+      <td>Aprovado</td>
+      <td>Capela HRB</td>
+      <td>11/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>227</td>
+      <td><b>Hiago</b></td>
+      <td>1-Base Ulx;</td>
+      <td>09/08/2025</td>
+      <td>Aprovado</td>
+      <td>Noé Sotillo</td>
+      <td>09/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>228</td>
+      <td><b>Manutenção</b></td>
+      <td>1-Sm58;1-Di;1-P10;6-Xlr;1-Pedestal;1-Fz102; Extensão</td>
+      <td>08/08/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>09/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td> Arautos do Evangelho</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>229</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Kit Jovens de Maria</td>
+      <td>08/08/2025</td>
+      <td>Aprovado</td>
+      <td>Marquise</td>
+      <td>11/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>230</td>
+      <td><b>CEPVC</b></td>
+      <td>Notebooks 01;21;22</td>
+      <td>07/08/2025</td>
+      <td>Aprovado</td>
+      <td>CEPVC</td>
+      <td>10/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>231</td>
+      <td><b>CEPVC</b></td>
+      <td>1Penta Passagem;1Penta Final; 1-Derivação 10m; 1-Ac 5m; 2-Di</td>
+      <td>06/08/2025</td>
+      <td>Aprovado</td>
+      <td></td>
+      <td>10/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Material solicitado de ultima Hora</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>232</td>
+      <td><b>Almoxarifado</b></td>
+      <td>Notebook SANT21</td>
+      <td>06/08/2025</td>
+      <td>Aprovado</td>
+      <td>Limpeza Interna</td>
+      <td>07/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>233</td>
+      <td><b>Almoxarifado</b></td>
+      <td>2-SM58;1-Ac 5m;1-Penta Final;1-Di;2-Xlr;1-P10</td>
+      <td>05/08/2025</td>
+      <td>Aprovado</td>
+      <td>Tribuna Sul</td>
+      <td>06/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>X</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>234</td>
+      <td><b>Manutenção</b></td>
+      <td>Bose L1;1-Penta final;1Ac 3m; 1 Tablet Samsung</td>
+      <td>06/08/2025</td>
+      <td>Aprovado</td>
+      <td>Refeitorio</td>
+      <td>06/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Quebra de Rotina</td>
+      <td></td>
+    </tr><tr data-status="devolvido">
+      <td>235</td>
+      <td><b>Casemiro</b></td>
+      <td>Extensão 5m, 1-Di,1-XLR,1-P10</td>
+      <td>05/08/2025</td>
+      <td>Aprovado</td>
+      <td>3 Pescadores</td>
+      <td>06/08/2025</td>
+      <td><span class="badge devolvido">Devolvido</span></td>
+      <td>Ensaio Elivelto</td>
+      <td></td>
+    </tr></tbody>
+    </table>
+  </div>
+  <script>
+    let st = 'todos';
+    function setF(s, btn) {
+      st = s;
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filtrar();
+    }
+    function filtrar() {
+      const q = document.getElementById('q').value.toLowerCase();
+      let vis = 0;
+      document.querySelectorAll('#tb tr').forEach(tr => {
+        const okSt = st === 'todos' || tr.dataset.status === st;
+        const okQ = !q || tr.innerText.toLowerCase().includes(q);
+        const show = okSt && okQ;
+        tr.style.display = show ? '' : 'none';
+        if (show) vis++;
+      });
+      document.getElementById('cnt').innerText = vis + ' registro(s) exibido(s)';
+    }
+    filtrar();
+  </script>
+</body>
+</html>

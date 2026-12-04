@@ -3,269 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agenda de Eventos - Almoxarifado 2.0</title>
-  
-  <!-- Fonte Inter -->
+  <title>Agenda de Eventos - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <!-- Controle de Sessão e Permissões -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Sincronização em Nuvem Supabase -->
   <script src="js/supabase_sync.js"></script>
-  
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
   <style>
     :root {
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --secondary: #1e293b;
-      --bg-main: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #334155;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #ef4444;
-      --danger-bg: #fee2e2;
-      --danger-text: #991b1b;
-      --warning: #f59e0b;
-      --warning-bg: #fef3c7;
-      --warning-text: #92400e;
-      --success: #10b981;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --info: #3b82f6;
-      --info-bg: #dbeafe;
-      --info-text: #1e40af;
+      --primary: #10b981; --primary-dark: #059669; --secondary: #1e293b;
+      --bg-main: #f1f5f9; --card-bg: #ffffff; --text-main: #334155;
+      --text-muted: #64748b; --border: #e2e8f0;
+      --danger: #ef4444; --danger-bg: #fee2e2; --danger-text: #991b1b;
+      --warning: #f59e0b; --warning-bg: #fef3c7; --warning-text: #92400e;
+      --success: #10b981; --success-bg: #dcfce7; --success-text: #166534;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+    .main-content { flex: 1; padding: 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-header h1 { font-size: 1.45rem; color: var(--secondary); font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .page-header p { color: var(--text-muted); font-size: 0.86rem; margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Menu Lateral */
-    aside.sidebar { 
-      width: 260px; 
-      background-color: var(--secondary); 
-      color: white; 
-      display: flex; 
-      flex-direction: column; 
-      padding: 20px; 
-      flex-shrink: 0; 
-    }
-    .sidebar-brand { 
-      font-size: 1.15rem; 
-      font-weight: 700; 
-      margin-bottom: 30px; 
-      display: flex; 
-      align-items: center; 
-      gap: 10px; 
-      color: var(--primary); 
-    }
-    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .sidebar-menu li a { 
-      color: #94a3b8; 
-      text-decoration: none; 
-      padding: 11px 14px; 
-      border-radius: 8px; 
-      display: flex; 
-      align-items: center; 
-      gap: 12px; 
-      font-weight: 500; 
-      font-size: 0.88rem;
-      transition: all 0.2s; 
-    }
-    .sidebar-menu li a:hover { background-color: rgba(255, 255, 255, 0.06); color: white; }
-    .sidebar-menu li a.active { background-color: #334155; color: white; font-weight: 600; }
-    .sidebar-section-title { font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.5px; margin: 12px 0 4px 14px; }
+    .btn-primary { background: var(--primary); color: white; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .btn-back { background: white; color: var(--secondary); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 
-    /* Conteúdo Principal */
-    .main-content { flex: 1; padding: 25px 30px; overflow-y: auto; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-    .page-header h1 { font-size: 1.35rem; color: var(--secondary); font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .page-header p { color: var(--text-muted); font-size: 0.875rem; margin-top: 3px; }
-    .header-actions { display: flex; gap: 10px; }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    /* Alerta de Vencimento */
-    .urgent-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 4px solid var(--danger);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      color: var(--danger-text);
-      font-weight: 500;
-      display: none;
-    }
+    .urgent-banner { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger); border-radius: 10px; padding: 14px 18px; color: var(--danger-text); font-weight: 600; display: none; }
     .urgent-banner.show { display: block; }
 
-    /* Tabela */
-    .table-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-    }
+    .table-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     .table-container { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { 
-      background: #f8fafc; 
-      color: var(--secondary); 
-      font-weight: 700; 
-      padding: 13px 14px; 
-      font-size: 0.82rem; 
-      border-bottom: 2px solid var(--border); 
-      white-space: nowrap;
-      color: #475569;
-    }
-    td { padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 0.86rem; vertical-align: middle; color: #334155; }
-    tr:hover { background-color: #f8fafc; }
+    th { background: #f8fafc; color: var(--secondary); font-weight: 700; padding: 12px 14px; font-size: 0.82rem; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: middle; }
 
-    /* Status com cores */
-    .status-badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s;
-      appearance: none;
-      outline: none;
-      text-align: center;
-    }
-    .status-badge.em-andamento { background: var(--warning-bg); color: #92400e; }
-    .status-badge.em-andamento:hover { background: #fde68a; }
-    .status-badge.concluido { background: var(--success-bg); color: #166534; }
-    .status-badge.concluido:hover { background: #bbf7d0; }
-    .status-badge.atrasado { background: var(--danger-bg); color: #991b1b; }
-    .status-badge.atrasado:hover { background: #fecaca; }
+    .status-badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; border: none; cursor: pointer; outline: none; }
+    .status-badge.em-andamento { background: var(--warning-bg); color: var(--warning-text); }
+    .status-badge.concluido { background: var(--success-bg); color: var(--success-text); }
+    .status-badge.atrasado { background: var(--danger-bg); color: var(--danger-text); }
 
-    /* Botões de Ação */
-    .action-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
+    .date-cell { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .action-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 6px; }
     .action-btn:hover { background: #f1f5f9; color: var(--secondary); }
-    .action-btn.del:hover { background: var(--danger-bg); color: var(--danger); }
+    .action-btn.del:hover { background: #fee2e2; color: var(--danger); }
 
-    /* Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      display: none;
-    }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(2px); }
     .modal-overlay.active { display: flex; }
-    .modal {
-      background: white;
-      border-radius: 14px;
-      padding: 24px;
-      width: 100%;
-      max-width: 520px;
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
-    }
-    .modal h3 { font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 20px; }
+    .modal { background: white; width: 95%; max-width: 480px; border-radius: 16px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); }
+    .modal h3 { font-size: 1.2rem; font-weight: 700; color: var(--secondary); margin-bottom: 18px; }
     .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--secondary); margin-bottom: 6px; }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    .form-group input:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16,185,129,0.1); }
-    .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
-    .btn-secondary {
-      background: #f1f5f9; color: var(--text-main); border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
-    }
-    .btn-secondary:hover { background: #e2e8f0; }
-
-    /* Ícone de calendário na célula */
-    .date-cell {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .date-cell i { color: #94a3b8; width: 14px; height: 14px; }
-
-    /* Responsivo */
-    @media(max-width: 768px) {
-      aside.sidebar { position: fixed; left: -260px; z-index: 50; }
-      .main-content { padding: 16px; }
-    }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--secondary); margin-bottom: 5px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; }
+    .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .btn-secondary { background: #f1f5f9; color: var(--secondary); border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
+  <aside class="sidebar"></aside>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    <ul class="sidebar-menu">
-      <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <div class="sidebar-section-title">Módulos de Áudio & Vídeo</div>
-      <li><a href="index183.html"><i data-lucide="layers"></i> Inventário A&V (183)</a></li>
-      <li><a href="analytics.html"><i data-lucide="bar-chart-3"></i> Sysman Analytics</a></li>
-      <div class="sidebar-section-title">Controles Operacionais</div>
-      <li><a href="agenda.html" class="active"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-  </aside>
-
-  <!-- Conteúdo Principal -->
   <main class="main-content">
     <div class="page-header">
-      <h1><i data-lucide="clipboard-list" style="width:20px;height:20px;"></i> Demandas & Prazos</h1>
+      <div>
+        <h1><i data-lucide="calendar" style="color: var(--primary);"></i> Agenda de Eventos & Gargalos</h1>
+        <p>Controle de demandas operacionais, eventos e prazos críticos</p>
+      </div>
       <div class="header-actions">
-        <button class="btn-primary" onclick="abrirModalCadastro()">
-          <i data-lucide="plus"></i> Novo Cadastro
-        </button>
+        <button class="btn-primary" onclick="abrirModalCadastro()"><i data-lucide="plus"></i> Nova Demanda</button>
+        <button class="btn-back" onclick="exportarPDFAgenda()"><i data-lucide="file-text"></i> Baixar PDF</button>
+        <button class="btn-back" onclick="exportarExcelAgenda()"><i data-lucide="file-spreadsheet"></i> Excel</button>
       </div>
     </div>
 
-    <!-- Alerta de Vencimento -->
     <div class="urgent-banner" id="urgentBanner"></div>
 
-    <!-- Tabela -->
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <select id="filtroStatusAgenda" onchange="renderizarTabela()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;background:white;">
+        <option value="">Todos os Status</option>
+        <option value="EM ANDAMENTO">Em Andamento</option>
+        <option value="ATRASADO">Atrasado</option>
+        <option value="CONCLUÍDO">Concluído</option>
+      </select>
+      <input type="text" id="buscaAgenda" placeholder="Buscar demanda ou categoria..." oninput="renderizarTabela()" style="padding:8px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;width:280px;">
+    </div>
+
     <div class="table-section">
       <div class="table-container">
         <table>
@@ -278,28 +118,17 @@
               <th style="text-align: center;">Ações</th>
             </tr>
           </thead>
-          <tbody id="tabelaAgendaBody">
-            <tr>
-              <td colspan="5" style="text-align:center; color:var(--text-muted); padding:30px;">Carregando...</td>
-            </tr>
-          </tbody>
+          <tbody id="tabelaAgendaBody"></tbody>
         </table>
       </div>
     </div>
   </main>
 
-  <!-- Modal de Cadastro / Edição -->
   <div class="modal-overlay" id="modalCadastro">
     <div class="modal">
       <h3 id="modalTitulo">Nova Demanda / Evento</h3>
-      <div class="form-group">
-        <label>Data Limite</label>
-        <input type="date" id="inpDataLimite">
-      </div>
-      <div class="form-group">
-        <label>Evento / Demanda</label>
-        <input type="text" id="inpNomeDemanda" placeholder="Ex: Separar material para evento...">
-      </div>
+      <div class="form-group"><label>Data Limite</label><input type="date" id="inpDataLimite"></div>
+      <div class="form-group"><label>Evento / Demanda</label><input type="text" id="inpNomeDemanda" placeholder="Ex: Separar material para evento..."></div>
       <div class="form-group">
         <label>Categoria</label>
         <select id="inpCategoria">
@@ -328,20 +157,6 @@
     let listaDemandas = [];
     let indiceEdicao = null;
 
-    // Dados padrão conforme sua tabela
-    const PADRAO = [
-      { data: '2026-08-31', nome: 'Patrimoniar Caixas de Som Novas (Porto Itaguaçu - Terceira)', cat: 'Patrimônio', status: 'EM ANDAMENTO' },
-      { data: '2026-08-26', nome: 'Separar Material para Montagem de Iluminação', cat: 'Evento', status: 'CONCLUÍDO' },
-      { data: '2026-08-27', nome: 'Separar Material para Jantar no Convento', cat: 'Evento', status: 'CONCLUÍDO' },
-      { data: '2026-08-29', nome: 'Separar Material para Morro do Cruzeiro', cat: 'Evento', status: 'EM ANDAMENTO' },
-      { data: '2026-08-29', nome: 'Separar Material para Tribuna Sul - Rosário', cat: 'Evento', status: 'EM ANDAMENTO' },
-      { data: '2026-09-04', nome: 'Fim dos Testes e Verificação - Inauguração Fachada Oeste', cat: 'Gargalo', status: 'EM ANDAMENTO' },
-      { data: '2026-09-10', nome: 'Entrega de Materiais p/ Fachada Oeste (Ensaio Geral dia 12)', cat: 'Evento', status: 'EM ANDAMENTO' },
-      { data: '2026-10-01', nome: 'Início Programação Novena de Nossa Sra. (Carréata, Orquestra)', cat: 'Evento', status: 'EM ANDAMENTO' },
-      { data: '2026-09-30', nome: 'Inventário Geral do Almoxarifado + Patrimônio Acumulado', cat: 'Inventário', status: 'EM ANDAMENTO' },
-      { data: '2026-08-28', nome: 'Pegar JBL no 8º andar para usar final de semana', cat: 'Montagem', status: 'EM ANDAMENTO' }
-    ];
-
     function normalizarStatus(texto) {
       const s = String(texto || '').toUpperCase().trim();
       if (s.includes('CONCL')) return 'CONCLUÍDO';
@@ -349,27 +164,16 @@
       return 'EM ANDAMENTO';
     }
 
-    function carregarDados(deveSalvar = false) {
+    function carregarDados() {
       const salvo = localStorage.getItem(CHAVE_STORAGE);
-      if (salvo) {
-        try {
-          listaDemandas = JSON.parse(salvo);
-        } catch (e) {
-          listaDemandas = [...PADRAO];
-        }
-      } else {
-        listaDemandas = [...PADRAO];
-      }
+      if (salvo) { try { listaDemandas = JSON.parse(salvo); } catch (e) { listaDemandas = []; } }
       listaDemandas.forEach(item => item.status = normalizarStatus(item.status));
-      if (deveSalvar) salvarStorage();
       renderizarTabela();
       verificarVencimentos();
     }
     window.carregarDados = carregarDados;
 
-    function salvarStorage() {
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(listaDemandas));
-    }
+    function salvarStorage() { localStorage.setItem(CHAVE_STORAGE, JSON.stringify(listaDemandas)); }
 
     function formatarDataBr(strData) {
       if (!strData) return '';
@@ -387,10 +191,7 @@
     }
 
     function verificarVencimentos() {
-      const hoje = new Date();
-      hoje.setHours(0, 0, 0, 0);
       let urgente = null;
-
       listaDemandas.forEach(item => {
         if (normalizarStatus(item.status) === 'CONCLUÍDO') return;
         const dias = getDiferencaDias(item.data);
@@ -399,11 +200,10 @@
           else if (dias === 0 && !urgente) urgente = item;
         }
       });
-
       salvarStorage();
       const banner = document.getElementById('urgentBanner');
       if (urgente) {
-        banner.textContent = `⚠️ Urgente / Prazo para Hoje: "${urgente.nome}" (Vencimento: ${formatarDataBr(urgente.data)})`;
+        banner.textContent = `⚠️ Urgente / Prazo para Hoje: "${urgente.nome}" (${formatarDataBr(urgente.data)})`;
         banner.classList.add('show');
       } else {
         banner.classList.remove('show');
@@ -417,30 +217,29 @@
       return 'em-andamento';
     }
 
+    function getFiltradosAgenda() {
+      const st = document.getElementById('filtroStatusAgenda')?.value || '';
+      const q = (document.getElementById('buscaAgenda')?.value || '').toLowerCase().trim();
+      return [...listaDemandas]
+        .sort((a, b) => new Date(b.data) - new Date(a.data))
+        .filter(item => (!st || normalizarStatus(item.status) === st) && (!q || `${item.nome} ${item.cat}`.toLowerCase().includes(q)));
+    }
+
     function renderizarTabela() {
       const tbody = document.getElementById('tabelaAgendaBody');
-      if (listaDemandas.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:30px;">Nenhuma demanda cadastrada.</td></tr>`;
-        lucide.createIcons();
+      const filtrado = getFiltradosAgenda();
+      if (filtrado.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:30px;">Nenhuma demanda encontrada.</td></tr>`;
         return;
       }
 
-      // Ordena por data (mais recente / hoje no topo, datas anteriores para baixo)
-      const ordenado = [...listaDemandas].sort((a, b) => new Date(b.data) - new Date(a.data));
-
-      tbody.innerHTML = ordenado.map((item, idx) => {
+      tbody.innerHTML = filtrado.map(item => {
         const classe = getClasseStatus(item.status);
         const indiceReal = listaDemandas.indexOf(item);
-
         return `
           <tr>
-            <td>
-              <div class="date-cell">
-                <i data-lucide="calendar"></i>
-                ${formatarDataBr(item.data)}
-              </div>
-            </td>
-            <td>${item.nome}</td>
+            <td><div class="date-cell"><i data-lucide="calendar" style="width:15px;color:var(--primary);"></i> ${formatarDataBr(item.data)}</div></td>
+            <td><b>${item.nome}</b></td>
             <td>${item.cat}</td>
             <td>
               <select class="status-badge ${classe}" onchange="alterarStatus(${indiceReal}, this.value)">
@@ -449,19 +248,14 @@
                 <option value="ATRASADO" ${normalizarStatus(item.status)==='ATRASADO'?'selected':''}>ATRASADO</option>
               </select>
             </td>
-            <td style="text-align: center;">
-              <button class="action-btn" onclick="editarRegistro(${indiceReal})" title="Editar">
-                <i data-lucide="pencil" style="width:16px;height:16px;"></i>
-              </button>
-              <button class="action-btn del" onclick="excluirRegistro(${indiceReal})" title="Excluir">
-                <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
-              </button>
+            <td style="text-align:center;">
+              <button class="action-btn" onclick="editarRegistro(${indiceReal})" title="Editar"><i data-lucide="pencil" style="width:15px;"></i></button>
+              <button class="action-btn del" onclick="excluirRegistro(${indiceReal})" title="Excluir"><i data-lucide="trash-2" style="width:15px;"></i></button>
             </td>
           </tr>
         `;
       }).join('');
-
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function alterarStatus(indice, novoStatus) {
@@ -469,6 +263,7 @@
       salvarStorage();
       verificarVencimentos();
       renderizarTabela();
+      if (window.V3) V3.toast('Status atualizado!', 'success');
     }
 
     function abrirModalCadastro() {
@@ -490,21 +285,13 @@
       document.getElementById('modalCadastro').classList.add('active');
     }
 
-    function fecharModal() {
-      document.getElementById('modalCadastro').classList.remove('active');
-      indiceEdicao = null;
-    }
+    function fecharModal() { document.getElementById('modalCadastro').classList.remove('active'); indiceEdicao = null; }
 
     function salvarRegistro() {
       const data = document.getElementById('inpDataLimite').value.trim();
       const nome = document.getElementById('inpNomeDemanda').value.trim();
       const cat = document.getElementById('inpCategoria').value;
-
-      if (!data || !nome) {
-        alert('Preencha a Data e o Nome da Demanda.');
-        return;
-      }
-
+      if (!data || !nome) return V3.toast('Preencha Data e Demanda.', 'warning');
       if (indiceEdicao !== null) {
         listaDemandas[indiceEdicao].data = data;
         listaDemandas[indiceEdicao].nome = nome;
@@ -512,11 +299,11 @@
       } else {
         listaDemandas.unshift({ data, nome, cat, status: 'EM ANDAMENTO' });
       }
-
       salvarStorage();
       fecharModal();
       verificarVencimentos();
       renderizarTabela();
+      if (window.V3) V3.toast('Demanda salva!', 'success');
     }
 
     function excluirRegistro(indice) {
@@ -524,11 +311,39 @@
         listaDemandas.splice(indice, 1);
         salvarStorage();
         renderizarTabela();
+        if (window.V3) V3.toast('Demanda excluída.', 'info');
       }
     }
 
-    // Inicializa
+    function exportarPDFAgenda() {
+      const filtrado = getFiltradosAgenda();
+      if (!filtrado.length) return V3.toast('Sem demandas para exportar.', 'warning');
+      V3.exportarPDF({
+        title: 'Agenda de Eventos & Gargalos',
+        subtitle: 'Cronograma operacional do Almoxarifado de Áudio & Vídeo',
+        filename: `Agenda_Eventos_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        orientation: 'portrait',
+        columns: [
+          { header: 'Data Limite', dataKey: 'dt' },
+          { header: 'Evento / Demanda', dataKey: 'nome' },
+          { header: 'Categoria', dataKey: 'cat' },
+          { header: 'Status', dataKey: 'st' }
+        ],
+        rows: filtrado.map(i => ({ dt: formatarDataBr(i.data), nome: i.nome, cat: i.cat, st: normalizarStatus(i.status) })),
+        statusColKey: 'st',
+        columnStyles: { dt: { cellWidth: 26 }, nome: { cellWidth: 102, fontStyle: 'bold' }, cat: { cellWidth: 34 }, st: { cellWidth: 32 } }
+      });
+    }
+
+    function exportarExcelAgenda() {
+      const filtrado = getFiltradosAgenda();
+      const header = ['Data Limite', 'Evento / Demanda', 'Categoria', 'Status'];
+      const rows = filtrado.map(i => [formatarDataBr(i.data), i.nome, i.cat, normalizarStatus(i.status)]);
+      V3.exportarExcel('Agenda_Eventos.xlsx', 'Agenda', [header, ...rows]);
+    }
+
     carregarDados();
   </script>
 </body>
 </html>
+

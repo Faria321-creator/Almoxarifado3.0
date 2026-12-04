@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TVs Instaladas - Almoxarifado 2.0</title>
+  <title>TVs Instaladas - Almoxarifado 3.0</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Almoxarifado 3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +19,19 @@
   
   <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <!-- SheetJS e html2pdf -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- SheetJS e jsPDF -->
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Controle de Sessão e Permissões -->
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/jspdf.umd.min.js"></script>
+  <script src="js/jspdf.plugin.autotable.min.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Sincronização em Nuvem Supabase -->
   <script src="js/supabase_sync.js"></script>
+  <script src="js/v3_core.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/v3_theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <style>
     :root {
@@ -176,34 +188,7 @@
 </head>
 <body>
 
-  <!-- Menu Lateral -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <i data-lucide="box"></i>
-      <span>Almoxarifado 2.0</span>
-    </div>
-    <ul class="sidebar-menu">
-      <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard Geral</a></li>
-      <div class="sidebar-section-title">Módulos de Áudio & Vídeo</div>
-      <li><a href="index183.html"><i data-lucide="layers"></i> Inventário A&V (183)</a></li>
-      <li><a href="analytics.html"><i data-lucide="bar-chart-3"></i> Sysman Analytics</a></li>
-      <div class="sidebar-section-title">Controles Operacionais</div>
-      <li><a href="agenda.html"><i data-lucide="calendar"></i> Agenda de Eventos</a></li>
-      <li><a href="manutencao.html"><i data-lucide="wrench"></i> Manutenção Externa</a></li>
-      <li><a href="material de estudo.html"><i data-lucide="clipboard-list"></i> Listas de Estudos</a></li>
-      <li><a href="TVs em circulacao.html" class="active"><i data-lucide="tv"></i> Controle de TVs</a></li>
-      <li><a href="historico operacao.html"><i data-lucide="send"></i> Lançamentos Operação</a></li>
-      <li><a href="historico notebooks.html"><i data-lucide="monitor"></i> Lançamentos Notebooks</a></li>
-      <li><a href="insumos.html"><i data-lucide="package-search"></i> Controle de Insumos</a></li>
-    </ul>
-
-    <div style="margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
-      <span id="responsavelNome" style="font-size: 0.75rem; color: #94a3b8;">Operador / A&V</span>
-      <button id="btnSair" onclick="fazerLogout()" title="Sair" style="background: none; border: none; color: #f87171; cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 0.75rem;">
-        <i data-lucide="log-out" style="width: 14px; height: 14px;"></i> Sair
-      </button>
-    </div>
-  </aside>
+  <aside class="sidebar"></aside>
 
   <!-- Conteúdo Principal -->
   <main class="main-content">
@@ -217,6 +202,7 @@
       <div class="header-actions">
         <button class="btn-primary" onclick="abrirModalNovaTv()"><i data-lucide="plus"></i> Nova TV Instalada</button>
         <button class="btn-back" onclick="gerarRelatorioPDF()"><i data-lucide="file-text"></i> Baixar PDF</button>
+        <button class="btn-back" onclick="exportarExcelTvsInstaladas()"><i data-lucide="file-spreadsheet"></i> Excel</button>
         <div id="statusInfo" class="info-badge success"><i data-lucide="cloud"></i> Conectado</div>
         <a href="index.html" class="btn-back"><i data-lucide="arrow-left"></i> Voltar</a>
       </div>
@@ -881,43 +867,41 @@
     }
 
     function gerarRelatorioPDF() {
-      const dataAtual = new Date().toLocaleDateString('pt-BR');
-      const tabelaOriginal = document.querySelector("#tblTvs");
-      if (!tabelaOriginal) return;
-
-      const relatorio = document.createElement("div");
-      relatorio.style.padding = "16px";
-      relatorio.style.fontFamily = "'Inter', Arial, sans-serif";
-
-      relatorio.innerHTML = `
-        <div style="text-align: center; border-bottom: 2px solid #10b981; padding-bottom: 12px; margin-bottom: 18px;">
-          <h1 style="margin: 0; color: #1e293b; font-size: 18px; font-weight: 800;">Almoxarifado 2.0 - Relatório de TVs Instaladas</h1>
-          <p style="margin: 4px 0 0 0; color: #64748b; font-size: 11px;">
-            Gerado em: <b>${dataAtual}</b> | Total Instaladas: <b>${listaTvsInstaladas.length}</b>
-          </p>
-        </div>
-        ${tabelaOriginal.outerHTML}
-      `;
-
-      relatorio.querySelectorAll(".action-buttons, th:last-child, td:last-child").forEach(el => el.remove());
-
-      const opcoes = {
-        margin: [8, 8, 8, 8],
-        filename: `TVs_Instaladas_${dataAtual.replace(/\//g, '-')}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-      };
-
-      if (typeof html2pdf !== 'undefined') html2pdf().set(opcoes).from(relatorio).save();
+      const lista = listaTvsInstaladas || [];
+      if (!lista.length) return V3.toast('Nenhuma TV instalada carregada.', 'warning');
+      const termo = (document.getElementById('buscaRapida')?.value || '').toLowerCase().trim();
+      const filtradas = !termo ? lista : lista.filter(t => `${t.patrimonio} ${t.num_patrimonio} ${t.fabricante} ${t.modelo} ${t.num_serie} ${t.codigo_local} ${t.setor_local} ${t.projeto} ${t.status}`.toLowerCase().includes(termo));
+      V3.exportarPDF({
+        title: 'TVs Instaladas (Santuário Nacional)',
+        subtitle: 'Mapeamento de televisores instalados por setor e projeto',
+        filename: `TVs_Instaladas_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
+        columns: [
+          { header: 'Patr.', dataKey: 'pat' }, { header: 'Nº Patr.', dataKey: 'num' },
+          { header: 'Fabricante', dataKey: 'fab' }, { header: 'Modelo', dataKey: 'mod' },
+          { header: 'Nº Série', dataKey: 'sn' }, { header: 'Cód. Local', dataKey: 'cod' },
+          { header: 'Setor / Local', dataKey: 'setor' }, { header: 'Projeto', dataKey: 'proj' },
+          { header: 'Status', dataKey: 'st' }
+        ],
+        rows: filtradas.map(t => ({
+          pat: t.patrimonio, num: t.num_patrimonio || '-', fab: t.fabricante, mod: t.modelo,
+          sn: t.num_serie, cod: t.codigo_local, setor: t.setor_local, proj: t.projeto, st: t.status
+        })),
+        statusColKey: 'st',
+        columnStyles: {
+          pat: { cellWidth: 16, fontStyle: 'bold' }, num: { cellWidth: 18, textColor: [2, 132, 199], fontStyle: 'bold' },
+          fab: { cellWidth: 24 }, mod: { cellWidth: 42, fontStyle: 'bold' },
+          sn: { cellWidth: 30, font: 'courier', fontSize: 6.8 }, cod: { cellWidth: 26 },
+          setor: { cellWidth: 74 }, proj: { cellWidth: 24 }, st: { cellWidth: 27 }
+        }
+      });
     }
 
-    function fazerLogout() {
-      if (confirm("Deseja realmente sair?")) {
-        sessionStorage.clear();
-        localStorage.removeItem('usuario_logado');
-        window.location.href = 'index.html';
-      }
+    function exportarExcelTvsInstaladas() {
+      const lista = listaTvsInstaladas || [];
+      if (!lista.length) return V3.toast('Nenhuma TV para exportar.', 'warning');
+      const header = ['Patrimônio', 'Nº Patrimônio', 'Classe', 'Fabricante', 'Modelo', 'Nº Série', 'Cód. Local', 'Setor / Local', 'Projeto', 'Status'];
+      const rows = lista.map(t => [t.patrimonio, t.num_patrimonio, t.classe, t.fabricante, t.modelo, t.num_serie, t.codigo_local, t.setor_local, t.projeto, t.status]);
+      V3.exportarExcel('TVs_Instaladas.xlsx', 'TVs_Instaladas', [header, ...rows]);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
